@@ -1,0 +1,97 @@
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+
+/*
+ * Palette: cool paper + ink, with segment colours borrowed from Vietnamese
+ * polymer banknotes: 100k green for take-home pay, 500k blues for insurance,
+ * a crimson for tax.
+ */
+:root {
+  --paper: #f2f5f1;
+  --surface: #ffffff;
+  --ink: #14261f;
+  --muted: #56665f;
+  --line: #d3dcd6;
+  --net: #237a4b;
+  --tax: #b03049;
+  --si: #1c6e8c;
+  --hi: #4b93ae;
+  --ui: #8fbccd;
+  --focus: #1c6e8c;
+
+  --font: 'Be Vietnam Pro', system-ui, sans-serif;
+  /* Scale ~1.25 from a 17px base */
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.25rem;
+  --fs-lg: 1.625rem;
+  --fs-xl: 2.25rem;
+  --fs-hero: clamp(2.5rem, 6vw, 3.75rem);
+
+  --radius-field: 8px;
+  --radius-panel: 14px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--si);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

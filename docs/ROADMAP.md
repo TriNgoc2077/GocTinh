@@ -1,0 +1,78 @@
+# Lộ trình & nhật ký dự án
+
+> Đọc file này đầu tiên mỗi khi quay lại. Cập nhật mục "Nhật ký" và tick checklist sau mỗi buổi làm.
+
+## Mục tiêu
+
+Website tính **lương Gross ↔ Net và thuế TNCN 2026** cho người Việt, kiếm tiền bằng quảng cáo (AdSense).
+Thành công đầu tiên = có trang lên top Google cho các từ khóa về thuế TNCN 2026.
+
+- **Hạn quan trọng:** ra mắt **trước giữa tháng 1/2027** để đón mùa quyết toán thuế (tháng 1–4, đỉnh đầu tháng 4).
+- **Chủ dự án** đi làm cả ngày → ưu tiên thứ ít phải bảo trì: site tĩnh, không backend, không đăng nhập.
+
+## Vì sao chọn hướng này (đã quyết, không cần bàn lại)
+
+Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
+- "tính thuế tncn" (11) lớn gấp ~5 lần "cách tính lương hưu" (2). Từ khóa "lương hưu" lớn nhưng chủ yếu là người tìm tin tức.
+- Luật mới 109/2025/QH15 tạo làn sóng tìm kiếm: "công thức tính thuế tncn mới nhất 2026" +3.400%,
+  "biểu tính thuế tncn 2026" +3.000%, "tiền tăng ca có tính thuế tncn không 2026".
+- Đã loại: trang giá vàng (lượng tìm lớn gấp ~40 lần nhưng cạnh tranh quá khốc liệt, tên miền mới khó lên top), công cụ tính lương hưu làm đầu tiên (để sau).
+- Đối thủ đáng chú ý: Aniday (aniday.com/vi/vietnam/pit-calculator), có bảng so sánh luật cũ và luật mới.
+
+## Kiến trúc
+
+- Astro + TypeScript strict, Vitest. Site tĩnh, mọi phép tính chạy trên trình duyệt.
+- `docs/tax-rules-2026.md`: **nguồn sự thật** về quy định. Sửa con số nào thì sửa cả file này và `src/lib/tax/rules.ts`.
+- `src/lib/tax/`: phần tính toán thuần (`grossToNet`, `netToGross`, `compareWithOldLaw`), có test.
+- `src/scripts/calculator.ts`: xử lý tương tác trên trang. `src/pages/index.astro`: trang chính kèm nội dung SEO.
+- Thiết kế: font Be Vietnam Pro, màu lấy từ tiền polymer (xanh lá 100k = net, xanh dương 500k = bảo hiểm, đỏ thẫm = thuế).
+  Điểm nhấn duy nhất là con số net và thanh chia lương. Tránh các mẫu thiết kế "trông như AI làm" (xem skill frontend-design).
+- Chạy: `npm run dev` · `npm test` · `npm run check` · `npm run build`.
+
+## Checklist
+
+### Tuần 1 — Phần tính toán ✅
+- [x] Dựng project Astro + TypeScript + Vitest
+- [x] Quy định 2026 kèm nguồn: biểu thuế 5 bậc, giảm trừ 15,5tr/6,2tr, bảo hiểm, trần đóng, lương cơ sở theo kỳ
+- [x] `grossToNet`, `netToGross`, `compareWithOldLaw`, 23 test (đã đối chiếu khớp từng đồng với Aniday)
+
+### Tuần 2 — Giao diện ✅ (phần lớn)
+- [x] Máy tính Gross↔Net, tính ngay khi gõ, link chia sẻ qua URL
+- [x] Tùy chỉnh: lương đóng bảo hiểm, tiền làm thêm giờ (miễn thuế), không đóng bảo hiểm
+- [x] So sánh với luật cũ, thuế theo từng bậc, chi phí doanh nghiệp
+- [x] Nội dung SEO cơ bản + FAQ có dữ liệu cấu trúc (FAQPage)
+- [ ] **Tiếp theo:** thanh ghim cuối màn hình trên điện thoại hiện số net (kết quả đang nằm dưới form)
+- [ ] Ảnh chia sẻ (Open Graph image), favicon riêng
+- [ ] Rà soát accessibility (bàn phím, trình đọc màn hình)
+
+### Tuần 3 — Trang SEO
+- [ ] Mỗi trang trả lời một câu hỏi đang được tìm nhiều: "thuế TNCN 2026 tính như thế nào",
+      "biểu thuế TNCN 5 bậc 2026", "tiền tăng ca có tính thuế TNCN không", "giảm trừ gia cảnh 2026",
+      "lương bao nhiêu thì phải đóng thuế TNCN"
+- [ ] Sitemap, robots.txt, `site` trong astro.config, liên kết nội bộ giữa các trang
+- [ ] Kiểm tra Lighthouse (tốc độ, SEO)
+
+### Tuần 4 — Ra mắt
+- [ ] **Chủ dự án:** chọn và mua tên miền (tên ngắn có từ khóa, kiểu "tinhthue…" hay "luongnet…")
+- [ ] Đưa lên Cloudflare Pages, gắn tên miền
+- [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
+- [ ] Trang Giới thiệu, Chính sách bảo mật (cần cho AdSense)
+
+### Sau khi ra mắt
+- [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic
+- [ ] Công cụ quyết toán thuế cả năm (cao điểm tháng 3–4)
+- [ ] Công cụ tính lương hưu (dùng lại phần tính bảo hiểm), trang lịch trả và mức tăng lương hưu
+- [ ] Theo dõi văn bản mới: nghị định hướng dẫn Luật 109 (giảm trừ y tế, giáo dục, bảo hiểm hưu trí bổ sung), lương tối thiểu vùng 2027, lương cơ sở mới
+
+## Ghi chú cách làm việc
+
+- Khi trình duyệt tích hợp hoặc web fetch bị chặn (Thư viện Pháp luật, Google Trends), dùng Claude in Chrome của chủ dự án để tra.
+  Thư viện Pháp luật chặn cả Chrome bằng bước xác minh không phải bot, nên dùng nguồn khác (EY, LuatVietnam, Tuổi Trẻ, báo chính thống).
+- Google Ads Keyword Planner: tài khoản bắt tạo chiến dịch mới vào được. **Không** tự tạo chiến dịch hoặc nhập thông tin thanh toán; để chủ dự án tự làm nếu cần.
+- Không commit hoặc push nếu chưa được yêu cầu.
+
+## Nhật ký
+
+- **14/12/2026:** Chọn hướng (thuế TNCN thay vì lương hưu và giá vàng) dựa trên Google Trends. Dựng project,
+  viết phần tính toán và test, đối chiếu với Aniday. Làm giao diện máy tính và nội dung SEO cơ bản. Đã commit.
+  Buổi sau: bắt đầu từ thanh ghim trên điện thoại, rồi sang tuần 3 (các trang SEO).

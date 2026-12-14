@@ -1,16 +1,560 @@
 ---
+import Base from '../layouts/Base.astro';
+import {
+  DEPENDENT_DEDUCTION,
+  PERSONAL_DEDUCTION,
+  TAX_BRACKETS_2026,
+  REGIONAL_MINIMUM_WAGE_2026,
+} from '../lib/tax/rules';
+import { formatBp, formatNumber } from '../lib/format';
+
+const title = 'Tính lương Gross sang Net và thuế TNCN 2026 (biểu thuế 5 bậc mới)';
+const description =
+  'Nhập lương gross hoặc net để biết ngay lương thực nhận, tiền bảo hiểm và thuế TNCN theo Luật 109/2025, giảm trừ gia cảnh 15,5 triệu. So sánh số thuế với luật cũ.';
+
+const faq = [
+  {
+    q: 'Thuế TNCN năm 2026 tính như thế nào?',
+    a: 'Lấy lương gross trừ bảo hiểm bắt buộc (10,5%), trừ giảm trừ bản thân 15,5 triệu và 6,2 triệu cho mỗi người phụ thuộc, rồi áp biểu thuế lũy tiến 5 bậc: 5%, 10%, 20%, 30% và 35%.',
+  },
+  {
+    q: 'Tiền tăng ca có tính thuế TNCN không?',
+    a: 'Theo Luật Thuế TNCN 109/2025/QH15, tiền làm thêm giờ, làm ca đêm và tiền nghỉ phép chưa dùng theo quy định được miễn thuế hoàn toàn. Nhập khoản này ở mục "Tùy chỉnh thêm" để công cụ không tính thuế trên đó.',
+  },
+  {
+    q: 'Lương bao nhiêu thì phải đóng thuế TNCN từ năm 2026?',
+    a: 'Người không có người phụ thuộc và đóng bảo hiểm trên toàn bộ lương chỉ bắt đầu nộp thuế khi lương gross trên khoảng 17,3 triệu đồng mỗi tháng. Mỗi người phụ thuộc nâng mức này thêm khoảng 6,9 triệu.',
+  },
+  {
+    q: 'Biểu thuế mới áp dụng từ khi nào?',
+    a: 'Luật 109/2025/QH15 có hiệu lực từ 01/7/2026, nhưng biểu thuế 5 bậc và mức giảm trừ gia cảnh mới (Nghị quyết 110/2025/UBTVQH15) áp dụng cho thu nhập từ tiền lương của cả kỳ tính thuế 2026, tức từ 01/01/2026.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Tính lương Gross Net và thuế TNCN 2026',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    inLanguage: 'vi',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+let lower = 0;
+const bracketRows = TAX_BRACKETS_2026.map((b) => {
+  const from = lower;
+  lower = b.upTo ?? lower;
+  const range =
+    b.upTo === null
+      ? `Trên ${formatNumber(from / 1e6)} triệu`
+      : from === 0
+        ? `Đến ${formatNumber(b.upTo / 1e6)} triệu`
+        : `Trên ${formatNumber(from / 1e6)} đến ${formatNumber(b.upTo / 1e6)} triệu`;
+  return { range, rate: formatBp(b.rateBp) };
+});
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <main class="page">
+    <header class="intro">
+      <h1>Tính lương net và thuế TNCN 2026</h1>
+      <p class="lead">
+        Nhập lương gross để biết số tiền thực nhận, hoặc nhập lương net để biết cần thỏa thuận gross bao nhiêu.
+        Áp dụng biểu thuế 5 bậc và giảm trừ gia cảnh 15,5 triệu.
+      </p>
+    </header>
+
+    <div class="tool" id="calculator">
+      <form class="inputs" id="calc-form" novalidate>
+        <fieldset class="mode">
+          <legend class="visually-hidden">Chiều tính</legend>
+          <label><input type="radio" name="mode" value="g2n" checked /><span>Gross sang Net</span></label>
+          <label><input type="radio" name="mode" value="n2g" /><span>Net sang Gross</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="amount" id="amount-label">Lương gross mỗi tháng</label>
+          <div class="money">
+            <input id="amount" name="amount" inputmode="numeric" autocomplete="off" value="30.000.000" />
+            <span aria-hidden="true">đ</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dependents">Số người phụ thuộc</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Bớt một người phụ thuộc">−</button>
+            <input id="dependents" name="dependents" inputmode="numeric" value="0" />
+            <button type="button" data-step="1" aria-label="Thêm một người phụ thuộc">+</button>
+          </div>
+          <p class="hint">Con, cha mẹ... đã đăng ký giảm trừ. Mỗi người được trừ {formatNumber(DEPENDENT_DEDUCTION)} đ.</p>
+        </div>
+
+        <div class="field">
+          <label for="region">Nơi làm việc</label>
+          <select id="region" name="region">
+            {
+              ([1, 2, 3, 4] as const).map((r) => (
+                <option value={r}>
+                  Vùng {['I', 'II', 'III', 'IV'][r - 1]} (lương tối thiểu {formatNumber(REGIONAL_MINIMUM_WAGE_2026[r])} đ)
+                </option>
+              ))
+            }
+          </select>
+          <p class="hint">Vùng I gồm nội thành Hà Nội, TP.HCM và các đô thị lớn. Chỉ ảnh hưởng mức trần bảo hiểm thất nghiệp.</p>
+        </div>
+
+        <div class="field">
+          <label for="period">Kỳ lương</label>
+          <select id="period" name="period">
+            <option value="2026-07">Từ tháng 7/2026</option>
+            <option value="2026-01">Tháng 1 đến 6/2026</option>
+          </select>
+          <p class="hint">Lương cơ sở tăng từ 2,34 lên 2,53 triệu từ 01/7/2026, nên mức trần BHXH, BHYT tăng lên 50,6 triệu.</p>
+        </div>
+
+        <details class="more">
+          <summary>Tùy chỉnh thêm</summary>
+          <div class="field">
+            <label for="insurance">Lương đóng bảo hiểm</label>
+            <div class="money">
+              <input id="insurance" name="insurance" inputmode="numeric" autocomplete="off" placeholder="Bằng lương gross" />
+              <span aria-hidden="true">đ</span>
+            </div>
+            <p class="hint">Nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn lương thực tế. Xem trên phiếu lương hoặc app VssID.</p>
+          </div>
+          <div class="field">
+            <label for="exempt">Tiền làm thêm giờ, ca đêm</label>
+            <div class="money">
+              <input id="exempt" name="exempt" inputmode="numeric" autocomplete="off" placeholder="0" />
+              <span aria-hidden="true">đ</span>
+            </div>
+            <p class="hint">Đã nằm trong lương gross. Khoản này được miễn thuế từ năm 2026.</p>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="no-insurance" name="noInsurance" />
+            <span>Không đóng bảo hiểm bắt buộc</span>
+          </label>
+        </details>
+      </form>
+
+      <section class="result" aria-live="polite" aria-labelledby="result-heading">
+        <h2 id="result-heading" class="visually-hidden">Kết quả</h2>
+        <p class="headline-label" id="headline-label">Lương net mỗi tháng</p>
+        <p class="headline" id="headline">26.215.000 đ</p>
+
+        <div class="split" id="split" role="img" aria-label="Lương gross được chia thành lương net, bảo hiểm và thuế">
+          <span class="seg seg-net" data-seg="net"></span>
+          <span class="seg seg-si" data-seg="si"></span>
+          <span class="seg seg-hi" data-seg="hi"></span>
+          <span class="seg seg-ui" data-seg="ui"></span>
+          <span class="seg seg-tax" data-seg="tax"></span>
+        </div>
+
+        <dl class="breakdown" id="breakdown"></dl>
+
+        <p class="compare" id="compare"></p>
+
+        <details class="brackets">
+          <summary>Thuế theo từng bậc</summary>
+          <table>
+            <thead><tr><th scope="col">Bậc</th><th scope="col">Thu nhập trong bậc</th><th scope="col">Thuế</th></tr></thead>
+            <tbody id="bracket-body"></tbody>
+          </table>
+        </details>
+
+        <div class="employer" id="employer"></div>
+
+        <div class="actions">
+          <button type="button" id="copy-link">Sao chép liên kết kết quả</button>
+          <span class="toast" id="toast" role="status"></span>
+        </div>
+      </section>
+    </div>
+
+    <article class="content">
+      <section>
+        <h2>Cách tính lương net năm 2026</h2>
+        <ol>
+          <li>Trừ bảo hiểm bắt buộc phần người lao động đóng: BHXH 8%, BHYT 1,5%, BHTN 1% trên lương đóng bảo hiểm.</li>
+          <li>Trừ giảm trừ gia cảnh: {formatNumber(PERSONAL_DEDUCTION)} đ cho bản thân và {formatNumber(DEPENDENT_DEDUCTION)} đ cho mỗi người phụ thuộc. Phần tiền làm thêm giờ, ca đêm cũng được trừ ra vì miễn thuế.</li>
+          <li>Phần còn lại là thu nhập tính thuế. Áp biểu thuế lũy tiến 5 bậc bên dưới để ra thuế TNCN.</li>
+          <li>Lương net bằng lương gross trừ bảo hiểm và thuế TNCN.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Biểu thuế TNCN 5 bậc từ năm 2026</h2>
+        <table class="rates">
+          <thead><tr><th scope="col">Thu nhập tính thuế mỗi tháng</th><th scope="col">Thuế suất</th></tr></thead>
+          <tbody>
+            {bracketRows.map((r) => <tr><td>{r.range}</td><td>{r.rate}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="source">Theo Luật Thuế thu nhập cá nhân số 109/2025/QH15. Biểu cũ có 7 bậc, bậc cao nhất 35% áp dụng từ 80 triệu.</p>
+      </section>
+
+      <section>
+        <h2>Câu hỏi thường gặp</h2>
+        {
+          faq.map((f) => (
+            <details class="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </section>
+
+      <p class="disclaimer">
+        Kết quả mang tính tham khảo, dựa trên quy định đang có hiệu lực. Cập nhật ngày 14/12/2026.
+        Số thuế thực tế có thể khác nếu bạn có thu nhập khác hoặc khoản giảm trừ khác.
+      </p>
+    </article>
+  </main>
+</Base>
+
+<script>
+  import '../scripts/calculator';
+</script>
+
+<style>
+  .page {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem) 4rem;
+  }
+
+  .intro {
+    max-width: 40rem;
+    margin-bottom: 2rem;
+  }
+  .intro h1 {
+    font-size: var(--fs-xl);
+    margin-bottom: 0.75rem;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  .tool {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 52rem) {
+    .tool {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Inputs */
+  .inputs {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field > label {
+    font-weight: 500;
+  }
+  .hint {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  .money {
+    position: relative;
+  }
+  .money input,
+  select,
+  .stepper input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    padding: 0.7rem 0.85rem;
+  }
+  .money input {
+    padding-right: 2rem;
+    font-size: var(--fs-md);
+    font-weight: 500;
+  }
+  .money span {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--muted);
+  }
+  #amount {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+  }
+
+  .mode {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    padding: 3px;
+    margin: 0;
+    background: var(--surface);
+  }
+  .mode label {
+    position: relative;
+    text-align: center;
+    cursor: pointer;
+  }
+  .mode input {
+    position: absolute;
+    opacity: 0;
+  }
+  .mode span {
+    display: block;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .mode input:checked + span {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .mode input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .stepper {
+    display: grid;
+    grid-template-columns: 3rem 1fr 3rem;
+    gap: 0.5rem;
+  }
+  .stepper input {
+    text-align: center;
+    font-weight: 500;
+  }
+  .stepper button {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: var(--radius-field);
+    font-size: var(--fs-md);
+    cursor: pointer;
+  }
+
+  .more summary,
+  .brackets summary,
+  .faq summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .more[open] {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .check {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .check input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--ink);
+  }
+
+  /* Result */
+  .result {
+    background: var(--surface);
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--line);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    gap: 1.25rem;
+  }
+  .headline-label {
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: -1rem;
+  }
+  .headline {
+    font-size: var(--fs-hero);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--net);
+  }
+
+  .split {
+    display: flex;
+    height: 1.25rem;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--line);
+  }
+  .seg {
+    height: 100%;
+    transition: flex-basis 0.25s ease;
+    flex: 0 0 0;
+  }
+  .seg-net { background: var(--net); }
+  .seg-si { background: var(--si); }
+  .seg-hi { background: var(--hi); }
+  .seg-ui { background: var(--ui); }
+  .seg-tax { background: var(--tax); }
+
+  .breakdown {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .breakdown :global(dt),
+  .breakdown :global(dd) {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+  }
+  .breakdown :global(dd) {
+    text-align: right;
+    font-weight: 500;
+  }
+  .breakdown :global(dt) {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .breakdown :global(.swatch) {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    flex: none;
+  }
+  .breakdown :global(.sub) {
+    color: var(--muted);
+  }
+  .breakdown :global(.total) {
+    font-weight: 700;
+    border-bottom: none;
+  }
+
+  .compare {
+    background: color-mix(in srgb, var(--net) 9%, var(--surface));
+    border-radius: var(--radius-field);
+    padding: 0.85rem 1rem;
+    line-height: 1.5;
+  }
+  .compare:empty {
+    display: none;
+  }
+
+  .brackets table,
+  .rates {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+  }
+  .brackets th,
+  .brackets :global(td),
+  .rates th,
+  .rates td {
+    text-align: left;
+    padding: 0.5rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .brackets th:last-child,
+  .brackets :global(td:last-child),
+  .rates th:last-child,
+  .rates td:last-child {
+    text-align: right;
+  }
+  th {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .employer {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  #copy-link {
+    background: var(--ink);
+    color: var(--surface);
+    border: none;
+    border-radius: var(--radius-field);
+    padding: 0.65rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .toast {
+    color: var(--net);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+
+  /* Article */
+  .content {
+    max-width: 42rem;
+    margin-top: 4rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .content h2 {
+    font-size: var(--fs-lg);
+    margin-bottom: 1rem;
+  }
+  .content ol {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .source,
+  .disclaimer {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+  .faq {
+    border-bottom: 1px solid var(--line);
+    padding: 0.85rem 0;
+  }
+  .faq p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+</style>

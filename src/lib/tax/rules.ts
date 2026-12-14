@@ -30,6 +30,20 @@ export const TAX_BRACKETS_2026: readonly TaxBracket[] = [
 export const PERSONAL_DEDUCTION = 15_500_000;
 export const DEPENDENT_DEDUCTION = 6_200_000;
 
+/** Previous law (Luật Thuế TNCN 2007, sửa đổi) — 7 brackets, used for the "old vs new" comparison. */
+export const TAX_BRACKETS_2025: readonly TaxBracket[] = [
+  { upTo: 5_000_000, rateBp: 500 },
+  { upTo: 10_000_000, rateBp: 1000 },
+  { upTo: 18_000_000, rateBp: 1500 },
+  { upTo: 32_000_000, rateBp: 2000 },
+  { upTo: 52_000_000, rateBp: 2500 },
+  { upTo: 80_000_000, rateBp: 3000 },
+  { upTo: null, rateBp: 3500 },
+];
+/** Nghị quyết 954/2020/UBTVQH14. */
+export const PERSONAL_DEDUCTION_2025 = 11_000_000;
+export const DEPENDENT_DEDUCTION_2025 = 4_400_000;
+
 /** Employee contribution rates. */
 export const EMPLOYEE_RATES_BP = {
   socialInsurance: 800, // BHXH

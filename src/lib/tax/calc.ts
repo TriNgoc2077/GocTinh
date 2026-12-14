@@ -3,7 +3,10 @@ import {
   EMPLOYEE_RATES_BP,
   EMPLOYER_RATES_BP,
   INSURANCE_CAP_MULTIPLE,
+  DEPENDENT_DEDUCTION_2025,
   PERSONAL_DEDUCTION,
+  PERSONAL_DEDUCTION_2025,
+  TAX_BRACKETS_2025,
   TAX_BRACKETS_2026,
   baseSalary,
   regionalMinimumWage,
@@ -183,4 +186,36 @@ export function netToGross(input: NetInput): SalaryResult {
     else lo = mid;
   }
   return calc(hi);
+}
+
+export interface OldLawComparison {
+  /** Taxable income under the previous law (11M / 4.4M deductions). */
+  taxableIncome: number;
+  incomeTax: number;
+  net: number;
+  /** Monthly tax saved under the new law (>= 0 in practice). */
+  monthlySaving: number;
+}
+
+/**
+ * Same salary under the previous PIT law (7 brackets, 11M / 4.4M deductions),
+ * keeping insurance identical so the difference reflects the tax law only.
+ * Overtime is treated as exempt in both cases, matching the new law's input.
+ */
+export function compareWithOldLaw(result: SalaryResult, dependents: number): OldLawComparison {
+  const taxableIncome = Math.max(
+    0,
+    result.gross -
+      result.taxExemptIncome -
+      result.employeeInsurance.total -
+      PERSONAL_DEDUCTION_2025 -
+      dependents * DEPENDENT_DEDUCTION_2025,
+  );
+  const incomeTax = progressiveTax(taxableIncome, TAX_BRACKETS_2025).total;
+  return {
+    taxableIncome,
+    incomeTax,
+    net: result.gross - result.employeeInsurance.total - incomeTax,
+    monthlySaving: incomeTax - result.incomeTax,
+  };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { grossToNet, netToGross, progressiveTax } from './calc';
+import { compareWithOldLaw, grossToNet, netToGross, progressiveTax } from './calc';
 
 const H1_2026 = { year: 2026, month: 3 };
 const H2_2026 = { year: 2026, month: 9 };
@@ -119,5 +119,22 @@ describe('netToGross', () => {
 
   it('handles zero', () => {
     expect(netToGross({ net: 0, dependents: 0, region: 1, period: H1_2026 }).gross).toBe(0);
+  });
+});
+
+describe('compareWithOldLaw (cross-checked with Aniday, 14/12/2026)', () => {
+  it('30M, no dependents', () => {
+    const r = grossToNet({ gross: 30_000_000, dependents: 0, region: 1, period: H1_2026 });
+    const old = compareWithOldLaw(r, 0);
+    expect(old.taxableIncome).toBe(15_850_000);
+    expect(old.incomeTax).toBe(1_627_500);
+    expect(old.monthlySaving).toBe(992_500);
+  });
+
+  it('100M, 1 dependent', () => {
+    const r = grossToNet({ gross: 100_000_000, dependents: 1, region: 1, period: H2_2026 });
+    const old = compareWithOldLaw(r, 1);
+    expect(old.taxableIncome).toBe(78_793_000);
+    expect(old.incomeTax).toBe(17_787_900);
   });
 });
