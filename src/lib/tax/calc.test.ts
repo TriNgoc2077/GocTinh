@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'vitest';
+import { grossToNet, netToGross, progressiveTax } from './calc';
+
+const H1_2026 = { year: 2026, month: 3 };
+const H2_2026 = { year: 2026, month: 9 };
+
+describe('progressiveTax (5 brackets, Law 109/2025/QH15)', () => {
+  it.each([
+    [0, 0],
+    [10_000_000, 500_000],
+    [30_000_000, 2_500_000], // 0.5 + 2.0
+    [60_000_000, 8_500_000], // + 6.0
+    [100_000_000, 20_500_000], // + 12.0
+    [150_000_000, 38_000_000], // + 17.5
+  ])('taxable %i -> tax %i', (taxable, tax) => {
+    expect(progressiveTax(taxable).total).toBe(tax);
+  });
+});
+
+describe('grossToNet — spec test cases (docs/tax-rules-2026.md §6)', () => {
+  it('TC1: 15M, no dependents -> no tax', () => {
+    const r = grossToNet({ gross: 15_000_000, dependents: 0, region: 1, period: H1_2026 });
+    expect(r.employeeInsurance.total).toBe(1_575_000);
+    expect(r.taxableIncome).toBe(0);
+    expect(r.incomeTax).toBe(0);
+    expect(r.net).toBe(13_425_000);
+  });
+
+  it('TC2: 30M, no dependents', () => {
+    const r = grossToNet({ gross: 30_000_000, dependents: 0, region: 1, period: H1_2026 });
+    expect(r.employeeInsurance.total).toBe(3_150_000);
+    expect(r.taxableIncome).toBe(11_350_000);
+    expect(r.incomeTax).toBe(635_000);
+    expect(r.net).toBe(26_215_000);
+  });
+
+  it('TC3: 100M, 1 dependent, after 01/07/2026 -> insurance caps apply', () => {
+    const r = grossToNet({ gross: 100_000_000, dependents: 1, region: 1, period: H2_2026 });
+    expect(r.employeeInsurance.socialInsurance).toBe(4_048_000); // 50.6M * 8%
+    expect(r.employeeInsurance.healthInsurance).toBe(759_000); // 50.6M * 1.5%
+    expect(r.employeeInsurance.unemploymentInsurance).toBe(1_000_000); // under 106.2M cap
+    expect(r.employeeInsurance.total).toBe(5_807_000);
+    expect(r.taxableIncome).toBe(72_493_000);
+    expect(r.incomeTax).toBe(12_247_900);
+    expect(r.net).toBe(81_945_100);
+  });
+});
+
+describe('grossToNet — rules', () => {
+  it('uses the lower base-salary cap before 01/07/2026 (46.8M)', () => {
+    const r = grossToNet({ gross: 100_000_000, dependents: 0, region: 1, period: H1_2026 });
+    expect(r.employeeInsurance.socialInsurance).toBe(3_744_000); // 46.8M * 8%
+  });
+
+  it('caps unemployment insurance at 20x regional minimum wage', () => {
+    const r = grossToNet({ gross: 200_000_000, dependents: 0, region: 4, period: H2_2026 });
+    expect(r.employeeInsurance.unemploymentInsurance).toBe(740_000); // 74M * 1%
+  });
+
+  it('excludes overtime from taxable income and default insurance salary', () => {
+    const base = grossToNet({ gross: 30_000_000, dependents: 0, region: 1, period: H1_2026 });
+    const withOt = grossToNet({
+      gross: 35_000_000,
+      taxExemptIncome: 5_000_000,
+      dependents: 0,
+      region: 1,
+      period: H1_2026,
+    });
+    expect(withOt.insuranceSalary).toBe(30_000_000);
+    expect(withOt.taxableIncome).toBe(base.taxableIncome);
+    expect(withOt.net).toBe(base.net + 5_000_000);
+  });
+
+  it('supports a separate insurance salary', () => {
+    const r = grossToNet({
+      gross: 30_000_000,
+      insuranceSalary: 10_000_000,
+      dependents: 0,
+      region: 1,
+      period: H1_2026,
+    });
+    expect(r.employeeInsurance.total).toBe(1_050_000);
+  });
+
+  it('supports no compulsory insurance', () => {
+    const r = grossToNet({ gross: 20_000_000, dependents: 0, region: 1, period: H1_2026, noInsurance: true });
+    expect(r.employeeInsurance.total).toBe(0);
+    expect(r.taxableIncome).toBe(4_500_000);
+  });
+
+  it('computes employer cost at 21.5%', () => {
+    const r = grossToNet({ gross: 20_000_000, dependents: 0, region: 1, period: H1_2026 });
+    expect(r.employerInsurance.total).toBe(4_300_000);
+    expect(r.employerCost).toBe(24_300_000);
+  });
+
+  it('rejects invalid input', () => {
+    const p = { region: 1 as const, period: H1_2026 };
+    expect(() => grossToNet({ gross: -1, dependents: 0, ...p })).toThrow(RangeError);
+    expect(() => grossToNet({ gross: 1, dependents: 1.5, ...p })).toThrow(RangeError);
+    expect(() => grossToNet({ gross: 1, taxExemptIncome: 2, dependents: 0, ...p })).toThrow(RangeError);
+  });
+});
+
+describe('netToGross', () => {
+  it.each([13_425_000, 26_215_000, 81_945_100])('round-trips net %i', (net) => {
+    const period = net > 50_000_000 ? H2_2026 : H1_2026;
+    const dependents = net > 50_000_000 ? 1 : 0;
+    const r = netToGross({ net, dependents, region: 1, period });
+    expect(r.net).toBeGreaterThanOrEqual(net);
+    // Smallest such gross: 1 VND less must fall short.
+    expect(grossToNet({ gross: r.gross - 1, dependents, region: 1, period }).net).toBeLessThan(net);
+  });
+
+  it('recovers spec gross values', () => {
+    expect(netToGross({ net: 26_215_000, dependents: 0, region: 1, period: H1_2026 }).gross).toBe(30_000_000);
+    expect(netToGross({ net: 81_945_100, dependents: 1, region: 1, period: H2_2026 }).gross).toBe(100_000_000);
+  });
+
+  it('handles zero', () => {
+    expect(netToGross({ net: 0, dependents: 0, region: 1, period: H1_2026 }).gross).toBe(0);
+  });
+});
