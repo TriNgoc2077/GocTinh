@@ -1,0 +1,124 @@
+---
+import Article from '../layouts/Article.astro';
+import { compareWithOldLaw, grossToNet, quickTaxTable, type QuickTaxRow } from '../lib/tax/calc';
+import { DEPENDENT_DEDUCTION_2025, PERSONAL_DEDUCTION_2025, TAX_BRACKETS_2025 } from '../lib/tax/rules';
+import { formatBp, formatMillions, formatNumber, formatVnd } from '../lib/format';
+import { calcLink } from '../lib/guides';
+
+const range = (r: QuickTaxRow) =>
+  r.upTo === null
+    ? `Trên ${formatNumber(r.from / 1e6)} triệu`
+    : r.from === 0
+      ? `Đến ${formatNumber(r.upTo / 1e6)} triệu`
+      : `Trên ${formatNumber(r.from / 1e6)} đến ${formatNumber(r.upTo / 1e6)} triệu`;
+const quick = (r: QuickTaxRow) =>
+  r.subtract === 0 ? `TNTT × ${formatBp(r.rateBp)}` : `TNTT × ${formatBp(r.rateBp)} − ${formatMillions(r.subtract, 2)}`;
+
+const newRows = quickTaxTable();
+const oldRows = quickTaxTable(TAX_BRACKETS_2025);
+
+const period = { year: 2026, month: 7 };
+const compare = [15, 20, 30, 50, 80, 120].map((mil) => {
+  const r = grossToNet({ gross: mil * 1e6, dependents: 0, region: 1, period });
+  const old = compareWithOldLaw(r, 0);
+  return { gross: r.gross, oldTax: old.incomeTax, newTax: r.incomeTax, saving: old.monthlySaving };
+});
+
+const sample = 45_000_000;
+const sampleRow = newRows.findLast((r) => sample > r.from)!;
+const sampleTax = (sample * sampleRow.rateBp) / 10_000 - sampleRow.subtract;
+
+const faq = [
+  {
+    q: 'Biểu thuế 5 bậc áp dụng từ khi nào?',
+    a: 'Luật 109/2025/QH15 có hiệu lực từ 01/7/2026, nhưng quy định về thu nhập từ tiền lương của cá nhân cư trú áp dụng cho cả kỳ tính thuế 2026, tức thu nhập từ 01/01/2026.',
+  },
+  {
+    q: 'Biểu thuế 5 bậc có áp dụng cho lao động không cư trú không?',
+    a: 'Không. Biểu lũy tiến từng phần chỉ áp dụng cho thu nhập từ tiền lương của cá nhân cư trú. Cá nhân không cư trú nộp thuế theo thuế suất toàn phần trên thu nhập.',
+  },
+  {
+    q: 'TNTT trong bảng tính nhanh là gì?',
+    a: 'TNTT là thu nhập tính thuế: lương gross trừ bảo hiểm bắt buộc, thu nhập miễn thuế và giảm trừ gia cảnh. Không phải lương gross.',
+  },
+];
+---
+
+<Article
+  title="Biểu thuế TNCN 5 bậc 2026 và cách tính nhanh (so với biểu 7 bậc cũ)"
+  description="Biểu thuế TNCN lũy tiến 5 bậc năm 2026 theo Luật 109/2025: 5%, 10%, 20%, 30%, 35%. Bảng tính thuế rút gọn, so sánh biểu 7 bậc cũ và số thuế giảm theo từng mức lương."
+  h1="Biểu thuế TNCN 5 bậc năm 2026"
+  crumb="Biểu thuế TNCN 5 bậc"
+  faq={faq}
+>
+  <p class="answer">
+    Từ kỳ tính thuế 2026, thuế TNCN trên tiền lương tính theo biểu lũy tiến 5 bậc: 5%, 10%, 20%, 30% và 35%. Biểu cũ có
+    7 bậc. Các bậc mới rộng hơn, nên cùng một mức thu nhập phải nộp ít thuế hơn.
+  </p>
+
+  <h2>Biểu thuế và cách tính nhanh</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Thu nhập tính thuế (TNTT) mỗi tháng, theo Luật 109/2025/QH15</caption>
+      <thead><tr><th scope="col">Bậc</th><th scope="col">Thu nhập tính thuế/tháng</th><th scope="col" class="num">Thuế suất</th><th scope="col">Tính nhanh</th></tr></thead>
+      <tbody>
+        {newRows.map((r, i) => <tr><td>{i + 1}</td><td>{range(r)}</td><td class="num">{formatBp(r.rateBp)}</td><td>{quick(r)}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Ví dụ: thu nhập tính thuế {formatMillions(sample)} thuộc bậc {newRows.indexOf(sampleRow) + 1}. Thuế ={' '}
+    {formatMillions(sample)} × {formatBp(sampleRow.rateBp)} − {formatMillions(sampleRow.subtract, 2)} ={' '}
+    {formatVnd(sampleTax)}. Kết quả giống hệt cách chia từng bậc rồi cộng lại.
+  </p>
+  <p class="note">
+    Thu nhập tính thuế không phải lương gross. Phải trừ bảo hiểm và giảm trừ gia cảnh trước.
+    Xem <a href="/thue-tncn-2026-tinh-nhu-the-nao/">cách tính thuế TNCN từng bước</a>, hoặc{' '}
+    <a href="/">nhập lương vào máy tính</a> để ra ngay.
+  </p>
+
+  <h2>Biểu thuế 7 bậc cũ (đến hết năm 2025)</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Biểu thuế cũ, áp dụng cùng giảm trừ {formatMillions(PERSONAL_DEDUCTION_2025)} bản thân,
+        {formatMillions(DEPENDENT_DEDUCTION_2025)} người phụ thuộc</caption>
+      <thead><tr><th scope="col">Bậc</th><th scope="col">Thu nhập tính thuế/tháng</th><th scope="col" class="num">Thuế suất</th><th scope="col">Tính nhanh</th></tr></thead>
+      <tbody>
+        {oldRows.map((r, i) => <tr><td>{i + 1}</td><td>{range(r)}</td><td class="num">{formatBp(r.rateBp)}</td><td>{quick(r)}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Điểm khác chính: bỏ các mức 15% và 25%; bậc 5% mở rộng tới 10 triệu; mức 35% chỉ áp dụng trên 100 triệu thay vì trên 80
+    triệu.
+  </p>
+
+  <h2>Thuế mỗi tháng giảm bao nhiêu?</h2>
+  <p>
+    Bảng dưới so sánh cùng một mức lương gross, không có người phụ thuộc, đóng bảo hiểm trên toàn bộ lương. Phần giảm đến từ
+    cả biểu thuế mới lẫn mức giảm trừ gia cảnh mới.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <caption>Thuế TNCN mỗi tháng theo luật cũ và luật mới, vùng I, từ tháng 7/2026</caption>
+      <thead><tr><th scope="col">Lương gross</th><th scope="col" class="num">Luật cũ</th><th scope="col" class="num">Luật mới</th><th scope="col" class="num">Giảm</th></tr></thead>
+      <tbody>
+        {
+          compare.map((c) => (
+            <tr>
+              <td><a href={calcLink({ luong: c.gross })}>{formatMillions(c.gross)}</a></td>
+              <td class="num">{formatVnd(c.oldTax)}</td>
+              <td class="num">{formatVnd(c.newTax)}</td>
+              <td class="num">{formatVnd(c.saving)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <a class="cta" href="/">So sánh với lương của bạn</a>
+
+  <p class="source">
+    Căn cứ: Luật Thuế TNCN số 109/2025/QH15 (thông qua 10/12/2025). Biểu cũ theo Luật Thuế TNCN 2007 sửa đổi.
+  </p>
+</Article>

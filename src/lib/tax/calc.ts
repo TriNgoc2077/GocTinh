@@ -219,3 +219,46 @@ export function compareWithOldLaw(result: SalaryResult, dependents: number): Old
     monthlySaving: incomeTax - result.incomeTax,
   };
 }
+
+export type ThresholdInput = Omit<SalaryInput, 'gross' | 'insuranceSalary' | 'taxExemptIncome'>;
+
+/**
+ * Highest monthly gross with no taxable income, assuming insurance is paid on the
+ * full salary and there is no tax-exempt income. One đồng more makes income taxable.
+ * With `oldLaw`, uses the previous deductions (11M / 4.4M) for comparison.
+ */
+export function taxFreeGrossLimit(input: ThresholdInput, oldLaw = false): number {
+  const taxable = (gross: number) => {
+    const r = grossToNet({ ...input, gross });
+    return oldLaw ? compareWithOldLaw(r, input.dependents).taxableIncome : r.taxableIncome;
+  };
+  let lo = 0; // taxable(lo) === 0
+  let hi = PERSONAL_DEDUCTION * 2 + input.dependents * DEPENDENT_DEDUCTION * 2; // taxable(hi) > 0
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (taxable(mid) > 0) hi = mid;
+    else lo = mid;
+  }
+  return lo;
+}
+
+export interface QuickTaxRow {
+  /** Lower bound of taxable income (exclusive) for this bracket. */
+  from: number;
+  upTo: number | null;
+  rateBp: number;
+  /** tax = taxableIncome × rate − subtract, for taxable income inside this bracket. */
+  subtract: number;
+}
+
+/** Shortcut form of the progressive table ("cách tính rút gọn"). */
+export function quickTaxTable(brackets: readonly TaxBracket[] = TAX_BRACKETS_2026): QuickTaxRow[] {
+  let from = 0;
+  return brackets.map((b) => {
+    // Full progressive tax at `from` minus a flat rate on `from` gives the constant.
+    const subtract = applyBp(from, b.rateBp) - progressiveTax(from, brackets).total;
+    const row = { from, upTo: b.upTo, rateBp: b.rateBp, subtract: Math.round(subtract) };
+    from = b.upTo ?? from;
+    return row;
+  });
+}

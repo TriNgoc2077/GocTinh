@@ -1,0 +1,103 @@
+---
+import Article from '../layouts/Article.astro';
+import WorkedExample from '../components/WorkedExample.astro';
+import { grossToNet, taxFreeGrossLimit } from '../lib/tax/calc';
+import {
+  DEPENDENT_DEDUCTION,
+  EMPLOYEE_RATES_BP,
+  EMPLOYEE_TOTAL_BP,
+  INSURANCE_CAP_MULTIPLE,
+  PERSONAL_DEDUCTION,
+  baseSalary,
+} from '../lib/tax/rules';
+import { formatBp, formatMillions, formatNumber, formatVnd } from '../lib/format';
+import { calcLink } from '../lib/guides';
+
+const period = { year: 2026, month: 7 };
+const ex1 = grossToNet({ gross: 30_000_000, dependents: 0, region: 1, period });
+const ex2 = grossToNet({ gross: 50_000_000, dependents: 2, region: 1, period });
+const cap = INSURANCE_CAP_MULTIPLE * baseSalary(period);
+const limit = taxFreeGrossLimit({ dependents: 0, region: 1, period });
+const ins = formatBp(EMPLOYEE_TOTAL_BP);
+const m = (n: number) => `${formatNumber(n / 1e6)} triệu`;
+
+const faq = [
+  {
+    q: 'Thuế TNCN trừ hàng tháng hay cuối năm?',
+    a: 'Công ty khấu trừ thuế mỗi tháng khi trả lương. Đầu năm sau, thu nhập cả năm được quyết toán lại: nộp thêm nếu khấu trừ thiếu, được hoàn nếu khấu trừ thừa.',
+  },
+  {
+    q: 'Thưởng Tết có bị tính thuế TNCN không?',
+    a: 'Có. Tiền thưởng được cộng vào thu nhập chịu thuế của tháng nhận thưởng, nên tháng đó có thể bị khấu trừ ở bậc cao hơn. Khi quyết toán, thuế được tính lại trên tổng thu nhập cả năm.',
+  },
+  {
+    q: 'Tính thuế trên lương gross hay lương net?',
+    a: 'Thuế tính trên lương gross sau khi trừ bảo hiểm bắt buộc và giảm trừ gia cảnh. Nếu bạn thỏa thuận lương net, công ty phải quy ngược ra gross để tính thuế.',
+  },
+];
+---
+
+<Article
+  title="Thuế TNCN 2026 tính như thế nào? Công thức và ví dụ từng bước"
+  description={`Cách tính thuế TNCN năm 2026 từ lương gross: trừ bảo hiểm ${ins}, giảm trừ ${m(PERSONAL_DEDUCTION)} bản thân, ${m(DEPENDENT_DEDUCTION)} mỗi người phụ thuộc, áp biểu thuế 5 bậc. Có ví dụ lương 30 triệu và 50 triệu.`}
+  h1="Thuế TNCN 2026 tính như thế nào?"
+  crumb="Cách tính thuế TNCN 2026"
+  faq={faq}
+>
+  <p class="answer">
+    Lấy lương gross trừ bảo hiểm bắt buộc ({ins}), trừ giảm trừ gia cảnh {m(PERSONAL_DEDUCTION)} cho bản thân và
+    {' '}{m(DEPENDENT_DEDUCTION)} cho mỗi người phụ thuộc. Phần còn lại là thu nhập tính thuế, áp vào
+    {' '}<a href="/bieu-thue-tncn-2026/">biểu thuế lũy tiến 5 bậc</a> từ 5% đến 35%.
+  </p>
+
+  <h2>Công thức</h2>
+  <p class="formula">
+    Thu nhập tính thuế = Lương gross − Bảo hiểm bắt buộc − Tiền làm thêm giờ − {m(PERSONAL_DEDUCTION)} − {m(DEPENDENT_DEDUCTION)} × số người phụ thuộc
+  </p>
+  <ol>
+    <li>
+      <strong>Bảo hiểm bắt buộc:</strong> BHXH {formatBp(EMPLOYEE_RATES_BP.socialInsurance)}, BHYT {formatBp(EMPLOYEE_RATES_BP.healthInsurance)}, BHTN
+      {formatBp(EMPLOYEE_RATES_BP.unemploymentInsurance)} trên lương đóng bảo hiểm. BHXH và BHYT chỉ tính
+      tới mức trần {formatVnd(cap)} ({INSURANCE_CAP_MULTIPLE} lần lương cơ sở từ 01/7/2026).
+    </li>
+    <li>
+      <strong>Thu nhập miễn thuế:</strong> tiền làm thêm giờ, làm ca đêm được trừ ra.
+      Xem <a href="/tien-tang-ca-co-tinh-thue-tncn/">tiền tăng ca có tính thuế không</a>.
+    </li>
+    <li>
+      <strong>Giảm trừ gia cảnh:</strong> {m(PERSONAL_DEDUCTION)} mỗi tháng cho bản thân, {m(DEPENDENT_DEDUCTION)} cho mỗi
+      người phụ thuộc đã đăng ký. Xem <a href="/giam-tru-gia-canh-2026/">giảm trừ gia cảnh 2026</a>.
+    </li>
+    <li><strong>Áp biểu thuế:</strong> chia thu nhập tính thuế vào từng bậc, mỗi phần nhân thuế suất của bậc đó rồi cộng lại.</li>
+  </ol>
+
+  <h2>Ví dụ 1: lương gross 30 triệu, không có người phụ thuộc</h2>
+  <WorkedExample result={ex1} caption="Lương gross 30 triệu, vùng I, từ tháng 7/2026" />
+  <a class="cta" href={calcLink({ luong: ex1.gross })}>Tính thử với lương của bạn</a>
+
+  <h2>Ví dụ 2: lương gross 50 triệu, 2 người phụ thuộc</h2>
+  <WorkedExample result={ex2} caption="Lương gross 50 triệu, 2 người phụ thuộc, vùng I, từ tháng 7/2026" />
+  <p>
+    Hai người phụ thuộc được trừ thêm {formatVnd(ex2.dependentDeduction)} mỗi tháng, nên dù lương cao hơn 20 triệu,
+    thuế chỉ là {formatVnd(ex2.incomeTax)}.
+  </p>
+  <a class="cta" href={calcLink({ luong: ex2.gross, npt: 2 })}>Mở ví dụ này trong máy tính</a>
+
+  <h2>Những điểm hay tính nhầm</h2>
+  <ul>
+    <li>
+      Nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn lương thực tế. Khi đó bảo hiểm ít hơn {ins} lương gross
+      và thuế cao hơn một chút. Máy tính có ô "Lương đóng bảo hiểm" cho trường hợp này.
+    </li>
+    <li>Biểu thuế áp lũy tiến từng phần: bậc cao chỉ đánh trên phần thu nhập vượt ngưỡng, không đánh trên toàn bộ.</li>
+    <li>
+      Không có người phụ thuộc thì lương gross đến khoảng {formatMillions(limit)} chưa phải nộp thuế.
+      Xem <a href="/luong-bao-nhieu-phai-dong-thue-tncn/">lương bao nhiêu thì phải đóng thuế</a>.
+    </li>
+  </ul>
+
+  <p class="source">
+    Căn cứ: Luật Thuế TNCN số 109/2025/QH15, Nghị quyết 110/2025/UBTVQH15 về mức giảm trừ gia cảnh, áp dụng cho kỳ tính
+    thuế 2026.
+  </p>
+</Article>

@@ -1,0 +1,53 @@
+---
+import { GUIDES } from '../lib/guides';
+const here = Astro.url.pathname;
+---
+
+<footer class="site-footer">
+  <nav aria-labelledby="footer-guides">
+    <h2 id="footer-guides">Hướng dẫn thuế TNCN 2026</h2>
+    <ul>
+      <li><a href="/" aria-current={here === '/' ? 'page' : undefined}>Máy tính lương Gross ↔ Net</a></li>
+      {
+        GUIDES.map((g) => (
+          <li>
+            <a href={g.path} aria-current={here === g.path ? 'page' : undefined}>{g.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <p class="note">Công cụ miễn phí, mọi phép tính chạy trên trình duyệt của bạn. Số liệu theo Luật 109/2025/QH15.</p>
+</footer>
+
+<style>
+  .site-footer {
+    max-width: 68rem;
+    margin: 4rem auto 0;
+    padding: 2rem clamp(1rem, 4vw, 2rem) 3rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 1.25rem;
+  }
+  h2 {
+    font-size: var(--fs-base);
+    margin-bottom: 0.75rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.5rem 2rem;
+  }
+  a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .note {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+</style>

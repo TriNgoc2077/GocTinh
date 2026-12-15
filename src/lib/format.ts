@@ -17,3 +17,7 @@ export function parseAmount(text: string): number | null {
 /** Percent from basis points: 1050 -> "10,5%" */
 export const formatBp = (bp: number) =>
   `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 }).format(bp / 100)}%`;
+
+/** 17318436 -> "17,3 triệu" (one decimal, Vietnamese comma). */
+export const formatMillions = (n: number, digits = 1) =>
+  `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: digits }).format(n / 1e6)} triệu`;

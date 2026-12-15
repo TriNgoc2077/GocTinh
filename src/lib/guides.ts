@@ -1,0 +1,29 @@
+/** Guide pages, used for the footer, related links and breadcrumbs. Paths end with "/" (trailingSlash: 'always'). */
+export interface Guide {
+  path: string;
+  /** Short label for navigation. */
+  label: string;
+}
+
+export const GUIDES: readonly Guide[] = [
+  { path: '/thue-tncn-2026-tinh-nhu-the-nao/', label: 'Thuế TNCN 2026 tính như thế nào' },
+  { path: '/bieu-thue-tncn-2026/', label: 'Biểu thuế TNCN 5 bậc 2026' },
+  { path: '/giam-tru-gia-canh-2026/', label: 'Giảm trừ gia cảnh 2026' },
+  { path: '/luong-bao-nhieu-phai-dong-thue-tncn/', label: 'Lương bao nhiêu thì phải đóng thuế' },
+  { path: '/tien-tang-ca-co-tinh-thue-tncn/', label: 'Tiền tăng ca có tính thuế không' },
+];
+
+export const SITE_NAME = 'Tính lương net 2026';
+
+/** Last content review, shown on pages and used as dateModified. */
+export const UPDATED_ISO = '2026-12-15';
+export const UPDATED_TEXT = '15/12/2026';
+
+/** Link into the calculator with the given inputs, using the calculator's own URL params. */
+export function calcLink(params: { luong: number; npt?: number; ot?: number; bh?: number }): string {
+  const p = new URLSearchParams({ luong: String(params.luong) });
+  if (params.npt) p.set('npt', String(params.npt));
+  if (params.ot) p.set('ot', String(params.ot));
+  if (params.bh) p.set('bh', String(params.bh));
+  return `/?${p}#calculator`;
+}

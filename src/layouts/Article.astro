@@ -1,0 +1,262 @@
+---
+import Base from './Base.astro';
+import { GUIDES, SITE_NAME, UPDATED_ISO, UPDATED_TEXT } from '../lib/guides';
+
+interface Props {
+  /** <title>, also used for the Article headline. */
+  title: string;
+  description: string;
+  /** Visible page heading. */
+  h1: string;
+  /** Short label used in the breadcrumb. */
+  crumb: string;
+  faq?: { q: string; a: string }[];
+}
+
+const { title, description, h1, crumb, faq = [] } = Astro.props;
+const path = Astro.url.pathname;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    inLanguage: 'vi',
+    dateModified: UPDATED_ISO,
+    mainEntityOfPage: abs(path),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: crumb, item: abs(path) },
+    ],
+  },
+];
+if (faq.length) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+
+const related = GUIDES.filter((g) => g.path !== path);
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <main class="article">
+    <nav class="crumbs" aria-label="Vị trí trang">
+      <ol>
+        <li><a href="/">{SITE_NAME}</a></li>
+        <li aria-current="page">{crumb}</li>
+      </ol>
+    </nav>
+
+    <h1>{h1}</h1>
+    <p class="updated">Cập nhật {UPDATED_TEXT}</p>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    {
+      faq.length > 0 && (
+        <section class="prose">
+          <h2>Câu hỏi thường gặp</h2>
+          {faq.map((f) => (
+            <details class="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+      )
+    }
+
+    <aside class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">Xem thêm</h2>
+      <ul>
+        {related.map((g) => <li><a href={g.path}>{g.label}</a></li>)}
+      </ul>
+    </aside>
+
+    <p class="disclaimer">
+      Nội dung mang tính tham khảo, dựa trên quy định đang có hiệu lực tại ngày cập nhật. Số thuế thực tế có thể khác
+      nếu bạn có thu nhập khác hoặc khoản giảm trừ khác.
+    </p>
+  </main>
+</Base>
+
+<style>
+  .article {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 0;
+  }
+
+  .crumbs ol {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .crumbs li + li::before {
+    content: '›';
+    margin-right: 0.4rem;
+  }
+
+  h1 {
+    font-size: var(--fs-xl);
+  }
+  .updated {
+    margin-top: 0.5rem;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  .prose {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .prose :global(h2) {
+    font-size: var(--fs-lg);
+    margin-top: 1.5rem;
+  }
+  .prose :global(h3) {
+    font-size: var(--fs-md);
+    margin-top: 0.75rem;
+  }
+  .prose :global(:is(ul, ol)) {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .prose :global(.answer) {
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+  }
+  .prose :global(:is(th, td)) {
+    text-align: left;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .prose :global(th) {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  @media (max-width: 30rem) {
+    .prose :global(table) {
+      font-size: var(--fs-sm);
+    }
+    .prose :global(:is(th, td)) {
+      padding: 0.5rem 0.45rem;
+    }
+  }
+  .prose :global(th[scope='row']) {
+    font-weight: 400;
+    color: var(--ink);
+    font-size: inherit;
+  }
+  .prose :global(.num) {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .prose :global(tr:last-child > *) {
+    border-bottom: none;
+  }
+  .prose :global(.table-wrap) {
+    overflow-x: auto;
+  }
+  .prose :global(caption) {
+    text-align: left;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    padding-bottom: 0.4rem;
+  }
+  .prose :global(tr.total) {
+    font-weight: 700;
+  }
+
+  .prose :global(.formula) {
+    background: var(--surface);
+    border-left: 3px solid var(--si);
+    padding: 0.75rem 1rem;
+    border-radius: 0 var(--radius-field) var(--radius-field) 0;
+  }
+  .prose :global(.note) {
+    background: color-mix(in srgb, var(--si) 8%, var(--surface));
+    border-radius: var(--radius-field);
+    padding: 0.85rem 1rem;
+  }
+  .prose :global(.cta) {
+    justify-self: start;
+    display: inline-block;
+    background: var(--ink);
+    color: var(--surface);
+    text-decoration: none;
+    border-radius: var(--radius-field);
+    padding: 0.65rem 1rem;
+    font-weight: 500;
+  }
+  .prose :global(.source) {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  .faq {
+    border-bottom: 1px solid var(--line);
+    padding: 0.85rem 0;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .faq p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+
+  .related {
+    margin-top: 3rem;
+  }
+  .related h2 {
+    font-size: var(--fs-md);
+    margin-bottom: 0.75rem;
+  }
+  .related ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .disclaimer {
+    margin-top: 2.5rem;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+</style>

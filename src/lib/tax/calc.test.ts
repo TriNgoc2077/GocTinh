@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareWithOldLaw, grossToNet, netToGross, progressiveTax } from './calc';
+import { compareWithOldLaw, grossToNet, netToGross, progressiveTax, quickTaxTable, taxFreeGrossLimit } from './calc';
 
 const H1_2026 = { year: 2026, month: 3 };
 const H2_2026 = { year: 2026, month: 9 };
@@ -136,5 +136,41 @@ describe('compareWithOldLaw (cross-checked with Aniday, 14/12/2026)', () => {
     const old = compareWithOldLaw(r, 1);
     expect(old.taxableIncome).toBe(78_793_000);
     expect(old.incomeTax).toBe(17_787_900);
+  });
+});
+
+describe('taxFreeGrossLimit', () => {
+  it.each([0, 1, 2, 3])('%i dependents: taxable income starts one đồng above the limit', (dependents) => {
+    const base = { dependents, region: 1 as const, period: H2_2026 };
+    const limit = taxFreeGrossLimit(base);
+    expect(grossToNet({ ...base, gross: limit }).taxableIncome).toBe(0);
+    expect(grossToNet({ ...base, gross: limit + 1 }).taxableIncome).toBeGreaterThan(0);
+  });
+
+  it('no dependents: about 17.3 million (15.5M / 0.895)', () => {
+    expect(taxFreeGrossLimit({ dependents: 0, region: 1, period: H2_2026 })).toBe(17_318_436);
+  });
+
+  it('old law, no dependents: about 12.3 million (11M / 0.895)', () => {
+    const base = { dependents: 0, region: 1 as const, period: H2_2026 };
+    const limit = taxFreeGrossLimit(base, true);
+    expect(limit).toBeGreaterThan(12_290_000);
+    expect(limit).toBeLessThan(12_291_000);
+    expect(compareWithOldLaw(grossToNet({ ...base, gross: limit + 1 }), 0).taxableIncome).toBeGreaterThan(0);
+  });
+
+  it('no insurance: exactly the personal deduction', () => {
+    expect(taxFreeGrossLimit({ dependents: 0, region: 1, period: H2_2026, noInsurance: true })).toBe(15_500_000);
+  });
+});
+
+describe('quickTaxTable', () => {
+  it('constants for the 5-bracket table', () => {
+    expect(quickTaxTable().map((r) => r.subtract)).toEqual([0, 500_000, 3_500_000, 9_500_000, 14_500_000]);
+  });
+
+  it.each([7_000_000, 25_000_000, 45_000_000, 80_000_000, 140_000_000])('matches progressiveTax at %i', (t) => {
+    const row = quickTaxTable().findLast((r) => t > r.from)!;
+    expect((t * row.rateBp) / 10_000 - row.subtract).toBe(progressiveTax(t).total);
   });
 });

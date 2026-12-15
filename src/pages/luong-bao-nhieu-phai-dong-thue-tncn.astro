@@ -1,0 +1,100 @@
+---
+import Article from '../layouts/Article.astro';
+import { taxFreeGrossLimit } from '../lib/tax/calc';
+import { PERSONAL_DEDUCTION, DEPENDENT_DEDUCTION, EMPLOYEE_TOTAL_BP } from '../lib/tax/rules';
+import { formatBp, formatMillions, formatVnd } from '../lib/format';
+import { calcLink } from '../lib/guides';
+
+const period = { year: 2026, month: 7 };
+const rows = [0, 1, 2, 3].map((d) => {
+  const base = { dependents: d, region: 1 as const, period };
+  return { d, limit: taxFreeGrossLimit(base), old: taxFreeGrossLimit(base, true) };
+});
+const step = rows[1].limit - rows[0].limit;
+const noInsurance = taxFreeGrossLimit({ dependents: 0, region: 1, period, noInsurance: true });
+
+const ins = formatBp(EMPLOYEE_TOTAL_BP);
+const rest = formatBp(10_000 - EMPLOYEE_TOTAL_BP);
+const personal = formatMillions(PERSONAL_DEDUCTION);
+
+const faq = [
+  {
+    q: 'Lương 20 triệu có phải đóng thuế TNCN không?',
+    a: `Có, nếu không có người phụ thuộc. Lương gross 20 triệu vượt ngưỡng khoảng ${formatMillions(rows[0].limit)}. Có 1 người phụ thuộc thì ngưỡng là khoảng ${formatMillions(rows[1].limit)}, nên lương 20 triệu chưa phải nộp thuế.`,
+  },
+  {
+    q: `Vì sao ngưỡng không phải đúng ${personal}?`,
+    a: `Vì bảo hiểm bắt buộc (${ins} lương) được trừ trước khi so với mức giảm trừ gia cảnh. Lương gross phải đủ lớn để sau khi trừ bảo hiểm còn hơn ${personal} thì mới có thu nhập tính thuế.`,
+  },
+  {
+    q: 'Thu nhập dưới ngưỡng có cần quyết toán thuế không?',
+    a: 'Nếu cả năm không có thu nhập tính thuế thì không phát sinh thuế phải nộp. Nếu công ty đã khấu trừ thuế (ví dụ do tháng có thưởng), bạn có thể quyết toán để được hoàn.',
+  },
+];
+---
+
+<Article
+  title={`Lương bao nhiêu thì phải đóng thuế TNCN 2026? Ngưỡng từ ${formatMillions(rows[0].limit)}`}
+  description={`Từ năm 2026, lương gross trên khoảng ${formatMillions(rows[0].limit)}/tháng mới phải đóng thuế TNCN nếu không có người phụ thuộc. Bảng ngưỡng theo số người phụ thuộc, so với luật cũ.`}
+  h1="Lương bao nhiêu thì phải đóng thuế TNCN năm 2026?"
+  crumb="Lương bao nhiêu phải đóng thuế"
+  faq={faq}
+>
+  <p class="answer">
+    Nếu không có người phụ thuộc và đóng bảo hiểm trên toàn bộ lương, bạn chỉ phải đóng thuế TNCN khi lương gross trên{' '}
+    <strong>{formatVnd(rows[0].limit)}</strong> mỗi tháng. Mỗi người phụ thuộc nâng ngưỡng này thêm khoảng{' '}
+    {formatMillions(step)}.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Lương gross tối đa chưa phải nộp thuế, vùng I, từ tháng 7/2026</caption>
+      <thead><tr><th scope="col">Người phụ thuộc</th><th scope="col" class="num">Từ 2026</th><th scope="col" class="num">Luật cũ</th></tr></thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <td>{r.d === 0 ? 'Không có' : `${r.d} người`}</td>
+              <td class="num"><a href={calcLink({ luong: r.limit + 1_000_000, npt: r.d })}>{formatVnd(r.limit)}</a></td>
+              <td class="num">{formatVnd(r.old)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Lương bằng hoặc thấp hơn con số trong bảng thì thu nhập tính thuế bằng 0. Vượt lên thì phần vượt (sau bảo hiểm) chịu thuế
+    5% trước, theo <a href="/bieu-thue-tncn-2026/">biểu thuế 5 bậc</a>.
+  </p>
+
+  <h2>Cách ra con số này</h2>
+  <p class="formula">
+    Lương gross − {ins} bảo hiểm ≤ {formatMillions(PERSONAL_DEDUCTION)} + {formatMillions(DEPENDENT_DEDUCTION)} × số người phụ thuộc
+  </p>
+  <p>
+    Không có người phụ thuộc: {formatMillions(PERSONAL_DEDUCTION)} ÷ {rest} ≈ {formatMillions(rows[0].limit, 2)}. Chi tiết từng
+    bước xem ở <a href="/thue-tncn-2026-tinh-nhu-the-nao/">thuế TNCN 2026 tính như thế nào</a>.
+  </p>
+
+  <h2>Trường hợp ngưỡng khác đi</h2>
+  <ul>
+    <li>
+      <strong>Không đóng bảo hiểm</strong> (ví dụ hợp đồng ngắn hạn): ngưỡng đúng bằng giảm trừ bản thân,{' '}
+      {formatVnd(noInsurance)}. Hợp đồng ngắn hạn có thể bị khấu trừ theo cách khác, nên hỏi bộ phận kế toán.
+    </li>
+    <li>
+      <strong>Đóng bảo hiểm trên lương thấp hơn lương thực tế:</strong> bảo hiểm ít hơn nên ngưỡng thấp hơn bảng trên.
+    </li>
+    <li>
+      <strong>Có tiền làm thêm giờ:</strong> phần này miễn thuế nên ngưỡng tính trên tổng thu nhập sẽ cao hơn. Xem{' '}
+      <a href="/tien-tang-ca-co-tinh-thue-tncn/">tiền tăng ca có tính thuế không</a>.
+    </li>
+    <li>
+      <strong>Tháng có thưởng:</strong> thưởng cộng vào thu nhập tháng đó, nên có thể bị khấu trừ thuế dù lương bình thường dưới ngưỡng.
+    </li>
+  </ul>
+  <a class="cta" href="/">Kiểm tra với lương của bạn</a>
+
+  <p class="source">Căn cứ: Luật Thuế TNCN số 109/2025/QH15, Nghị quyết 110/2025/UBTVQH15.</p>
+</Article>

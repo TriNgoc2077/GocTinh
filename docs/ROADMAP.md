@@ -25,11 +25,18 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - `docs/tax-rules-2026.md`: **nguồn sự thật** về quy định. Sửa con số nào thì sửa cả file này và `src/lib/tax/rules.ts`.
 - `src/lib/tax/`: phần tính toán thuần (`grossToNet`, `netToGross`, `compareWithOldLaw`), có test.
 - `src/scripts/calculator.ts`: xử lý tương tác trên trang. `src/pages/index.astro`: trang chính kèm nội dung SEO.
+- Trang hướng dẫn: mỗi trang là một file trong `src/pages/`, dùng `src/layouts/Article.astro` (breadcrumb, FAQ, xem thêm, JSON-LD).
+  Danh sách trang ở `src/lib/guides.ts` (thêm trang mới thì thêm vào đây để có trong footer và mục "Xem thêm").
+  Ví dụ, bảng, ngưỡng và các mức giảm trừ, tỷ lệ bảo hiểm được tính từ `src/lib/tax/` lúc build. Một số câu chữ vẫn gõ tay
+  (thuế suất 5%–35% trong lời văn, "bỏ mức 15% và 25%", các ví dụ 20 triệu, 150%), nên đổi luật thì phải tìm lại trong `src/pages/`.
+  Ngày cập nhật: `UPDATED_TEXT` trong `guides.ts`.
+- `site` lấy từ biến môi trường `SITE_URL` (mặc định `https://example.com`; build trên Cloudflare Pages sẽ báo lỗi nếu thiếu). `trailingSlash: 'always'`: link nội bộ phải có `/` cuối.
 - Thiết kế: font Be Vietnam Pro, màu lấy từ tiền polymer (xanh lá 100k = net, xanh dương 500k = bảo hiểm, đỏ thẫm = thuế).
   Điểm nhấn duy nhất là con số net và thanh chia lương. Tránh các mẫu thiết kế "trông như AI làm" (xem skill frontend-design).
 - Ảnh: nguồn ảnh OG ở `design/og-image.svg`, favicon ở `public/favicon.svg`. Sửa xong chạy `scripts/render-images.sh`
   để xuất lại PNG/ICO (cần `rsvg-convert` và ImageMagick). Ảnh OG ghi cứng số liệu ví dụ gross 30tr, đổi luật thì vẽ lại.
 - Chạy: `npm run dev` · `npm test` · `npm run check` · `npm run build`.
+- Lighthouse: chạy `npm run build` và `npm run preview`, rồi `CHROME_PATH=/usr/bin/google-chrome-stable npx lighthouse <url>`.
 
 ## Checklist
 
@@ -47,16 +54,20 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Ảnh chia sẻ (Open Graph image), favicon riêng
 - [x] Rà soát accessibility (bàn phím, trình đọc màn hình)
 
-### Giai đoạn 3 — Trang SEO
-- [ ] Mỗi trang trả lời một câu hỏi đang được tìm nhiều: "thuế TNCN 2026 tính như thế nào",
+### Giai đoạn 3 — Trang SEO ✅
+- [x] Mỗi trang trả lời một câu hỏi đang được tìm nhiều: "thuế TNCN 2026 tính như thế nào",
       "biểu thuế TNCN 5 bậc 2026", "tiền tăng ca có tính thuế TNCN không", "giảm trừ gia cảnh 2026",
       "lương bao nhiêu thì phải đóng thuế TNCN"
-- [ ] Sitemap, robots.txt, `site` trong astro.config (cần để `og:image` thành URL tuyệt đối), liên kết nội bộ giữa các trang
-- [ ] Kiểm tra Lighthouse (tốc độ, SEO)
+- [x] Sitemap, robots.txt, `site` trong astro.config (cần để `og:image` thành URL tuyệt đối), liên kết nội bộ giữa các trang
+- [x] Kiểm tra Lighthouse (tốc độ, SEO)
 
 ### Giai đoạn 4 — Ra mắt
 - [ ] **Chủ dự án:** chọn và mua tên miền (tên ngắn có từ khóa, kiểu "tinhthue…" hay "luongnet…")
-- [ ] Đưa lên Cloudflare Pages, gắn tên miền
+- [ ] Đưa lên Cloudflare Pages, gắn tên miền. **Đặt biến môi trường `SITE_URL`** (vd: `https://tenmien.vn`) trong cài đặt build,
+      nếu không canonical, sitemap, robots.txt và `og:image` sẽ trỏ về `https://example.com`
+- [ ] Đối chiếu văn bản gốc các nội dung chưa kiểm chứng trên trang hướng dẫn: miễn thuế làm thêm giờ (đang dựa trên tóm tắt của EY),
+      quy định cũ chỉ miễn phần chênh lệch (Thông tư 111/2013), danh sách người phụ thuộc ở trang giảm trừ gia cảnh (theo quy định trước Luật 109),
+      và câu "tiền làm thêm giờ không tính vào lương đóng BHXH" ở FAQ trang tiền tăng ca
 - [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
 - [ ] Trang Giới thiệu, Chính sách bảo mật (cần cho AdSense)
 
@@ -89,3 +100,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   ẩn thanh chia lương với trình đọc màn hình (số liệu đã có trong bảng), thêm caption cho bảng bậc thuế, `aria-invalid` khi số liệu lỗi.
   Trên điện thoại, ô nhận tiêu điểm không bị thanh ghim che (`scroll-padding-bottom`). Nút "Xem chi tiết" đưa tiêu điểm tới cả nhãn lẫn con số.
   Ô chọn chiều tính vẫn thấy được ở chế độ tương phản cao. Thứ tự Tab đã kiểm tra trên trình duyệt. Đã commit. Buổi sau: giai đoạn 3 (các trang SEO).
+- **15/12/2026 (buổi 5):** Xong giai đoạn 3. Năm trang hướng dẫn: cách tính thuế 2026, biểu thuế 5 bậc (bảng tính nhanh, so với biểu 7 bậc),
+  giảm trừ gia cảnh, lương bao nhiêu phải đóng thuế (bảng ngưỡng theo số người phụ thuộc), tiền tăng ca. Số liệu tính từ code lúc build.
+  Thêm `taxFreeGrossLimit` và `quickTaxTable` kèm test (36 test). FAQ trang chủ dẫn sang từng trang, footer liệt kê mọi trang.
+  Thêm `@astrojs/sitemap`, robots.txt, `site` lấy từ `SITE_URL`. Lighthouse 100/100/100/100 trên 3 trang, cả điện thoại lẫn máy tính.
+  Miễn thuế làm thêm giờ mới đối chiếu được với tóm tắt của EY, chưa đọc được nguyên văn Luật. Đã commit. Buổi sau: giai đoạn 4 (ra mắt).

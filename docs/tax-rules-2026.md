@@ -27,6 +27,9 @@ từ tiền lương của cá nhân cư trú áp dụng cho **kỳ tính thuế 
 
 - Tiền lương làm ca đêm, làm thêm giờ, tiền nghỉ phép chưa dùng theo luật: **miễn thuế hoàn toàn**
   → form cần ô nhập riêng cho "tiền làm thêm giờ / ca đêm" để loại khỏi thu nhập chịu thuế.
+  Nguồn: bản tóm tắt của EY (đã đọc lại 15/12/2026, ghi rõ "miễn thuế TNCN hoàn toàn"). Chưa đọc được nguyên văn
+  điều khoản của Luật (Thư viện Pháp luật chặn) ⚠️ nên đối chiếu văn bản gốc trước khi ra mắt.
+  ⚠️ Quy định cũ (Thông tư 111/2013/TT-BTC, chưa đọc lại nguồn) chỉ miễn phần tiền làm thêm giờ, làm đêm trả cao hơn tiền lương ban ngày, trong giờ.
 - Khoản giảm trừ bổ sung (y tế, giáo dục, hưu trí bổ sung, BH nhân thọ trong hạn mức):
   ⚠️ chờ nghị định hướng dẫn — để giai đoạn 2.
 
@@ -64,6 +67,21 @@ net           = gross - bh - thue
 ```
 
 Net → Gross: giải ngược bằng tìm nhị phân trên `gross` (hàm đơn điệu tăng), sai số < 1 đồng.
+
+**Tính nhanh** (`quickTaxTable`): thuế = TNTT × thuế suất của bậc − hằng số. Hằng số cho 5 bậc:
+0 / 0,5 / 3,5 / 9,5 / 14,5 triệu.
+
+**Ngưỡng bắt đầu nộp thuế** (`taxFreeGrossLimit`): lương gross cao nhất mà thu nhập tính thuế còn bằng 0,
+khi đóng bảo hiểm trên toàn bộ lương, vùng I, từ 01/7/2026 (trước trần bảo hiểm nên kỳ lương không ảnh hưởng):
+
+| NPT | Luật mới | Luật cũ (11tr / 4,4tr) |
+|---|---|---|
+| 0 | 17.318.436 | ~12.290.503 |
+| 1 | 24.245.810 | ~17.206.704 |
+| 2 | 31.173.185 | ~22.122.905 |
+| 3 | 38.100.559 | ~27.039.107 |
+
+Không đóng bảo hiểm: đúng 15.500.000.
 
 ## 6. Test case ✅
 

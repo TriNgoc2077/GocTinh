@@ -6,28 +6,38 @@ import {
   TAX_BRACKETS_2026,
   REGIONAL_MINIMUM_WAGE_2026,
 } from '../lib/tax/rules';
-import { formatBp, formatNumber } from '../lib/format';
+import { formatBp, formatMillions, formatNumber } from '../lib/format';
+import { taxFreeGrossLimit } from '../lib/tax/calc';
+import { GUIDES, UPDATED_TEXT } from '../lib/guides';
+
+const limitPeriod = { year: 2026, month: 7 };
+const limit0 = taxFreeGrossLimit({ dependents: 0, region: 1, period: limitPeriod });
+const limitStep = taxFreeGrossLimit({ dependents: 1, region: 1, period: limitPeriod }) - limit0;
 
 const title = 'Tính lương Gross sang Net và thuế TNCN 2026 (biểu thuế 5 bậc mới)';
 const description =
   'Nhập lương gross hoặc net để biết ngay lương thực nhận, tiền bảo hiểm và thuế TNCN theo Luật 109/2025, giảm trừ gia cảnh 15,5 triệu. So sánh số thuế với luật cũ.';
 
-const faq = [
+const faq: { q: string; a: string; link?: string }[] = [
   {
     q: 'Thuế TNCN năm 2026 tính như thế nào?',
     a: 'Lấy lương gross trừ bảo hiểm bắt buộc (10,5%), trừ giảm trừ bản thân 15,5 triệu và 6,2 triệu cho mỗi người phụ thuộc, rồi áp biểu thuế lũy tiến 5 bậc: 5%, 10%, 20%, 30% và 35%.',
+    link: '/thue-tncn-2026-tinh-nhu-the-nao/',
   },
   {
     q: 'Tiền tăng ca có tính thuế TNCN không?',
     a: 'Theo Luật Thuế TNCN 109/2025/QH15, tiền làm thêm giờ, làm ca đêm và tiền nghỉ phép chưa dùng theo quy định được miễn thuế hoàn toàn. Nhập khoản này ở mục "Tùy chỉnh thêm" để công cụ không tính thuế trên đó.',
+    link: '/tien-tang-ca-co-tinh-thue-tncn/',
   },
   {
     q: 'Lương bao nhiêu thì phải đóng thuế TNCN từ năm 2026?',
-    a: 'Người không có người phụ thuộc và đóng bảo hiểm trên toàn bộ lương chỉ bắt đầu nộp thuế khi lương gross trên khoảng 17,3 triệu đồng mỗi tháng. Mỗi người phụ thuộc nâng mức này thêm khoảng 6,9 triệu.',
+    a: `Người không có người phụ thuộc và đóng bảo hiểm trên toàn bộ lương chỉ bắt đầu nộp thuế khi lương gross trên khoảng ${formatMillions(limit0)} đồng mỗi tháng. Mỗi người phụ thuộc nâng mức này thêm khoảng ${formatMillions(limitStep)}.`,
+    link: '/luong-bao-nhieu-phai-dong-thue-tncn/',
   },
   {
     q: 'Biểu thuế mới áp dụng từ khi nào?',
     a: 'Luật 109/2025/QH15 có hiệu lực từ 01/7/2026, nhưng biểu thuế 5 bậc và mức giảm trừ gia cảnh mới (Nghị quyết 110/2025/UBTVQH15) áp dụng cho thu nhập từ tiền lương của cả kỳ tính thuế 2026, tức từ 01/01/2026.',
+    link: '/bieu-thue-tncn-2026/',
   },
 ];
 
@@ -218,7 +228,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
             {bracketRows.map((r) => <tr><td>{r.range}</td><td>{r.rate}</td></tr>)}
           </tbody>
         </table>
-        <p class="source">Theo Luật Thuế thu nhập cá nhân số 109/2025/QH15. Biểu cũ có 7 bậc, bậc cao nhất 35% áp dụng từ 80 triệu.</p>
+        <p class="source">Theo Luật Thuế thu nhập cá nhân số 109/2025/QH15. Biểu cũ có 7 bậc, bậc cao nhất 35% áp dụng từ 80 triệu. <a href="/bieu-thue-tncn-2026/">Xem cách tính nhanh và so sánh biểu cũ</a>.</p>
       </section>
 
       <section>
@@ -228,13 +238,14 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
             <details class="faq">
               <summary>{f.q}</summary>
               <p>{f.a}</p>
+              {f.link && <p><a href={f.link}>Đọc thêm: {GUIDES.find((g) => g.path === f.link)?.label}</a></p>}
             </details>
           ))
         }
       </section>
 
       <p class="disclaimer">
-        Kết quả mang tính tham khảo, dựa trên quy định đang có hiệu lực. Cập nhật ngày 14/12/2026.
+        Kết quả mang tính tham khảo, dựa trên quy định đang có hiệu lực. Cập nhật ngày {UPDATED_TEXT}.
         Số thuế thực tế có thể khác nếu bạn có thu nhập khác hoặc khoản giảm trừ khác.
       </p>
     </article>

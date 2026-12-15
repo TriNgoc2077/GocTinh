@@ -51,6 +51,10 @@ export const EMPLOYEE_RATES_BP = {
   unemploymentInsurance: 100, // BHTN
 } as const;
 
+/** Total employee rate (10.5%), derived from the rates above. */
+export const EMPLOYEE_TOTAL_BP =
+  EMPLOYEE_RATES_BP.socialInsurance + EMPLOYEE_RATES_BP.healthInsurance + EMPLOYEE_RATES_BP.unemploymentInsurance;
+
 /** Employer contribution rates (BHXH incl. 0.5% TNLĐ-BNN). Total 21.5%. */
 export const EMPLOYER_RATES_BP = {
   socialInsurance: 1750,

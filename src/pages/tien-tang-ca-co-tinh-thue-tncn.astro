@@ -1,0 +1,75 @@
+---
+import Article from '../layouts/Article.astro';
+import WorkedExample from '../components/WorkedExample.astro';
+import { grossToNet } from '../lib/tax/calc';
+import { formatMillions, formatVnd } from '../lib/format';
+import { calcLink } from '../lib/guides';
+
+const period = { year: 2026, month: 7 };
+const gross = 30_000_000;
+const ot = 6_000_000;
+// Overtime is not part of the insurance salary, so both cases use the same insurance base.
+const exempt = grossToNet({ gross, taxExemptIncome: ot, dependents: 0, region: 1, period });
+const taxed = grossToNet({ gross, insuranceSalary: gross - ot, dependents: 0, region: 1, period });
+const saving = taxed.incomeTax - exempt.incomeTax;
+
+const faq = [
+  {
+    q: 'Tiền tăng ca có phải đóng bảo hiểm xã hội không?',
+    a: 'Thường là không. Lương đóng bảo hiểm gồm mức lương, phụ cấp lương và các khoản bổ sung trả cố định; tiền làm thêm giờ không nằm trong đó. Máy tính mặc định không tính bảo hiểm trên khoản này.',
+  },
+  {
+    q: 'Phụ cấp ca đêm có được miễn thuế không?',
+    a: 'Theo Luật 109/2025/QH15, tiền lương làm ca đêm được miễn thuế cùng với tiền làm thêm giờ. Nên kiểm tra trên phiếu lương xem khoản này được ghi là tiền lương làm đêm hay một khoản phụ cấp khác.',
+  },
+  {
+    q: 'Tiền phép năm chưa nghỉ được trả bằng tiền có tính thuế không?',
+    a: 'Luật 109/2025/QH15 bổ sung tiền lương những ngày nghỉ phép chưa sử dụng theo quy định vào nhóm thu nhập được miễn thuế.',
+  },
+];
+---
+
+<Article
+  title="Tiền tăng ca có tính thuế TNCN không? Quy định mới năm 2026"
+  description="Từ kỳ tính thuế 2026, tiền làm thêm giờ, làm ca đêm và tiền phép chưa nghỉ được miễn thuế TNCN theo Luật 109/2025. Ví dụ lương 30 triệu có 6 triệu tăng ca và số thuế được giảm."
+  h1="Tiền tăng ca có tính thuế TNCN không?"
+  crumb="Tiền tăng ca có tính thuế không"
+  faq={faq}
+>
+  <p class="answer">
+    <strong>Không.</strong> Theo Luật Thuế TNCN 109/2025/QH15, tiền lương làm thêm giờ, làm ca đêm và tiền lương những ngày
+    nghỉ phép chưa dùng theo quy định được miễn thuế TNCN hoàn toàn, áp dụng cho thu nhập từ tiền lương của kỳ tính thuế 2026.
+  </p>
+
+  <h2>Khác gì so với trước?</h2>
+  <p>
+    Theo quy định cũ (Thông tư 111/2013/TT-BTC), chỉ <em>phần chênh lệch</em> được miễn: phần tiền làm thêm giờ, làm đêm được
+    trả cao hơn so với tiền lương làm việc ban ngày, trong giờ. Ví dụ tăng ca được trả 150% thì chỉ 50% được miễn, 100% còn
+    lại vẫn tính thuế. Luật mới bỏ cách tính này và miễn cho toàn bộ khoản tiền.
+  </p>
+
+  <h2>Ví dụ: lương 30 triệu, trong đó 6 triệu tiền tăng ca</h2>
+  <WorkedExample result={exempt} caption={`Lương gross ${formatMillions(gross)} gồm ${formatMillions(ot)} tăng ca, không có người phụ thuộc, vùng I`} />
+  <p>
+    Nếu toàn bộ {formatMillions(ot)} tiền tăng ca phải tính thuế, thuế tháng này sẽ là {formatVnd(taxed.incomeTax)}. Nhờ được
+    miễn, bạn nộp ít hơn <strong>{formatVnd(saving)}</strong>.
+  </p>
+  <a class="cta" href={calcLink({ luong: gross, ot })}>Mở ví dụ này trong máy tính</a>
+
+  <h2>Cách nhập tiền tăng ca vào máy tính</h2>
+  <ol>
+    <li>Nhập tổng lương gross của tháng, đã bao gồm tiền tăng ca.</li>
+    <li>Mở mục "Tùy chỉnh thêm", nhập số tiền làm thêm giờ, ca đêm vào ô riêng.</li>
+    <li>Máy tính trừ khoản này khỏi thu nhập chịu thuế và không tính bảo hiểm trên đó.</li>
+  </ol>
+
+  <p class="note">
+    Để được miễn, khoản tiền phải là tiền làm thêm giờ, làm đêm đúng quy định của Bộ luật Lao động và được ghi rõ trên bảng
+    lương. Nghị định hướng dẫn Luật 109 có thể nêu chi tiết hơn về chứng từ; trang này sẽ cập nhật khi có văn bản.
+  </p>
+
+  <p class="source">
+    Căn cứ: Luật Thuế TNCN số 109/2025/QH15 (theo tóm tắt của EY Việt Nam), Thông tư 111/2013/TT-BTC cho quy định cũ. Xem
+    thêm <a href="/thue-tncn-2026-tinh-nhu-the-nao/">cách tính thuế TNCN 2026</a>.
+  </p>
+</Article>

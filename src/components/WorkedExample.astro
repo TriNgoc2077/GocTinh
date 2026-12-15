@@ -1,0 +1,43 @@
+---
+import type { SalaryResult } from '../lib/tax/calc';
+import { formatBp, formatVnd } from '../lib/format';
+import { EMPLOYEE_RATES_BP } from '../lib/tax/rules';
+
+interface Props {
+  result: SalaryResult;
+  caption: string;
+}
+
+const { result: r, caption } = Astro.props;
+const deps = r.dependentDeduction > 0;
+---
+
+<div class="table-wrap">
+  <table>
+    <caption>{caption}</caption>
+    <tbody>
+      <tr><th scope="row">Lương gross</th><td class="num">{formatVnd(r.gross)}</td></tr>
+      {
+        r.taxExemptIncome > 0 && (
+          <tr><th scope="row">Trừ tiền làm thêm giờ (miễn thuế)</th><td class="num">−{formatVnd(r.taxExemptIncome)}</td></tr>
+        )
+      }
+      <tr><th scope="row">BHXH {formatBp(EMPLOYEE_RATES_BP.socialInsurance)}</th><td class="num">−{formatVnd(r.employeeInsurance.socialInsurance)}</td></tr>
+      <tr><th scope="row">BHYT {formatBp(EMPLOYEE_RATES_BP.healthInsurance)}</th><td class="num">−{formatVnd(r.employeeInsurance.healthInsurance)}</td></tr>
+      <tr><th scope="row">BHTN {formatBp(EMPLOYEE_RATES_BP.unemploymentInsurance)}</th><td class="num">−{formatVnd(r.employeeInsurance.unemploymentInsurance)}</td></tr>
+      <tr><th scope="row">Giảm trừ bản thân</th><td class="num">−{formatVnd(r.personalDeduction)}</td></tr>
+      {deps && <tr><th scope="row">Giảm trừ người phụ thuộc</th><td class="num">−{formatVnd(r.dependentDeduction)}</td></tr>}
+      <tr><th scope="row">Thu nhập tính thuế</th><td class="num">{formatVnd(r.taxableIncome)}</td></tr>
+      {
+        r.brackets.map((b, i) => (
+          <tr>
+            <th scope="row">Bậc {i + 1}: {formatVnd(b.taxableInBracket)} × {formatBp(b.rateBp)}</th>
+            <td class="num">{formatVnd(b.tax)}</td>
+          </tr>
+        ))
+      }
+      <tr><th scope="row">Thuế TNCN</th><td class="num">{formatVnd(r.incomeTax)}</td></tr>
+      <tr class="total"><th scope="row">Lương net (gross − bảo hiểm − thuế)</th><td class="num">{formatVnd(r.net)}</td></tr>
+    </tbody>
+  </table>
+</div>
