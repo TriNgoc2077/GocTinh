@@ -23,6 +23,9 @@ const compare = $('compare');
 const bracketBody = $('bracket-body');
 const employer = $('employer');
 const toast = $('toast');
+const peek = $('peek');
+const peekLabel = $('peek-label');
+const peekValue = $('peek-value');
 
 const mode = (): Mode =>
   (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value as Mode) ?? 'g2n';
@@ -71,6 +74,9 @@ function render(r: SalaryResult, m: Mode, deps: number) {
   headlineLabel.textContent = m === 'g2n' ? 'Lương net mỗi tháng' : 'Lương gross cần thỏa thuận';
   headline.textContent = formatVnd(m === 'g2n' ? r.net : r.gross);
   headline.style.color = m === 'g2n' ? 'var(--net)' : 'var(--ink)';
+  peekLabel.textContent = m === 'g2n' ? 'Lương net' : 'Lương gross cần';
+  peekValue.textContent = headline.textContent;
+  peekValue.style.color = headline.style.color;
 
   const ins = r.employeeInsurance;
   const parts: Record<string, number> = {
@@ -185,7 +191,7 @@ function update() {
         : netToGross({ ...base, net: value });
     render(r, m, deps);
   } catch {
-    headline.textContent = 'Kiểm tra lại số liệu';
+    headline.textContent = peekValue.textContent = 'Kiểm tra lại số liệu';
   }
   syncUrl();
 }
@@ -214,5 +220,30 @@ $('copy-link').addEventListener('click', async () => {
   setTimeout(() => (toast.textContent = ''), 2500);
 });
 
+/**
+ * Mobile peek bar: on narrow screens the result sits below the form, so show the
+ * headline figure in a bar pinned to the bottom until the real headline scrolls
+ * into view. Once the reader has scrolled past it (into the article), stay hidden.
+ */
+function setupPeek() {
+  if (!('IntersectionObserver' in window)) return;
+  const setOff = (off: boolean) => {
+    peek.classList.toggle('is-off', off);
+    peek.inert = off;
+  };
+  setOff(true);
+  peek.hidden = false;
+  new IntersectionObserver(([entry]) => {
+    setOff(entry.isIntersecting || entry.boundingClientRect.top < 0);
+  }).observe(headline);
+  $('peek-more').addEventListener('click', () => {
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('result-heading').closest('section')!.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    headline.setAttribute('tabindex', '-1');
+    headline.focus({ preventScroll: true });
+  });
+}
+
 readUrl();
 update();
+setupPeek();

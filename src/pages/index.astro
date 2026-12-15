@@ -184,6 +184,15 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
       </section>
     </div>
 
+    <!-- Mobile only: keeps the headline figure visible while the form fills the screen. -->
+    <div class="peek" id="peek" hidden>
+      <div class="peek-figures">
+        <span class="peek-label" id="peek-label">Lương net</span>
+        <span class="peek-value" id="peek-value">26.215.000 đ</span>
+      </div>
+      <button type="button" class="peek-more" id="peek-more">Xem chi tiết</button>
+    </div>
+
     <article class="content">
       <section>
         <h2>Cách tính lương net năm 2026</h2>
@@ -524,6 +533,63 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
     color: var(--net);
     font-size: var(--fs-sm);
     font-weight: 500;
+  }
+
+  /* Mobile peek bar */
+  .peek {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem clamp(1rem, 4vw, 2rem) calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 18px rgb(20 38 31 / 0.08);
+    transition: translate 0.2s ease;
+  }
+  .peek[hidden] {
+    display: none;
+  }
+  .peek.is-off {
+    translate: 0 110%;
+  }
+  @media (min-width: 52.01rem) {
+    .peek {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .peek {
+      transition: none;
+    }
+  }
+  .peek-figures {
+    display: grid;
+    min-width: 0;
+  }
+  .peek-label {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .peek-value {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--net);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .peek-more {
+    flex: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: none;
+    border-radius: var(--radius-field);
+    padding: 0.6rem 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
   }
 
   /* Article */

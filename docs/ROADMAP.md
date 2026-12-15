@@ -41,7 +41,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Tùy chỉnh: lương đóng bảo hiểm, tiền làm thêm giờ (miễn thuế), không đóng bảo hiểm
 - [x] So sánh với luật cũ, thuế theo từng bậc, chi phí doanh nghiệp
 - [x] Nội dung SEO cơ bản + FAQ có dữ liệu cấu trúc (FAQPage)
-- [ ] **Tiếp theo:** thanh ghim cuối màn hình trên điện thoại hiện số net (kết quả đang nằm dưới form)
+- [x] Thanh ghim cuối màn hình trên điện thoại hiện số net, tự ẩn khi đã cuộn tới phần kết quả
 - [ ] Ảnh chia sẻ (Open Graph image), favicon riêng
 - [ ] Rà soát accessibility (bàn phím, trình đọc màn hình)
 
@@ -76,3 +76,5 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - **14/12/2026:** Chọn hướng (thuế TNCN thay vì lương hưu và giá vàng) dựa trên Google Trends. Dựng project,
   viết phần tính toán và test, đối chiếu với Aniday. Làm giao diện máy tính và nội dung SEO cơ bản. Đã commit.
   Buổi sau: bắt đầu từ thanh ghim trên điện thoại, rồi sang tuần 3 (các trang SEO).
+- **15/12/2026:** Thêm thanh ghim số net/gross ở cuối màn hình trên điện thoại (dưới 52rem), có nút "Xem chi tiết"
+  cuộn tới kết quả, tự ẩn khi kết quả hiện ra hoặc đã cuộn qua. Đã commit. Buổi sau: ảnh OG, favicon, rồi tuần 3 (các trang SEO).
