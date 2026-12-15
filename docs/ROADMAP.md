@@ -27,6 +27,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - `src/scripts/calculator.ts`: xử lý tương tác trên trang. `src/pages/index.astro`: trang chính kèm nội dung SEO.
 - Thiết kế: font Be Vietnam Pro, màu lấy từ tiền polymer (xanh lá 100k = net, xanh dương 500k = bảo hiểm, đỏ thẫm = thuế).
   Điểm nhấn duy nhất là con số net và thanh chia lương. Tránh các mẫu thiết kế "trông như AI làm" (xem skill frontend-design).
+- Ảnh: nguồn ảnh OG ở `design/og-image.svg`, favicon ở `public/favicon.svg`. Sửa xong chạy `scripts/render-images.sh`
+  để xuất lại PNG/ICO (cần `rsvg-convert` và ImageMagick). Ảnh OG ghi cứng số liệu ví dụ gross 30tr, đổi luật thì vẽ lại.
 - Chạy: `npm run dev` · `npm test` · `npm run check` · `npm run build`.
 
 ## Checklist
@@ -42,14 +44,14 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] So sánh với luật cũ, thuế theo từng bậc, chi phí doanh nghiệp
 - [x] Nội dung SEO cơ bản + FAQ có dữ liệu cấu trúc (FAQPage)
 - [x] Thanh ghim cuối màn hình trên điện thoại hiện số net, tự ẩn khi đã cuộn tới phần kết quả
-- [ ] Ảnh chia sẻ (Open Graph image), favicon riêng
+- [x] Ảnh chia sẻ (Open Graph image), favicon riêng
 - [ ] Rà soát accessibility (bàn phím, trình đọc màn hình)
 
 ### Tuần 3 — Trang SEO
 - [ ] Mỗi trang trả lời một câu hỏi đang được tìm nhiều: "thuế TNCN 2026 tính như thế nào",
       "biểu thuế TNCN 5 bậc 2026", "tiền tăng ca có tính thuế TNCN không", "giảm trừ gia cảnh 2026",
       "lương bao nhiêu thì phải đóng thuế TNCN"
-- [ ] Sitemap, robots.txt, `site` trong astro.config, liên kết nội bộ giữa các trang
+- [ ] Sitemap, robots.txt, `site` trong astro.config (cần để `og:image` thành URL tuyệt đối), liên kết nội bộ giữa các trang
 - [ ] Kiểm tra Lighthouse (tốc độ, SEO)
 
 ### Tuần 4 — Ra mắt
@@ -78,3 +80,6 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   Buổi sau: bắt đầu từ thanh ghim trên điện thoại, rồi sang tuần 3 (các trang SEO).
 - **15/12/2026:** Thêm thanh ghim số net/gross ở cuối màn hình trên điện thoại (dưới 52rem), có nút "Xem chi tiết"
   cuộn tới kết quả, tự ẩn khi kết quả hiện ra hoặc đã cuộn qua. Đã commit. Buổi sau: ảnh OG, favicon, rồi tuần 3 (các trang SEO).
+- **15/12/2026 (buổi 2):** Favicon mới (ba sọc xanh lá/xanh dương/đỏ thẫm như thanh chia lương), xuất ICO, apple-touch-icon,
+  icon 192/512 và web manifest. Ảnh OG 1200×630 vẽ ví dụ gross 30tr ra net 26.215.000 đ kèm thanh chia lương. Đã gắn meta OG và Twitter.
+  Đã commit. Buổi sau: rà soát accessibility, rồi tuần 3 (các trang SEO).

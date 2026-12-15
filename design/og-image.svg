@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Nguồn ảnh chia sẻ. Render bằng: scripts/render-images.sh. Số liệu: gross 30tr, 0 người phụ thuộc, vùng I, từ 7/2026. -->
+  <rect width="1200" height="630" fill="#f2f5f1"/>
+  <g font-family="Be Vietnam Pro" fill="#14261f">
+    <text x="72" y="128" font-size="62" font-weight="700" letter-spacing="-1">Tính lương Gross ↔ Net</text>
+    <text x="72" y="204" font-size="62" font-weight="700" letter-spacing="-1">và thuế TNCN 2026</text>
+
+    <rect x="72" y="250" width="1056" height="300" rx="18" fill="#ffffff" stroke="#d3dcd6" stroke-width="2"/>
+    <text x="112" y="318" font-size="28" font-family="Be Vietnam Pro Medium" fill="#56665f">Gross 30.000.000 đ, thực nhận mỗi tháng</text>
+    <text x="108" y="420" font-size="100" font-weight="700" letter-spacing="-3" fill="#237a4b">26.215.000 đ</text>
+
+    <clipPath id="bar"><rect x="112" y="452" width="976" height="28" rx="6"/></clipPath>
+    <g clip-path="url(#bar)">
+      <rect x="112" y="452" width="852.86" height="28" fill="#237a4b"/>
+      <rect x="964.86" y="452" width="78.08" height="28" fill="#1c6e8c"/>
+      <rect x="1042.94" y="452" width="14.64" height="28" fill="#4b93ae"/>
+      <rect x="1057.58" y="452" width="9.76" height="28" fill="#8fbccd"/>
+      <rect x="1067.34" y="452" width="20.66" height="28" fill="#b03049"/>
+    </g>
+
+    <g font-size="25" font-family="Be Vietnam Pro Medium">
+      <rect x="112" y="508" width="16" height="16" rx="3" fill="#1c6e8c"/>
+      <text x="140" y="524">Bảo hiểm 3.150.000 đ</text>
+      <rect x="440" y="508" width="16" height="16" rx="3" fill="#b03049"/>
+      <text x="468" y="524">Thuế TNCN 635.000 đ</text>
+    </g>
+
+    <text x="72" y="600" font-size="25" font-family="Be Vietnam Pro Medium" fill="#56665f">Biểu thuế 5 bậc mới · Giảm trừ bản thân 15,5 triệu · So sánh với luật cũ</text>
+  </g>
+</svg>
