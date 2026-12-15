@@ -26,6 +26,7 @@ const toast = $('toast');
 const peek = $('peek');
 const peekLabel = $('peek-label');
 const peekValue = $('peek-value');
+const srSummary = $('sr-summary');
 
 const mode = (): Mode =>
   (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value as Mode) ?? 'g2n';
@@ -137,6 +138,22 @@ function render(r: SalaryResult, m: Mode, deps: number) {
       : '';
 }
 
+/**
+ * Screen readers get one short sentence after typing pauses, instead of the
+ * whole result panel on every keystroke.
+ */
+let announceTimer: number | undefined;
+function announce(text: string) {
+  clearTimeout(announceTimer);
+  announceTimer = window.setTimeout(() => (srSummary.textContent = text), 700);
+}
+
+function summary(r: SalaryResult, m: Mode) {
+  const ins = r.employeeInsurance.total;
+  const lead = m === 'g2n' ? `Lương net ${formatVnd(r.net)}` : `Lương gross cần ${formatVnd(r.gross)}`;
+  return `${lead}. Bảo hiểm ${formatVnd(ins)}, thuế TNCN ${formatVnd(r.incomeTax)}.`;
+}
+
 function syncUrl() {
   const p = new URLSearchParams();
   if (mode() === 'n2g') p.set('chieu', 'net');
@@ -169,7 +186,7 @@ function readUrl() {
     form.querySelector<HTMLDetailsElement>('details.more')!.open = true;
 }
 
-function update() {
+function update(speak = true) {
   const m = mode();
   amountLabel.textContent = m === 'g2n' ? 'Lương gross mỗi tháng' : 'Lương net mong muốn mỗi tháng';
   insurance.disabled = noInsurance.checked;
@@ -190,8 +207,12 @@ function update() {
         ? grossToNet({ ...base, gross: Math.max(value, base.taxExemptIncome) })
         : netToGross({ ...base, net: value });
     render(r, m, deps);
+    amount.removeAttribute('aria-invalid');
+    if (speak) announce(summary(r, m));
   } catch {
     headline.textContent = peekValue.textContent = 'Kiểm tra lại số liệu';
+    amount.setAttribute('aria-invalid', 'true');
+    if (speak) announce('Kiểm tra lại số liệu');
   }
   syncUrl();
 }
@@ -199,8 +220,8 @@ function update() {
 for (const input of [amount, insurance, exempt]) {
   input.addEventListener('input', () => formatMoneyInput(input));
 }
-form.addEventListener('input', update);
-form.addEventListener('change', update);
+form.addEventListener('input', () => update());
+form.addEventListener('change', () => update());
 form.addEventListener('submit', (e) => e.preventDefault());
 
 for (const btn of form.querySelectorAll<HTMLButtonElement>('[data-step]')) {
@@ -239,11 +260,10 @@ function setupPeek() {
   $('peek-more').addEventListener('click', () => {
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     $('result-heading').closest('section')!.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-    headline.setAttribute('tabindex', '-1');
-    headline.focus({ preventScroll: true });
+    $('headline-block').focus({ preventScroll: true });
   });
 }
 
 readUrl();
-update();
+update(false);
 setupPeek();

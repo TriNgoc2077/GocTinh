@@ -96,15 +96,15 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
           <label for="dependents">Số người phụ thuộc</label>
           <div class="stepper">
             <button type="button" data-step="-1" aria-label="Bớt một người phụ thuộc">−</button>
-            <input id="dependents" name="dependents" inputmode="numeric" value="0" />
+            <input id="dependents" name="dependents" inputmode="numeric" value="0" aria-describedby="dependents-hint" />
             <button type="button" data-step="1" aria-label="Thêm một người phụ thuộc">+</button>
           </div>
-          <p class="hint">Con, cha mẹ... đã đăng ký giảm trừ. Mỗi người được trừ {formatNumber(DEPENDENT_DEDUCTION)} đ.</p>
+          <p class="hint" id="dependents-hint">Con, cha mẹ... đã đăng ký giảm trừ. Mỗi người được trừ {formatNumber(DEPENDENT_DEDUCTION)} đ.</p>
         </div>
 
         <div class="field">
           <label for="region">Nơi làm việc</label>
-          <select id="region" name="region">
+          <select id="region" name="region" aria-describedby="region-hint">
             {
               ([1, 2, 3, 4] as const).map((r) => (
                 <option value={r}>
@@ -113,16 +113,16 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
               ))
             }
           </select>
-          <p class="hint">Vùng I gồm nội thành Hà Nội, TP.HCM và các đô thị lớn. Chỉ ảnh hưởng mức trần bảo hiểm thất nghiệp.</p>
+          <p class="hint" id="region-hint">Vùng I gồm nội thành Hà Nội, TP.HCM và các đô thị lớn. Chỉ ảnh hưởng mức trần bảo hiểm thất nghiệp.</p>
         </div>
 
         <div class="field">
           <label for="period">Kỳ lương</label>
-          <select id="period" name="period">
+          <select id="period" name="period" aria-describedby="period-hint">
             <option value="2026-07">Từ tháng 7/2026</option>
             <option value="2026-01">Tháng 1 đến 6/2026</option>
           </select>
-          <p class="hint">Lương cơ sở tăng từ 2,34 lên 2,53 triệu từ 01/7/2026, nên mức trần BHXH, BHYT tăng lên 50,6 triệu.</p>
+          <p class="hint" id="period-hint">Lương cơ sở tăng từ 2,34 lên 2,53 triệu từ 01/7/2026, nên mức trần BHXH, BHYT tăng lên 50,6 triệu.</p>
         </div>
 
         <details class="more">
@@ -130,18 +130,18 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
           <div class="field">
             <label for="insurance">Lương đóng bảo hiểm</label>
             <div class="money">
-              <input id="insurance" name="insurance" inputmode="numeric" autocomplete="off" placeholder="Bằng lương gross" />
+              <input id="insurance" name="insurance" inputmode="numeric" autocomplete="off" placeholder="Bằng lương gross" aria-describedby="insurance-hint" />
               <span aria-hidden="true">đ</span>
             </div>
-            <p class="hint">Nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn lương thực tế. Xem trên phiếu lương hoặc app VssID.</p>
+            <p class="hint" id="insurance-hint">Nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn lương thực tế. Xem trên phiếu lương hoặc app VssID.</p>
           </div>
           <div class="field">
             <label for="exempt">Tiền làm thêm giờ, ca đêm</label>
             <div class="money">
-              <input id="exempt" name="exempt" inputmode="numeric" autocomplete="off" placeholder="0" />
+              <input id="exempt" name="exempt" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="exempt-hint" />
               <span aria-hidden="true">đ</span>
             </div>
-            <p class="hint">Đã nằm trong lương gross. Khoản này được miễn thuế từ năm 2026.</p>
+            <p class="hint" id="exempt-hint">Đã nằm trong lương gross. Khoản này được miễn thuế từ năm 2026.</p>
           </div>
           <label class="check">
             <input type="checkbox" id="no-insurance" name="noInsurance" />
@@ -150,12 +150,14 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
         </details>
       </form>
 
-      <section class="result" aria-live="polite" aria-labelledby="result-heading">
+      <section class="result" aria-labelledby="result-heading">
         <h2 id="result-heading" class="visually-hidden">Kết quả</h2>
-        <p class="headline-label" id="headline-label">Lương net mỗi tháng</p>
-        <p class="headline" id="headline">26.215.000 đ</p>
+        <div class="headline-block" id="headline-block" tabindex="-1">
+          <p class="headline-label" id="headline-label">Lương net mỗi tháng</p>
+          <p class="headline" id="headline">26.215.000 đ</p>
+        </div>
 
-        <div class="split" id="split" role="img" aria-label="Lương gross được chia thành lương net, bảo hiểm và thuế">
+        <div class="split" id="split" aria-hidden="true">
           <span class="seg seg-net" data-seg="net"></span>
           <span class="seg seg-si" data-seg="si"></span>
           <span class="seg seg-hi" data-seg="hi"></span>
@@ -170,6 +172,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
         <details class="brackets">
           <summary>Thuế theo từng bậc</summary>
           <table>
+            <caption class="visually-hidden">Thuế TNCN tính theo từng bậc thu nhập</caption>
             <thead><tr><th scope="col">Bậc</th><th scope="col">Thu nhập trong bậc</th><th scope="col">Thuế</th></tr></thead>
             <tbody id="bracket-body"></tbody>
           </table>
@@ -183,6 +186,9 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
         </div>
       </section>
     </div>
+
+    <!-- Short summary for screen readers, spoken once typing pauses. -->
+    <p class="visually-hidden" id="sr-summary" aria-live="polite" aria-atomic="true"></p>
 
     <!-- Mobile only: keeps the headline figure visible while the form fills the screen. -->
     <div class="peek" id="peek" hidden>
@@ -360,6 +366,12 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
     outline: 3px solid var(--focus);
     outline-offset: 1px;
   }
+  @media (forced-colors: active) {
+    .mode input:checked + span {
+      outline: 2px solid CanvasText;
+      outline-offset: -2px;
+    }
+  }
 
   .stepper {
     display: grid;
@@ -408,10 +420,16 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
     display: grid;
     gap: 1.25rem;
   }
+  .headline-block {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .headline-block:focus {
+    outline: none;
+  }
   .headline-label {
     color: var(--muted);
     font-weight: 500;
-    margin-bottom: -1rem;
   }
   .headline {
     font-size: var(--fs-hero);
@@ -555,6 +573,12 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
   }
   .peek.is-off {
     translate: 0 110%;
+  }
+  /* Keep fields reached by Tab from sliding under the pinned bar. */
+  @media (max-width: 52rem) {
+    :global(html) {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
   }
   @media (min-width: 52.01rem) {
     .peek {

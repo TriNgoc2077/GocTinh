@@ -38,14 +38,14 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Quy định 2026 kèm nguồn: biểu thuế 5 bậc, giảm trừ 15,5tr/6,2tr, bảo hiểm, trần đóng, lương cơ sở theo kỳ
 - [x] `grossToNet`, `netToGross`, `compareWithOldLaw`, 23 test (đã đối chiếu khớp từng đồng với Aniday)
 
-### Giai đoạn 2 — Giao diện ✅ (phần lớn)
+### Giai đoạn 2 — Giao diện ✅
 - [x] Máy tính Gross↔Net, tính ngay khi gõ, link chia sẻ qua URL
 - [x] Tùy chỉnh: lương đóng bảo hiểm, tiền làm thêm giờ (miễn thuế), không đóng bảo hiểm
 - [x] So sánh với luật cũ, thuế theo từng bậc, chi phí doanh nghiệp
 - [x] Nội dung SEO cơ bản + FAQ có dữ liệu cấu trúc (FAQPage)
 - [x] Thanh ghim cuối màn hình trên điện thoại hiện số net, tự ẩn khi đã cuộn tới phần kết quả
 - [x] Ảnh chia sẻ (Open Graph image), favicon riêng
-- [ ] Rà soát accessibility (bàn phím, trình đọc màn hình)
+- [x] Rà soát accessibility (bàn phím, trình đọc màn hình)
 
 ### Giai đoạn 3 — Trang SEO
 - [ ] Mỗi trang trả lời một câu hỏi đang được tìm nhiều: "thuế TNCN 2026 tính như thế nào",
@@ -84,3 +84,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   icon 192/512 và web manifest. Ảnh OG 1200×630 vẽ ví dụ gross 30tr ra net 26.215.000 đ kèm thanh chia lương. Đã gắn meta OG và Twitter.
   Đã commit. Buổi sau: rà soát accessibility, rồi giai đoạn 3 (các trang SEO).
 - **15/12/2026 (buổi 3):** Bỏ mốc thời gian khỏi lộ trình: đổi "Tuần 1–4" thành "Giai đoạn 1–4", bỏ hạn ra mắt giữa tháng 1/2027. Ra mắt khi dự án hoàn thiện.
+- **15/12/2026 (buổi 4):** Rà soát accessibility. Bỏ `aria-live` trên cả khung kết quả (trước đây đọc lại toàn bộ sau mỗi phím),
+  thay bằng một câu tóm tắt ẩn, đọc sau khi ngừng gõ 0,7 giây và không đọc lúc tải trang. Gắn gợi ý vào ô nhập bằng `aria-describedby`,
+  ẩn thanh chia lương với trình đọc màn hình (số liệu đã có trong bảng), thêm caption cho bảng bậc thuế, `aria-invalid` khi số liệu lỗi.
+  Trên điện thoại, ô nhận tiêu điểm không bị thanh ghim che (`scroll-padding-bottom`). Nút "Xem chi tiết" đưa tiêu điểm tới cả nhãn lẫn con số.
+  Ô chọn chiều tính vẫn thấy được ở chế độ tương phản cao. Thứ tự Tab đã kiểm tra trên trình duyệt. Đã commit. Buổi sau: giai đoạn 3 (các trang SEO).
