@@ -7,7 +7,7 @@
 Website tính **lương Gross ↔ Net và thuế TNCN 2026** cho người Việt, kiếm tiền bằng quảng cáo (AdSense).
 Thành công đầu tiên = có trang lên top Google cho các từ khóa về thuế TNCN 2026.
 
-- **Hạn quan trọng:** ra mắt **trước giữa tháng 1/2027** để đón mùa quyết toán thuế (tháng 1–4, đỉnh đầu tháng 4).
+- **Ra mắt khi dự án hoàn thiện** (xong các giai đoạn bên dưới), không chạy theo hạn ngày cụ thể.
 - **Chủ dự án** đi làm cả ngày → ưu tiên thứ ít phải bảo trì: site tĩnh, không backend, không đăng nhập.
 
 ## Vì sao chọn hướng này (đã quyết, không cần bàn lại)
@@ -33,12 +33,12 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 
 ## Checklist
 
-### Tuần 1 — Phần tính toán ✅
+### Giai đoạn 1 — Phần tính toán ✅
 - [x] Dựng project Astro + TypeScript + Vitest
 - [x] Quy định 2026 kèm nguồn: biểu thuế 5 bậc, giảm trừ 15,5tr/6,2tr, bảo hiểm, trần đóng, lương cơ sở theo kỳ
 - [x] `grossToNet`, `netToGross`, `compareWithOldLaw`, 23 test (đã đối chiếu khớp từng đồng với Aniday)
 
-### Tuần 2 — Giao diện ✅ (phần lớn)
+### Giai đoạn 2 — Giao diện ✅ (phần lớn)
 - [x] Máy tính Gross↔Net, tính ngay khi gõ, link chia sẻ qua URL
 - [x] Tùy chỉnh: lương đóng bảo hiểm, tiền làm thêm giờ (miễn thuế), không đóng bảo hiểm
 - [x] So sánh với luật cũ, thuế theo từng bậc, chi phí doanh nghiệp
@@ -47,14 +47,14 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Ảnh chia sẻ (Open Graph image), favicon riêng
 - [ ] Rà soát accessibility (bàn phím, trình đọc màn hình)
 
-### Tuần 3 — Trang SEO
+### Giai đoạn 3 — Trang SEO
 - [ ] Mỗi trang trả lời một câu hỏi đang được tìm nhiều: "thuế TNCN 2026 tính như thế nào",
       "biểu thuế TNCN 5 bậc 2026", "tiền tăng ca có tính thuế TNCN không", "giảm trừ gia cảnh 2026",
       "lương bao nhiêu thì phải đóng thuế TNCN"
 - [ ] Sitemap, robots.txt, `site` trong astro.config (cần để `og:image` thành URL tuyệt đối), liên kết nội bộ giữa các trang
 - [ ] Kiểm tra Lighthouse (tốc độ, SEO)
 
-### Tuần 4 — Ra mắt
+### Giai đoạn 4 — Ra mắt
 - [ ] **Chủ dự án:** chọn và mua tên miền (tên ngắn có từ khóa, kiểu "tinhthue…" hay "luongnet…")
 - [ ] Đưa lên Cloudflare Pages, gắn tên miền
 - [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
@@ -62,7 +62,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 
 ### Sau khi ra mắt
 - [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic
-- [ ] Công cụ quyết toán thuế cả năm (cao điểm tháng 3–4)
+- [ ] Công cụ quyết toán thuế cả năm
 - [ ] Công cụ tính lương hưu (dùng lại phần tính bảo hiểm), trang lịch trả và mức tăng lương hưu
 - [ ] Theo dõi văn bản mới: nghị định hướng dẫn Luật 109 (giảm trừ y tế, giáo dục, bảo hiểm hưu trí bổ sung), lương tối thiểu vùng 2027, lương cơ sở mới
 
@@ -77,9 +77,10 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 
 - **14/12/2026:** Chọn hướng (thuế TNCN thay vì lương hưu và giá vàng) dựa trên Google Trends. Dựng project,
   viết phần tính toán và test, đối chiếu với Aniday. Làm giao diện máy tính và nội dung SEO cơ bản. Đã commit.
-  Buổi sau: bắt đầu từ thanh ghim trên điện thoại, rồi sang tuần 3 (các trang SEO).
+  Buổi sau: bắt đầu từ thanh ghim trên điện thoại, rồi sang giai đoạn 3 (các trang SEO).
 - **15/12/2026:** Thêm thanh ghim số net/gross ở cuối màn hình trên điện thoại (dưới 52rem), có nút "Xem chi tiết"
-  cuộn tới kết quả, tự ẩn khi kết quả hiện ra hoặc đã cuộn qua. Đã commit. Buổi sau: ảnh OG, favicon, rồi tuần 3 (các trang SEO).
+  cuộn tới kết quả, tự ẩn khi kết quả hiện ra hoặc đã cuộn qua. Đã commit. Buổi sau: ảnh OG, favicon, rồi giai đoạn 3 (các trang SEO).
 - **15/12/2026 (buổi 2):** Favicon mới (ba sọc xanh lá/xanh dương/đỏ thẫm như thanh chia lương), xuất ICO, apple-touch-icon,
   icon 192/512 và web manifest. Ảnh OG 1200×630 vẽ ví dụ gross 30tr ra net 26.215.000 đ kèm thanh chia lương. Đã gắn meta OG và Twitter.
-  Đã commit. Buổi sau: rà soát accessibility, rồi tuần 3 (các trang SEO).
+  Đã commit. Buổi sau: rà soát accessibility, rồi giai đoạn 3 (các trang SEO).
+- **15/12/2026 (buổi 3):** Bỏ mốc thời gian khỏi lộ trình: đổi "Tuần 1–4" thành "Giai đoạn 1–4", bỏ hạn ra mắt giữa tháng 1/2027. Ra mắt khi dự án hoàn thiện.
