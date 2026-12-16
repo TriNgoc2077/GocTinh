@@ -1,0 +1,63 @@
+---
+import Article from '../layouts/Article.astro';
+import { CONTACT_EMAIL, SITE_NAME } from '../lib/guides';
+---
+
+<Article
+  title={`Chính sách bảo mật | ${SITE_NAME}`}
+  description="Trang tính lương không yêu cầu tài khoản, không dùng cookie và không lưu số lương bạn nhập. Những gì được ghi lại khi bạn truy cập."
+  h1="Chính sách bảo mật"
+  crumb="Chính sách bảo mật"
+>
+  <p class="answer">
+    Trang không có tài khoản, không có biểu mẫu gửi đi và hiện không dùng cookie. Số lương bạn nhập được tính ngay trên trình
+    duyệt, không được gửi về máy chủ để tính toán.
+  </p>
+
+  <h2>Số liệu bạn nhập</h2>
+  <p>
+    Máy tính chạy hoàn toàn bằng JavaScript trên thiết bị của bạn. Để bạn chia sẻ được kết quả, các số đã nhập (lương, số
+    người phụ thuộc, vùng, tiền làm thêm giờ…) được ghi vào địa chỉ trang, ví dụ <code>?luong=30000000</code>. Việc ghi này
+    diễn ra trên trình duyệt, không tạo yêu cầu nào gửi lên máy chủ.
+  </p>
+  <p>
+    Lưu ý: khi bạn tải lại trang, mở một liên kết có các số này hoặc gửi liên kết cho người khác, địa chỉ đầy đủ sẽ đi tới máy
+    chủ lưu trữ trang như mọi lượt truy cập web khác, và người nhận liên kết sẽ thấy các số đó. Trình duyệt cũng có thể lưu địa
+    chỉ này trong lịch sử. Nếu không muốn, hãy xóa phần sau dấu <code>?</code> trước khi chia sẻ.
+  </p>
+
+  <h2>Thông tin ghi lại khi bạn truy cập</h2>
+  <p>
+    Như mọi trang web, máy chủ lưu trữ và mạng phân phối nội dung có thể ghi nhật ký kỹ thuật cho mỗi lượt truy cập: địa chỉ
+    IP, thời gian, địa chỉ trang, loại trình duyệt. Thông tin này dùng để vận hành và chống tấn công, không dùng để nhận diện
+    bạn. Font chữ và hình ảnh được tải từ chính trang này, không qua dịch vụ bên ngoài.
+  </p>
+
+  <h2>Cookie và thống kê</h2>
+  <p>
+    Hiện trang không đặt cookie và không dùng công cụ thống kê hay quảng cáo nào. Nếu sau này có thêm thống kê lượt truy cập,
+    trang sẽ dùng loại không cần cookie và cập nhật chính sách này trước khi bật.
+  </p>
+  <!--
+    TODO (khi bật AdSense): thêm mục "Quảng cáo": Google và các bên thứ ba dùng cookie để hiển thị quảng cáo dựa trên các lượt
+    truy cập trước của người dùng; người dùng có thể tắt quảng cáo cá nhân hóa tại https://adssettings.google.com và xem cách
+    Google dùng dữ liệu tại https://policies.google.com/technologies/partner-sites. Cập nhật đoạn "Hiện trang không đặt cookie".
+  -->
+
+  <h2>Thay đổi chính sách</h2>
+  <p>
+    Khi cách trang thu thập hoặc sử dụng dữ liệu thay đổi, chính sách này sẽ được sửa trước và ngày cập nhật ở đầu trang sẽ
+    thay đổi theo.
+  </p>
+
+  {
+    CONTACT_EMAIL && (
+      <>
+        <h2>Liên hệ</h2>
+        <p>
+          Câu hỏi về quyền riêng tư, vui lòng gửi tới <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+      </>
+    )
+  }
+</Article>

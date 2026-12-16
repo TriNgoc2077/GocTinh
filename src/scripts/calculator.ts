@@ -131,6 +131,12 @@ function render(r: SalaryResult, m: Mode, deps: number) {
   } else {
     compare.textContent = `Số thuế bằng với luật cũ (${formatVnd(old.incomeTax)}).`;
   }
+  if (r.taxExemptIncome > 0) {
+    // compareWithOldLaw treats overtime as fully exempt under both laws; the old law only exempted the premium part.
+    compare.append(
+      ' Phép so sánh coi tiền làm thêm giờ được miễn thuế ở cả hai luật. Thực ra luật cũ chỉ miễn phần trả cao hơn lương thường, nên luật cũ thu nhiều thuế hơn con số trên.',
+    );
+  }
 
   employer.textContent =
     r.employerInsurance.total > 0

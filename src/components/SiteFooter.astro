@@ -1,5 +1,5 @@
 ---
-import { GUIDES } from '../lib/guides';
+import { GUIDES, INFO_PAGES } from '../lib/guides';
 const here = Astro.url.pathname;
 ---
 
@@ -16,6 +16,13 @@ const here = Astro.url.pathname;
         ))
       }
     </ul>
+  </nav>
+  <nav aria-label="Thông tin trang" class="info">
+    {
+      INFO_PAGES.map((g) => (
+        <a href={g.path} aria-current={here === g.path ? 'page' : undefined}>{g.label}</a>
+      ))
+    }
   </nav>
   <p class="note">Công cụ miễn phí, mọi phép tính chạy trên trình duyệt của bạn. Số liệu theo Luật 109/2025/QH15.</p>
 </footer>
@@ -45,6 +52,12 @@ const here = Astro.url.pathname;
     color: var(--ink);
     text-decoration: none;
     font-weight: 500;
+  }
+  .info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: var(--fs-sm);
   }
   .note {
     font-size: var(--fs-sm);

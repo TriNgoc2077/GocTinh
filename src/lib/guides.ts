@@ -15,6 +15,15 @@ export const GUIDES: readonly Guide[] = [
 
 export const SITE_NAME = 'Tính lương net 2026';
 
+/** Site info pages (About, Privacy), listed in the footer but not under "Xem thêm". */
+export const INFO_PAGES: readonly Guide[] = [
+  { path: '/gioi-thieu/', label: 'Giới thiệu' },
+  { path: '/chinh-sach-bao-mat/', label: 'Chính sách bảo mật' },
+];
+
+/** Public contact address. Empty until the owner picks one; pages hide the contact line while empty. */
+export const CONTACT_EMAIL = '';
+
 /** Last content review, shown on pages and used as dateModified. */
 export const UPDATED_ISO = '2026-12-15';
 export const UPDATED_TEXT = '15/12/2026';

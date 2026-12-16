@@ -26,7 +26,7 @@ const faq: { q: string; a: string; link?: string }[] = [
   },
   {
     q: 'Tiền tăng ca có tính thuế TNCN không?',
-    a: 'Theo Luật Thuế TNCN 109/2025/QH15, tiền làm thêm giờ, làm ca đêm và tiền nghỉ phép chưa dùng theo quy định được miễn thuế hoàn toàn. Nhập khoản này ở mục "Tùy chỉnh thêm" để công cụ không tính thuế trên đó.',
+    a: 'Theo Luật Thuế TNCN 109/2025/QH15, tiền làm thêm giờ, làm ca đêm và tiền nghỉ phép chưa dùng theo quy định được miễn thuế toàn bộ, nếu làm thêm đúng giới hạn của luật lao động. Nhập khoản này ở mục "Tùy chỉnh thêm" để công cụ không tính thuế trên đó.',
     link: '/tien-tang-ca-co-tinh-thue-tncn/',
   },
   {
@@ -151,7 +151,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
               <input id="exempt" name="exempt" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="exempt-hint" />
               <span aria-hidden="true">đ</span>
             </div>
-            <p class="hint" id="exempt-hint">Đã nằm trong lương gross. Khoản này được miễn thuế từ năm 2026.</p>
+            <p class="hint" id="exempt-hint">Đã nằm trong lương gross. Khoản này được miễn thuế từ năm 2026 nếu làm thêm đúng giới hạn của luật lao động.</p>
           </div>
           <label class="check">
             <input type="checkbox" id="no-insurance" name="noInsurance" />

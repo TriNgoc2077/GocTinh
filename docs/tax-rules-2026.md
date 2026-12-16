@@ -22,16 +22,38 @@ từ tiền lương của cá nhân cư trú áp dụng cho **kỳ tính thuế 
 - Mỗi người phụ thuộc: **6,2 triệu/tháng** (trước: 4,4 triệu)
 - Văn bản: **Nghị quyết 110/2025/UBTVQH15** (17/10/2025), áp dụng từ **kỳ tính thuế 2026**
   (từ 01/01/2026), thay Nghị quyết 954/2020/UBTVQH14. Nguồn: Tuổi Trẻ, LuatVietnam.
+- Mức này cũng ghi thẳng trong Luật 109/2025/QH15, khoản 1 Điều 10 (nguyên văn Công báo).
+- **Người phụ thuộc** (Luật 109 khoản 4 Điều 10; NĐ 253/2026 Điều 47): con dưới 18; con từ 18 mất năng lực hành vi dân sự,
+  khuyết tật, không có khả năng lao động; con đang học ĐH/CĐ/TCCN/học nghề hoặc từ 18 còn học phổ thông; vợ/chồng, cha mẹ đẻ,
+  cha dượng, mẹ kế, cha mẹ nuôi, cha mẹ vợ/chồng; người thân không nơi nương tựa đang sống cùng (anh chị em ruột, ông bà, cô dì chú bác cậu, cháu ruột).
+  Nhóm con đang học, vợ/chồng/cha mẹ, người thân: thu nhập bình quân ≤ **3 triệu/tháng** (Thông tư 87/2026/TT-BTC, theo tóm tắt EY;
+  trước là 1 triệu). Trong độ tuổi lao động thì phải không có khả năng lao động (suy giảm ≥ 81%).
+- Đăng ký người phụ thuộc trước 31/12 năm tính thuế; tháng chưa được tính thì tính lại khi quyết toán từ tháng phát sinh nghĩa vụ nuôi dưỡng (NĐ 253 Điều 48).
 
 ## 3. Thu nhập miễn thuế mới (ảnh hưởng tới form nhập) ✅
 
-- Tiền lương làm ca đêm, làm thêm giờ, tiền nghỉ phép chưa dùng theo luật: **miễn thuế hoàn toàn**
-  → form cần ô nhập riêng cho "tiền làm thêm giờ / ca đêm" để loại khỏi thu nhập chịu thuế.
-  Nguồn: bản tóm tắt của EY (đã đọc lại 15/12/2026, ghi rõ "miễn thuế TNCN hoàn toàn"). Chưa đọc được nguyên văn
-  điều khoản của Luật (Thư viện Pháp luật chặn) ⚠️ nên đối chiếu văn bản gốc trước khi ra mắt.
-  ⚠️ Quy định cũ (Thông tư 111/2013/TT-BTC, chưa đọc lại nguồn) chỉ miễn phần tiền làm thêm giờ, làm đêm trả cao hơn tiền lương ban ngày, trong giờ.
-- Khoản giảm trừ bổ sung (y tế, giáo dục, hưu trí bổ sung, BH nhân thọ trong hạn mức):
-  ⚠️ chờ nghị định hướng dẫn — để giai đoạn 2.
+- **Luật 109/2025/QH15, khoản 8 Điều 4** (nguyên văn, Công báo): "Tiền lương làm việc ban đêm, làm thêm giờ, tiền lương,
+  tiền công trả cho những ngày không nghỉ phép theo quy định của pháp luật." → miễn **toàn bộ** khoản tiền, không chỉ phần chênh lệch.
+  Áp dụng từ kỳ tính thuế 2026 (khoản 2 Điều 29).
+- **Nghị định 253/2026/NĐ-CP, Điều 26** (nguyên văn đã đọc trên Công báo số 402, 16/7/2026):
+  - Chỉ miễn tiền làm đêm, làm thêm giờ tại nơi làm việc "phù hợp với quy định về điều kiện và thời gian theo pháp luật về lao động".
+  - Khoản 3: phần vượt mức quy định của pháp luật "tính vào thu nhập chịu thuế của cá nhân".
+  - Tiền trả cho ngày không nghỉ phép: miễn theo mức tại khoản 3 Điều 113 Bộ luật Lao động.
+  - Chứng từ: công ty lập bảng kê thời gian, số tiền làm đêm/làm thêm; không có thì chứng minh bằng bảng lương, chấm công, HĐLĐ.
+  → Form vẫn dùng một ô "tiền làm thêm giờ / ca đêm"; người dùng chỉ nhập phần trong giới hạn luật lao động.
+- Quy định cũ (Luật TNCN 2007 khoản 9 Điều 4, NĐ 65/2013, TT 111/2013): chỉ miễn phần trả cao hơn lương ngày thường, trong giờ.
+  Chưa đọc được nguyên văn TT 111 (chỉ qua nguồn thứ cấp), nhưng nội dung này thống nhất ở mọi nguồn.
+  `compareWithOldLaw` vẫn coi tiền làm thêm giờ miễn ở cả hai luật (đơn giản hóa); giao diện có ghi chú khi người dùng nhập khoản này.
+- **Bảo hiểm trên tiền làm thêm giờ:** lương đóng BHXH là tiền lương tháng gồm mức lương, phụ cấp lương, khoản bổ sung có mức
+  cụ thể, trả thường xuyên, ổn định; không gồm khoản biến động theo năng suất (Luật BHXH 2024 Điều 31, NĐ 158/2025 Điều 7, theo tóm tắt KPMG).
+  Văn bản không nêu đích danh tiền làm thêm giờ → trang web viết "thường là không". Chưa đọc nguyên văn NĐ 158.
+
+### Giảm trừ chi phí y tế, giáo dục (NĐ 253/2026 khoản 2 Điều 49) ✅
+
+- Khám chữa bệnh trong nước, thuộc danh mục BHYT chi trả: tổng ≤ **23 triệu/năm**.
+- Giáo dục - đào tạo trong nước (học phí mầm non → đại học, kỹ năng chuyên môn): tổng ≤ **24 triệu/năm**.
+- Cần hóa đơn ghi tên người nộp thuế hoặc người phụ thuộc, không được chi trả từ nguồn khác, không chuyển sang năm sau.
+- Máy tính tháng **chưa** đưa vào (để cho công cụ quyết toán năm).
 
 ## 4. Bảo hiểm bắt buộc phần người lao động ✅
 
@@ -99,6 +121,10 @@ Thuế = 0,5 + 2,0 + 6,0 + 12,493 × 30% = 12,2479 triệu.
 
 ## Nguồn
 
+- Luật 109/2025/QH15, nguyên văn (Công báo số 37, 22/01/2026): https://congbao.chinhphu.vn/van-ban/luat-so-109-2025-qh15-468671.htm
+- Nghị định 253/2026/NĐ-CP, nguyên văn (Công báo số 402, 16/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf
+- EY tóm tắt Thông tư 87/2026/TT-BTC (người phụ thuộc 3 triệu): https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-circular-87-provides-new-guidance-on-dependents-and-personal-income-tax-on-derivativesecurities-vi.pdf
+- KPMG tóm tắt NĐ 158/2025 (lương đóng BHXH): https://assets.kpmg.com/content/dam/kpmg/vn/pdf/2025/07/gms-alert-decree-158-social-insurance-vi.pdf
 - EY — Luật Thuế TNCN 109/2025/QH15: https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/luat-thue-thu-nhap-ca-nhan-109-2025-qh15
 - Nghị quyết 110/2025/UBTVQH15 (giảm trừ gia cảnh): https://tuoitre.vn/chinh-thuc-nang-giam-tru-gia-canh-len-15-5-trieu-thang-ap-dung-tu-ky-tinh-thue-2026-20251017103939942.htm
 - Lương cơ sở 2.530.000 đ từ 01/7/2026: https://tapchicongthuong.vn/chinh-thuc-tang-luong-co-so-len-2-530-000-dong-thang-tu-01-7-2026-518417.htm

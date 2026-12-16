@@ -25,7 +25,11 @@ const faq = [
   },
   {
     q: 'Hai vợ chồng có cùng đăng ký một con là người phụ thuộc được không?',
-    a: 'Không. Mỗi người phụ thuộc chỉ được tính giảm trừ cho một người nộp thuế trong cùng một năm. Hai vợ chồng thỏa thuận ai đăng ký.',
+    a: 'Không. Mỗi người phụ thuộc chỉ được tính giảm trừ một lần vào một người nộp thuế trong năm tính thuế. Hai vợ chồng tự thỏa thuận ai đăng ký; nếu đổi người thì áp dụng từ năm sau.',
+  },
+  {
+    q: 'Đăng ký người phụ thuộc muộn thì có bị mất phần giảm trừ không?',
+    a: 'Không, nếu đăng ký trong năm. Hạn đăng ký là trước ngày 31/12 của năm tính thuế. Tháng nào chưa được công ty tính giảm trừ thì được tính lại khi quyết toán, kể từ tháng bắt đầu có nghĩa vụ nuôi dưỡng.',
   },
   {
     q: 'Không đăng ký người phụ thuộc thì có được giảm trừ bản thân không?',
@@ -36,7 +40,7 @@ const faq = [
 
 <Article
   title={`Giảm trừ gia cảnh 2026: ${m(PERSONAL_DEDUCTION)} bản thân, ${m(DEPENDENT_DEDUCTION)} người phụ thuộc`}
-  description={`Mức giảm trừ gia cảnh mới từ kỳ tính thuế 2026: bản thân ${m(PERSONAL_DEDUCTION)}/tháng, mỗi người phụ thuộc ${m(DEPENDENT_DEDUCTION)}/tháng theo Nghị quyết 110/2025. So với mức cũ và ví dụ số thuế giảm.`}
+  description={`Mức giảm trừ gia cảnh mới từ kỳ tính thuế 2026: bản thân ${m(PERSONAL_DEDUCTION)}/tháng, mỗi người phụ thuộc ${m(DEPENDENT_DEDUCTION)}/tháng theo Nghị quyết 110/2025. Ai là người phụ thuộc, so với mức cũ và ví dụ số thuế giảm.`}
   h1="Giảm trừ gia cảnh năm 2026"
   crumb="Giảm trừ gia cảnh 2026"
   faq={faq}
@@ -85,25 +89,52 @@ const faq = [
   <a class="cta" href="/">Tính với số người phụ thuộc của bạn</a>
 
   <h2>Ai được tính là người phụ thuộc?</h2>
-  <p>Thường gặp nhất là:</p>
+  <p>
+    Theo Luật 109/2025/QH15 (khoản 4 Điều 10) và Nghị định 253/2026/NĐ-CP (Điều 47), người phụ thuộc là người bạn có trách
+    nhiệm nuôi dưỡng. "Con" ở đây gồm con đẻ, con nuôi hợp pháp, con riêng của vợ hoặc chồng.
+  </p>
   <ul>
-    <li>Con dưới 18 tuổi, con bị khuyết tật không có khả năng lao động, con đang đi học đáp ứng điều kiện về thu nhập.</li>
-    <li>Vợ hoặc chồng, cha mẹ, cha mẹ vợ hoặc chồng ngoài độ tuổi lao động hoặc không có khả năng lao động, không có thu nhập hoặc thu nhập thấp theo quy định.</li>
-    <li>Người khác không nơi nương tựa mà người nộp thuế đang trực tiếp nuôi dưỡng, theo điều kiện của pháp luật.</li>
+    <li><strong>Con dưới 18 tuổi:</strong> không xét thu nhập.</li>
+    <li><strong>Con từ 18 tuổi trở lên</strong> mất năng lực hành vi dân sự, khuyết tật hoặc không có khả năng lao động: không xét thu nhập.</li>
+    <li>
+      <strong>Con đang học</strong> đại học, cao đẳng, trung học chuyên nghiệp, học nghề, kể cả con từ 18 tuổi còn học phổ
+      thông (tính cả thời gian chờ kết quả thi từ tháng 6 đến tháng 9 năm lớp 12): không có thu nhập hoặc thu nhập thấp.
+    </li>
+    <li>
+      <strong>Vợ hoặc chồng; cha mẹ đẻ, cha dượng, mẹ kế, cha mẹ nuôi, cha mẹ vợ hoặc chồng:</strong> nếu còn trong độ tuổi lao
+      động thì phải không có khả năng lao động; ngoài độ tuổi lao động thì chỉ xét thu nhập.
+    </li>
+    <li>
+      <strong>Người thân không nơi nương tựa đang sống cùng bạn</strong> mà bạn có nghĩa vụ nuôi dưỡng: anh chị em ruột, ông bà
+      nội ngoại, cô dì chú bác cậu ruột, cháu ruột. Điều kiện về khả năng lao động và thu nhập giống nhóm trên.
+    </li>
   </ul>
   <p>
-    Người phụ thuộc phải được đăng ký (qua công ty hoặc trực tiếp với cơ quan thuế) và có mã số thuế hoặc số định danh.
-    Bạn chỉ được giảm trừ cho những tháng đã đăng ký.
+    "Thu nhập thấp" là thu nhập bình quân tháng trong năm từ mọi nguồn không quá <strong>3 triệu đồng</strong> theo Thông tư
+    87/2026/TT-BTC (trước đây là 1 triệu). "Không có khả năng lao động" là suy giảm khả năng lao động từ 81% trở lên.
+  </p>
+  <p>
+    Người phụ thuộc phải được đăng ký (qua công ty hoặc trực tiếp với cơ quan thuế) kèm hồ sơ chứng minh, hạn chót trước ngày
+    31/12 của năm tính thuế. Trong năm, công ty tạm tính giảm trừ từ tháng bạn đăng ký. Những tháng chưa được tính sẽ được tính
+    lại khi quyết toán, kể từ tháng phát sinh nghĩa vụ nuôi dưỡng.
   </p>
 
-  <h2>Các khoản giảm trừ mới đang chờ hướng dẫn</h2>
+  <h2>Giảm trừ chi phí y tế, giáo dục từ năm 2026</h2>
+  <p>
+    Ngoài giảm trừ gia cảnh, Nghị định 253/2026/NĐ-CP (khoản 2 Điều 49) cho trừ thêm chi phí của bạn và người phụ thuộc:
+  </p>
+  <ul>
+    <li>Khám, chữa bệnh tại cơ sở y tế trong nước, thuộc danh mục bảo hiểm y tế chi trả: tổng không quá 23 triệu đồng/năm.</li>
+    <li>Học phí mầm non, phổ thông, giáo dục nghề nghiệp, đại học và các kỹ năng chuyên môn khác tại cơ sở trong nước: tổng không quá 24 triệu đồng/năm.</li>
+  </ul>
   <p class="note">
-    Luật 109/2025/QH15 có nhắc tới các khoản giảm trừ bổ sung như chi phí y tế, giáo dục, bảo hiểm hưu trí bổ sung. Mức cụ
-    thể và cách áp dụng còn chờ nghị định hướng dẫn, nên máy tính chưa đưa vào. Trang này sẽ được cập nhật khi có văn bản.
+    Các khoản này phải có hóa đơn, chứng từ ghi tên bạn hoặc người phụ thuộc, không được chi trả từ nguồn khác (kể cả bảo hiểm),
+    và chỉ trừ trong năm phát sinh. Đây là khoản tính theo năm, thường được tính khi quyết toán, nên máy tính lương theo tháng
+    chưa đưa vào.
   </p>
 
   <p class="source">
-    Căn cứ: Nghị quyết 110/2025/UBTVQH15 ngày 17/10/2025 (thay Nghị quyết 954/2020/UBTVQH14), Luật Thuế TNCN số
-    109/2025/QH15.
+    Căn cứ: Luật Thuế TNCN số 109/2025/QH15 (Điều 10), Nghị quyết 110/2025/UBTVQH15 ngày 17/10/2025 (thay Nghị quyết
+    954/2020/UBTVQH14), Nghị định 253/2026/NĐ-CP (Điều 47, 48, 49), Thông tư 87/2026/TT-BTC.
   </p>
 </Article>

@@ -65,17 +65,18 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [ ] **Chủ dự án:** chọn và mua tên miền (tên ngắn có từ khóa, kiểu "tinhthue…" hay "luongnet…")
 - [ ] Đưa lên Cloudflare Pages, gắn tên miền. **Đặt biến môi trường `SITE_URL`** (vd: `https://tenmien.vn`) trong cài đặt build,
       nếu không canonical, sitemap, robots.txt và `og:image` sẽ trỏ về `https://example.com`
-- [ ] Đối chiếu văn bản gốc các nội dung chưa kiểm chứng trên trang hướng dẫn: miễn thuế làm thêm giờ (đang dựa trên tóm tắt của EY),
-      quy định cũ chỉ miễn phần chênh lệch (Thông tư 111/2013), danh sách người phụ thuộc ở trang giảm trừ gia cảnh (theo quy định trước Luật 109),
-      và câu "tiền làm thêm giờ không tính vào lương đóng BHXH" ở FAQ trang tiền tăng ca
+- [x] Đối chiếu văn bản gốc các nội dung chưa kiểm chứng trên trang hướng dẫn: miễn thuế làm thêm giờ, quy định cũ chỉ miễn phần chênh lệch,
+      danh sách người phụ thuộc, câu "tiền làm thêm giờ không tính vào lương đóng BHXH" (chi tiết và mức độ kiểm chứng ở `docs/tax-rules-2026.md`)
 - [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
-- [ ] Trang Giới thiệu, Chính sách bảo mật (cần cho AdSense)
+- [x] Trang Giới thiệu, Chính sách bảo mật (cần cho AdSense)
+- [ ] **Chủ dự án:** chọn email liên hệ công khai, điền vào `CONTACT_EMAIL` trong `src/lib/guides.ts` (để trống thì hai trang ẩn mục Liên hệ)
 
 ### Sau khi ra mắt
-- [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic
+- [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic. Trước khi bật: thêm mục Quảng cáo vào chính sách bảo mật (có sẵn ghi chú TODO trong `chinh-sach-bao-mat.astro`)
 - [ ] Công cụ quyết toán thuế cả năm
 - [ ] Công cụ tính lương hưu (dùng lại phần tính bảo hiểm), trang lịch trả và mức tăng lương hưu
-- [ ] Theo dõi văn bản mới: nghị định hướng dẫn Luật 109 (giảm trừ y tế, giáo dục, bảo hiểm hưu trí bổ sung), lương tối thiểu vùng 2027, lương cơ sở mới
+- [ ] Theo dõi văn bản mới: lương tối thiểu vùng 2027, lương cơ sở mới. (Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra;
+      giảm trừ y tế 23tr/năm, giáo dục 24tr/năm, bảo hiểm hưu trí bổ sung chưa đưa vào máy tính, để cho công cụ quyết toán năm)
 
 ## Ghi chú cách làm việc
 
@@ -105,3 +106,9 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   Thêm `taxFreeGrossLimit` và `quickTaxTable` kèm test (36 test). FAQ trang chủ dẫn sang từng trang, footer liệt kê mọi trang.
   Thêm `@astrojs/sitemap`, robots.txt, `site` lấy từ `SITE_URL`. Lighthouse 100/100/100/100 trên 3 trang, cả điện thoại lẫn máy tính.
   Miễn thuế làm thêm giờ mới đối chiếu được với tóm tắt của EY, chưa đọc được nguyên văn Luật. Đã commit. Buổi sau: giai đoạn 4 (ra mắt).
+- **15/12/2026 (buổi 6):** Giai đoạn 4: đối chiếu văn bản gốc và thêm hai trang thông tin. Đọc nguyên văn Luật 109 và Nghị định 253/2026 trên Công báo.
+  Nghị định chỉ miễn tiền làm thêm giờ trong giới hạn luật lao động, phần vượt vẫn tính thuế; đã sửa mọi chỗ ghi "miễn hoàn toàn".
+  Trang giảm trừ gia cảnh viết lại danh sách người phụ thuộc theo Nghị định 253 (ngưỡng 3 triệu theo TT 87/2026), sửa câu sai
+  "chỉ được giảm trừ cho tháng đã đăng ký", thay mục "chờ nghị định" bằng giảm trừ y tế/giáo dục. Máy tính ghi chú khi so sánh
+  luật cũ có tiền tăng ca. Thêm trang Giới thiệu, Chính sách bảo mật (nói rõ số lương nằm trên URL), link ở footer.
+  Chưa đọc nguyên văn TT 111/2013, TT 87/2026, NĐ 158/2025 (dùng tóm tắt). Đã commit. Buổi sau: chờ tên miền và email liên hệ.
