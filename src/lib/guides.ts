@@ -13,7 +13,7 @@ export const GUIDES: readonly Guide[] = [
   { path: '/tien-tang-ca-co-tinh-thue-tncn/', label: 'Tiền tăng ca có tính thuế không' },
 ];
 
-export const SITE_NAME = 'Tính lương net 2026';
+export const SITE_NAME = 'Góc Tính';
 
 /** Site info pages (About, Privacy), listed in the footer but not under "Xem thêm". */
 export const INFO_PAGES: readonly Guide[] = [

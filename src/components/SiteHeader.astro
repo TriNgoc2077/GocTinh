@@ -1,0 +1,41 @@
+---
+import { SITE_NAME } from '../lib/guides';
+const isHome = Astro.url.pathname === '/';
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-current={isHome ? 'page' : undefined}>
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <clipPath id="brand-clip"><rect width="32" height="32" rx="7"></rect></clipPath>
+      <g clip-path="url(#brand-clip)">
+        <rect width="32" height="32" fill="var(--tax)"></rect>
+        <rect width="27" height="27" fill="var(--si)"></rect>
+        <rect width="21" height="21" fill="var(--net)"></rect>
+      </g>
+    </svg>
+    <span>{SITE_NAME}</span>
+  </a>
+</header>
+
+<style>
+  .site-header {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 1rem clamp(1rem, 4vw, 2rem) 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--fs-md);
+    letter-spacing: -0.015em;
+  }
+  .mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+  }
+</style>

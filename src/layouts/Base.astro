@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITE_NAME } from '../lib/guides';
 
 interface Props {
   title: string;
@@ -37,6 +39,7 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
@@ -50,6 +53,7 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
   <body>
+    <SiteHeader />
     <slot />
     <SiteFooter />
   </body>

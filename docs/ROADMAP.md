@@ -33,6 +33,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - `site` lấy từ biến môi trường `SITE_URL` (mặc định `https://example.com`; build trên Cloudflare Pages sẽ báo lỗi nếu thiếu). `trailingSlash: 'always'`: link nội bộ phải có `/` cuối.
 - Thiết kế: font Be Vietnam Pro, màu lấy từ tiền polymer (xanh lá 100k = net, xanh dương 500k = bảo hiểm, đỏ thẫm = thuế).
   Điểm nhấn duy nhất là con số net và thanh chia lương. Tránh các mẫu thiết kế "trông như AI làm" (xem skill frontend-design).
+- Thương hiệu: tên "Góc Tính" ở `SITE_NAME` (`src/lib/guides.ts`). Logo là ba góc lồng nhau (xanh lá, xanh dương, đỏ thẫm),
+  vẽ giống nhau ở `public/favicon.svg`, `src/components/SiteHeader.astro` và `design/og-image.svg`: đổi logo thì sửa cả ba.
 - Ảnh: nguồn ảnh OG ở `design/og-image.svg`, favicon ở `public/favicon.svg`. Sửa xong chạy `scripts/render-images.sh`
   để xuất lại PNG/ICO (cần `rsvg-convert` và ImageMagick). Ảnh OG ghi cứng số liệu ví dụ gross 30tr, đổi luật thì vẽ lại.
 - Chạy: `npm run dev` · `npm test` · `npm run check` · `npm run build`.
@@ -62,8 +64,10 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Kiểm tra Lighthouse (tốc độ, SEO)
 
 ### Giai đoạn 4 — Ra mắt
-- [ ] **Chủ dự án:** chọn và mua tên miền (tên ngắn có từ khóa, kiểu "tinhthue…" hay "luongnet…")
-- [ ] Đưa lên Cloudflare Pages, gắn tên miền. **Đặt biến môi trường `SITE_URL`** (vd: `https://tenmien.vn`) trong cài đặt build,
+- [x] **Chủ dự án:** chọn và mua tên miền: **goctinh.io.vn**, thương hiệu **Góc Tính** (đăng ký 16/12/2026, hết hạn 16/12/2027 tại iNET;
+      lúc đăng ký đang chờ VNNIC duyệt). Chọn tên rộng thay vì tên có từ khóa để sau này mở rộng sang quyết toán, lương hưu…
+- [x] Đổi tên hiển thị trên site thành "Góc Tính" (header có logo, ảnh OG, manifest, og:site_name, JSON-LD WebSite)
+- [ ] Đưa lên Cloudflare Pages, gắn tên miền. **Đặt biến môi trường `SITE_URL`** (`https://goctinh.io.vn`) trong cài đặt build,
       nếu không canonical, sitemap, robots.txt và `og:image` sẽ trỏ về `https://example.com`
 - [x] Đối chiếu văn bản gốc các nội dung chưa kiểm chứng trên trang hướng dẫn: miễn thuế làm thêm giờ, quy định cũ chỉ miễn phần chênh lệch,
       danh sách người phụ thuộc, câu "tiền làm thêm giờ không tính vào lương đóng BHXH" (chi tiết và mức độ kiểm chứng ở `docs/tax-rules-2026.md`)
@@ -112,3 +116,6 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   "chỉ được giảm trừ cho tháng đã đăng ký", thay mục "chờ nghị định" bằng giảm trừ y tế/giáo dục. Máy tính ghi chú khi so sánh
   luật cũ có tiền tăng ca. Thêm trang Giới thiệu, Chính sách bảo mật (nói rõ số lương nằm trên URL), link ở footer.
   Chưa đọc nguyên văn TT 111/2013, TT 87/2026, NĐ 158/2025 (dùng tóm tắt). Đã commit. Buổi sau: chờ tên miền và email liên hệ.
+- **16/12/2026:** Chọn tên miền goctinh.io.vn và thương hiệu "Góc Tính" (đã đăng ký, chờ VNNIC duyệt). Lý do: tên miền có từ khóa
+  không còn giúp SEO nhiều, cần tên đủ rộng cho các công cụ sau. Đổi tên hiển thị sang "Góc Tính": logo mới (ba góc lồng nhau), thanh đầu trang có logo ở mọi trang, ảnh OG có
+  thương hiệu và tên miền, manifest, og:site_name, JSON-LD WebSite. Buổi sau: đưa lên Cloudflare Pages khi VNNIC duyệt xong tên miền.

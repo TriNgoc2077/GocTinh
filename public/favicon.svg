@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Logo Góc Tính: ba góc lồng nhau, màu của thanh chia lương (net, bảo hiểm, thuế). -->
   <clipPath id="c"><rect width="32" height="32" rx="7"/></clipPath>
   <g clip-path="url(#c)">
-    <rect width="19" height="32" fill="#237a4b"/>
-    <rect x="19" width="7" height="32" fill="#1c6e8c"/>
-    <rect x="26" width="6" height="32" fill="#b03049"/>
+    <rect width="32" height="32" fill="#b03049"/>
+    <rect width="27" height="27" fill="#1c6e8c"/>
+    <rect width="21" height="21" fill="#237a4b"/>
   </g>
 </svg>

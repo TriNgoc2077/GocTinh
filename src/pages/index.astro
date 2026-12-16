@@ -8,7 +8,7 @@ import {
 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatNumber } from '../lib/format';
 import { taxFreeGrossLimit } from '../lib/tax/calc';
-import { GUIDES, UPDATED_TEXT } from '../lib/guides';
+import { GUIDES, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
 
 const limitPeriod = { year: 2026, month: 7 };
 const limit0 = taxFreeGrossLimit({ dependents: 0, region: 1, period: limitPeriod });
@@ -42,6 +42,14 @@ const faq: { q: string; a: string; link?: string }[] = [
 ];
 
 const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    alternateName: 'goctinh.io.vn',
+    url: Astro.site?.href ?? '/',
+    inLanguage: 'vi',
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -260,7 +268,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
   .page {
     max-width: 68rem;
     margin: 0 auto;
-    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem) 4rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 4vw, 2rem) 4rem;
   }
 
   .intro {
