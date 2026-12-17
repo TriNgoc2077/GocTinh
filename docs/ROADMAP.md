@@ -70,9 +70,10 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
       lúc đăng ký đang chờ VNNIC duyệt). Chọn tên rộng thay vì tên có từ khóa để sau này mở rộng sang quyết toán, lương hưu…
 - [x] Đổi tên hiển thị trên site thành "Góc Tính" (header có logo, ảnh OG, manifest, og:site_name, JSON-LD WebSite)
 - [x] Chuẩn bị cấu hình Cloudflare Pages: `.node-version`, `public/_headers`, trang 404, hướng dẫn từng bước ở `docs/deploy-cloudflare.md`
-- [ ] **Chủ dự án:** tạo repo GitHub riêng tư, push, tạo project Pages theo `docs/deploy-cloudflare.md`. **Đặt biến môi trường `SITE_URL`**
-      (`https://goctinh.io.vn`) cho cả Production và Preview, nếu không canonical, sitemap, robots.txt và `og:image` sẽ trỏ về `https://example.com`
-- [ ] Gắn tên miền (chuyển nameserver sang Cloudflare khi VNNIC duyệt xong), chuyển `www` về tên miền gốc, bật Email Routing cho `lienhe@`
+- [x] Repo GitHub `TriNgoc2077/GocTinh` (public), project Pages `goctinh` build từ `main`, `SITE_URL` đặt cho Production và Preview.
+      Đang chạy ở `https://goctinh.pages.dev`
+- [ ] Gắn tên miền: đã thêm `goctinh.io.vn` vào Cloudflare (gói Free), **chờ đổi nameserver ở iNET** sang `ian.ns.cloudflare.com`,
+      `love.ns.cloudflare.com` (bỏ `sapa`/`laocai.vclouddns.com`), sau đó gắn vào project Pages, chuyển `www` về tên miền gốc, bật Email Routing cho `lienhe@`
 - [x] Đối chiếu văn bản gốc các nội dung chưa kiểm chứng trên trang hướng dẫn: miễn thuế làm thêm giờ, quy định cũ chỉ miễn phần chênh lệch,
       danh sách người phụ thuộc, câu "tiền làm thêm giờ không tính vào lương đóng BHXH" (chi tiết và mức độ kiểm chứng ở `docs/tax-rules-2026.md`)
 - [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
@@ -127,3 +128,6 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   `public/_headers` (header bảo mật, cache lâu cho `/_astro/*`), trang 404 có `noindex` (thêm prop `noindex` cho `Base.astro`),
   hướng dẫn `docs/deploy-cloudflare.md` (repo GitHub riêng tư là đủ, gắn tên miền, Email Routing, Search Console). Buổi sau:
   chủ dự án push lên GitHub và tạo project Pages, rồi gắn tên miền khi VNNIC duyệt.
+- **17/12/2026:** Push lên GitHub, tạo project Cloudflare Pages `goctinh` (bản đầu đã chạy ở goctinh.pages.dev: canonical, robots, 404, header đúng).
+  Thêm goctinh.io.vn vào Cloudflare gói Free. DNS cũ ở iNET có MX/SPF/DMARC của oxmail.vn (đã chép sang Cloudflare).
+  Buổi sau: chủ dự án đăng nhập iNET đổi nameserver, rồi gắn tên miền vào Pages, chuyển www, xử lý email.
