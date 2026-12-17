@@ -54,10 +54,13 @@ Tên miền gốc (`goctinh.io.vn`, không có `www`) chỉ gắn vào Pages đ�
 2. Vào trang quản lý tên miền ở iNET, đổi nameserver sang hai nameserver đó. Chờ Cloudflare báo *Active* (vài phút tới vài giờ).
 3. Project Pages → **Custom domains** → **Set up a custom domain** → `goctinh.io.vn`. Làm thêm lần nữa với `www.goctinh.io.vn`.
 4. Chuyển `www` về tên miền gốc để Google chỉ thấy một bản: **Rules** → **Redirect Rules** → mẫu *Redirect from WWW to root*
-   (301, giữ đường dẫn và query string).
+   (301). Mẫu này **không** tick sẵn *Preserve query string*: phải tick, nếu không link chia sẻ `?luong=...` qua `www` sẽ mất số.
 5. Tùy chọn: chuyển `goctinh.pages.dev` về `goctinh.io.vn` bằng **Bulk Redirects**. Không bắt buộc vì canonical đã trỏ về tên miền thật.
 
 ## 4. Email lienhe@goctinh.io.vn
+
+Tên miền mua ở iNET có sẵn bản ghi email của OxMail (MX `gw.oxmail.vn`, SPF `_spf.oxmail.vn`, CNAME `mail`). Email Routing
+không chạy cùng MX khác, nên phải xóa ba bản ghi đó trong DNS trước (đã làm 17/12/2026, giữ lại DMARC).
 
 Sau khi tên miền đã ở Cloudflare: **Email** → **Email Routing** → bật, Cloudflare tự thêm bản ghi MX. Tạo địa chỉ
 `lienhe` chuyển tiếp tới email cá nhân và bấm link xác nhận Cloudflare gửi tới hộp thư đó. Miễn phí, chỉ nhận thư.

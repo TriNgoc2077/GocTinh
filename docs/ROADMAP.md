@@ -72,8 +72,11 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Chuẩn bị cấu hình Cloudflare Pages: `.node-version`, `public/_headers`, trang 404, hướng dẫn từng bước ở `docs/deploy-cloudflare.md`
 - [x] Repo GitHub `TriNgoc2077/GocTinh` (public), project Pages `goctinh` build từ `main`, `SITE_URL` đặt cho Production và Preview.
       Đang chạy ở `https://goctinh.pages.dev`
-- [ ] Gắn tên miền: đã thêm `goctinh.io.vn` vào Cloudflare (gói Free), **chờ đổi nameserver ở iNET** sang `ian.ns.cloudflare.com`,
-      `love.ns.cloudflare.com` (bỏ `sapa`/`laocai.vclouddns.com`), sau đó gắn vào project Pages, chuyển `www` về tên miền gốc, bật Email Routing cho `lienhe@`
+- [x] Gắn tên miền: nameserver đã chuyển sang Cloudflare (`ian`/`love.ns.cloudflare.com`), `goctinh.io.vn` và `www` đã gắn vào Pages,
+      Redirect Rule chuyển `www` về tên miền gốc (301, giữ query string)
+- [x] HTTPS chạy trên `https://goctinh.io.vn` (chứng chỉ Let's Encrypt mất khoảng 1,5 giờ sau khi gắn tên miền)
+- [x] Email Routing: `lienhe@goctinh.io.vn` chuyển tiếp về Gmail của chủ dự án. Đã bỏ MX/SPF/`mail` của OxMail (iNET), giữ DMARC
+- [ ] Gửi thử một thư tới `lienhe@goctinh.io.vn`
 - [x] Đối chiếu văn bản gốc các nội dung chưa kiểm chứng trên trang hướng dẫn: miễn thuế làm thêm giờ, quy định cũ chỉ miễn phần chênh lệch,
       danh sách người phụ thuộc, câu "tiền làm thêm giờ không tính vào lương đóng BHXH" (chi tiết và mức độ kiểm chứng ở `docs/tax-rules-2026.md`)
 - [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
@@ -131,3 +134,9 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - **17/12/2026:** Push lên GitHub, tạo project Cloudflare Pages `goctinh` (bản đầu đã chạy ở goctinh.pages.dev: canonical, robots, 404, header đúng).
   Thêm goctinh.io.vn vào Cloudflare gói Free. DNS cũ ở iNET có MX/SPF/DMARC của oxmail.vn (đã chép sang Cloudflare).
   Buổi sau: chủ dự án đăng nhập iNET đổi nameserver, rồi gắn tên miền vào Pages, chuyển www, xử lý email.
+- **17/12/2026 (buổi 2):** Đổi nameserver ở iNET (phải xác thực lại tài khoản iNET), registry .vn cập nhật sau khoảng 10 phút.
+  Gắn `goctinh.io.vn` và `www` vào Pages, tạo Redirect Rule www → gốc (mẫu của Cloudflare **không** tick "Preserve query string", phải tick tay).
+  Bật Email Routing: xóa MX/SPF/CNAME `mail` của OxMail, thêm bản ghi của Cloudflare, quy tắc `lienhe@` → Gmail (đã xác minh).
+  HTTPS chạy lúc 16:27: trang chủ 200, URL sai 404 có noindex, www → gốc giữ `?luong=`, canonical/sitemap/og:image đúng tên miền.
+  Cloudflare bật sẵn Email Obfuscation nên email trên trang được mã hóa trong HTML (cần JavaScript để hiện).
+  Buổi sau: gửi thử email, rồi Search Console và Web Analytics.
