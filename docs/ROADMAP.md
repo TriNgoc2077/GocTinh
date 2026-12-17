@@ -37,6 +37,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   vẽ giống nhau ở `public/favicon.svg`, `src/components/SiteHeader.astro` và `design/og-image.svg`: đổi logo thì sửa cả ba.
 - Ảnh: nguồn ảnh OG ở `design/og-image.svg`, favicon ở `public/favicon.svg`. Sửa xong chạy `scripts/render-images.sh`
   để xuất lại PNG/ICO (cần `rsvg-convert` và ImageMagick). Ảnh OG ghi cứng số liệu ví dụ gross 30tr, đổi luật thì vẽ lại.
+- Triển khai: Cloudflare Pages build từ nhánh `main`, các bước ở `docs/deploy-cloudflare.md`. `src/pages/404.astro` là bắt buộc
+  (thiếu nó Pages trả trang chủ cho mọi URL sai). Trang có `noindex` thì truyền `noindex` vào `Base.astro`.
 - Chạy: `npm run dev` · `npm test` · `npm run check` · `npm run build`.
 - Lighthouse: chạy `npm run build` và `npm run preview`, rồi `CHROME_PATH=/usr/bin/google-chrome-stable npx lighthouse <url>`.
 
@@ -67,13 +69,15 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] **Chủ dự án:** chọn và mua tên miền: **goctinh.io.vn**, thương hiệu **Góc Tính** (đăng ký 16/12/2026, hết hạn 16/12/2027 tại iNET;
       lúc đăng ký đang chờ VNNIC duyệt). Chọn tên rộng thay vì tên có từ khóa để sau này mở rộng sang quyết toán, lương hưu…
 - [x] Đổi tên hiển thị trên site thành "Góc Tính" (header có logo, ảnh OG, manifest, og:site_name, JSON-LD WebSite)
-- [ ] Đưa lên Cloudflare Pages, gắn tên miền. **Đặt biến môi trường `SITE_URL`** (`https://goctinh.io.vn`) trong cài đặt build,
-      nếu không canonical, sitemap, robots.txt và `og:image` sẽ trỏ về `https://example.com`
+- [x] Chuẩn bị cấu hình Cloudflare Pages: `.node-version`, `public/_headers`, trang 404, hướng dẫn từng bước ở `docs/deploy-cloudflare.md`
+- [ ] **Chủ dự án:** tạo repo GitHub riêng tư, push, tạo project Pages theo `docs/deploy-cloudflare.md`. **Đặt biến môi trường `SITE_URL`**
+      (`https://goctinh.io.vn`) cho cả Production và Preview, nếu không canonical, sitemap, robots.txt và `og:image` sẽ trỏ về `https://example.com`
+- [ ] Gắn tên miền (chuyển nameserver sang Cloudflare khi VNNIC duyệt xong), chuyển `www` về tên miền gốc, bật Email Routing cho `lienhe@`
 - [x] Đối chiếu văn bản gốc các nội dung chưa kiểm chứng trên trang hướng dẫn: miễn thuế làm thêm giờ, quy định cũ chỉ miễn phần chênh lệch,
       danh sách người phụ thuộc, câu "tiền làm thêm giờ không tính vào lương đóng BHXH" (chi tiết và mức độ kiểm chứng ở `docs/tax-rules-2026.md`)
 - [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
 - [x] Trang Giới thiệu, Chính sách bảo mật (cần cho AdSense)
-- [ ] **Chủ dự án:** chọn email liên hệ công khai, điền vào `CONTACT_EMAIL` trong `src/lib/guides.ts` (để trống thì hai trang ẩn mục Liên hệ)
+- [x] Email liên hệ công khai `lienhe@goctinh.io.vn` (`CONTACT_EMAIL` trong `src/lib/guides.ts`), nhận thư qua Cloudflare Email Routing
 
 ### Sau khi ra mắt
 - [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic. Trước khi bật: thêm mục Quảng cáo vào chính sách bảo mật (có sẵn ghi chú TODO trong `chinh-sach-bao-mat.astro`)
@@ -119,3 +123,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - **16/12/2026:** Chọn tên miền goctinh.io.vn và thương hiệu "Góc Tính" (đã đăng ký, chờ VNNIC duyệt). Lý do: tên miền có từ khóa
   không còn giúp SEO nhiều, cần tên đủ rộng cho các công cụ sau. Đổi tên hiển thị sang "Góc Tính": logo mới (ba góc lồng nhau), thanh đầu trang có logo ở mọi trang, ảnh OG có
   thương hiệu và tên miền, manifest, og:site_name, JSON-LD WebSite. Buổi sau: đưa lên Cloudflare Pages khi VNNIC duyệt xong tên miền.
+- **16/12/2026 (buổi 2):** Điền email liên hệ `lienhe@goctinh.io.vn`. Chuẩn bị triển khai Cloudflare Pages: `.node-version` (Node 24),
+  `public/_headers` (header bảo mật, cache lâu cho `/_astro/*`), trang 404 có `noindex` (thêm prop `noindex` cho `Base.astro`),
+  hướng dẫn `docs/deploy-cloudflare.md` (repo GitHub riêng tư là đủ, gắn tên miền, Email Routing, Search Console). Buổi sau:
+  chủ dự án push lên GitHub và tạo project Pages, rồi gắn tên miền khi VNNIC duyệt.

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { GUIDES, SITE_NAME } from '../lib/guides';
+---
+
+<Base
+  title={`Không tìm thấy trang | ${SITE_NAME}`}
+  description="Trang bạn tìm không tồn tại hoặc đã được chuyển đi."
+  noindex
+>
+  <main class="article">
+    <h1>Không tìm thấy trang</h1>
+    <p class="answer">
+      Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Bạn có thể quay về <a href="/">máy tính lương Gross ↔ Net</a>
+      hoặc xem các bài hướng dẫn bên dưới.
+    </p>
+    <ul>
+      {GUIDES.map((g) => <li><a href={g.path}>{g.label}</a></li>)}
+    </ul>
+  </main>
+</Base>

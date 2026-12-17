@@ -21,8 +21,8 @@ export const INFO_PAGES: readonly Guide[] = [
   { path: '/chinh-sach-bao-mat/', label: 'Chính sách bảo mật' },
 ];
 
-/** Public contact address. Empty until the owner picks one; pages hide the contact line while empty. */
-export const CONTACT_EMAIL = '';
+/** Public contact address. Pages hide the contact line while empty. */
+export const CONTACT_EMAIL = 'lienhe@goctinh.io.vn';
 
 /** Last content review, shown on pages and used as dateModified. */
 export const UPDATED_ISO = '2026-12-15';
