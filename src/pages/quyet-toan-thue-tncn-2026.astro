@@ -1,0 +1,654 @@
+---
+import '../styles/article.css';
+import '../styles/tool.css';
+import mediumDigits from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-500-normal.woff2?url';
+import boldDigits from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2?url';
+import Base from '../layouts/Base.astro';
+import MoneyField from '../components/MoneyField.astro';
+import { estimateYear, settleYear } from '../lib/tax/annual';
+import {
+  ANNUAL_PERSONAL_DEDUCTION,
+  DEPENDENT_DEDUCTION,
+  EDUCATION_CAP,
+  MEDICAL_CAP,
+  PENSION_MONTHLY_CAP,
+  SETTLEMENT_WAIVER,
+  SIDE_INCOME_MONTHLY_LIMIT,
+  SIDE_WITHHOLDING_BP,
+} from '../lib/tax/rules';
+import { formatBp, formatMillions, formatNumber, formatVnd } from '../lib/format';
+import { relatedLinks, SITE_NAME } from '../lib/guides';
+import { MAX_DEPENDENTS } from '../lib/settlement-link';
+
+const title = 'Quyết toán thuế TNCN 2026: tính số được hoàn hoặc phải nộp thêm';
+const description =
+  'Nhập thu nhập, bảo hiểm và thuế đã khấu trừ để biết bạn được hoàn thuế TNCN hay phải nộp thêm. Ai phải tự làm, ai được ủy quyền và hạn quyết toán thuế TNCN 2026.';
+const updatedIso = '2026-12-22';
+const updatedText = updatedIso.split('-').reverse().join('/');
+
+const months = Array.from({ length: 12 }, (_, i) => i + 1);
+
+const oneJob = { singleEmployer: true, stillEmployed: true };
+const example = settleYear({
+  taxableGross: 420_000_000,
+  insurance: 40_000_000,
+  withheld: 12_000_000,
+  dependentMonths: [12],
+  ...oneJob,
+}).main;
+const exampleRows: [label: string, value: string][] = [
+  ['Thu nhập chịu thuế cả năm', formatVnd(example.income)],
+  ['Bảo hiểm bắt buộc', `−${formatVnd(example.insurance)}`],
+  ['Giảm trừ bản thân, 12 tháng', `−${formatVnd(example.personalDeduction)}`],
+  ['Giảm trừ một người phụ thuộc, 12 tháng', `−${formatVnd(example.dependentDeduction)}`],
+  ['Thu nhập tính thuế', formatVnd(example.taxableIncome)],
+  ...example.brackets.map((b, i): [string, string] => [
+    `Bậc ${i + 1}: ${formatVnd(b.taxableInBracket)} × ${formatBp(b.rateBp)}`,
+    formatVnd(b.tax),
+  ]),
+  ['Thuế phải nộp cả năm', formatVnd(example.tax)],
+  ['Thuế đã khấu trừ', formatVnd(example.withheld)],
+];
+
+// Two common reasons for a refund, with tax withheld month by month under the 2026 rules.
+const salary = 30_000_000;
+const estimate = (toMonth: number, bonus = 0) => {
+  const paid = estimateYear({ gross: salary, fromMonth: 1, toMonth, bonus, dependents: 0, region: 1 });
+  return { ...paid, ...settleYear({ ...paid, dependentMonths: [], ...oneJob }).main };
+};
+const halfYear = estimate(6);
+const bonus = 60_000_000;
+const withBonus = estimate(12, bonus);
+
+const sideLimit = formatMillions(SIDE_INCOME_MONTHLY_LIMIT);
+const sideRate = formatBp(SIDE_WITHHOLDING_BP);
+const waiver = formatVnd(SETTLEMENT_WAIVER);
+const deadline =
+  'Hạn là ngày 30/4/2027. Ngày này trùng nghỉ lễ nên được chuyển sang ngày làm việc liền kề, dự kiến 4/5/2027. Bạn nên nộp trước 30/4.';
+const leavingDeadline =
+  'Người nước ngoài là cá nhân cư trú kết thúc hợp đồng lao động tại Việt Nam phải nộp trước khi xuất cảnh, chậm nhất 45 ngày kể từ ngày kết thúc hợp đồng.';
+
+const faq = [
+  {
+    q: 'Hạn quyết toán thuế TNCN 2026 là ngày nào?',
+    a: `Với cá nhân tự quyết toán: ${deadline} ${leavingDeadline}`,
+  },
+  {
+    q: 'Nộp thừa thuế nhưng không cần hoàn thì có phải quyết toán không?',
+    a: 'Không. Người nộp thừa mà không yêu cầu hoàn hoặc bù trừ vào kỳ sau thì không phải quyết toán.',
+  },
+  {
+    q: 'Làm hai công ty trong năm có được ủy quyền quyết toán không?',
+    a: 'Nếu bạn có hợp đồng từ 3 tháng trở lên ở cả hai nơi thì không, khi quyết toán bạn phải tự làm. Ngoại lệ là bạn được điều chuyển do công ty sáp nhập, hợp nhất, chia, tách, chuyển đổi loại hình, hoặc hai đơn vị cùng một hệ thống.',
+  },
+  {
+    q: 'Làm không đủ 12 tháng thì giảm trừ bản thân có đủ cả năm không?',
+    a: `Có, với người Việt Nam là cá nhân cư trú. Khi quyết toán bạn được trừ đủ ${formatMillions(ANNUAL_PERSONAL_DEDUCTION)} cho cả năm, dù trong năm chỉ đi làm vài tháng. Người nước ngoài có cách tính số tháng riêng.`,
+  },
+  {
+    q: 'Đăng ký người phụ thuộc muộn có được tính lại khi quyết toán không?',
+    a: 'Có, nếu bạn đăng ký trước ngày 31/12 của năm tính thuế. Những tháng chưa được trừ sẽ được tính lại, kể từ tháng bạn bắt đầu có nghĩa vụ nuôi dưỡng.',
+  },
+  {
+    q: 'Muốn trừ tiền khám bệnh, học phí thì có ủy quyền cho công ty được không?',
+    a: 'Không. Muốn trừ chi phí y tế, giáo dục hoặc đóng góp từ thiện, bạn phải tự quyết toán và có hóa đơn, chứng từ hợp lệ.',
+  },
+];
+
+const path = Astro.url.pathname;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Quyết toán thuế TNCN 2026',
+    description,
+    url: abs(path),
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    inLanguage: 'vi',
+    dateModified: updatedIso,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'Quyết toán thuế TNCN 2026', item: abs(path) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <link rel="preload" href={mediumDigits} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={boldDigits} as="font" type="font/woff2" crossorigin />
+  <main class="page">
+    <header class="intro">
+      <h1>Quyết toán thuế TNCN 2026</h1>
+      <p class="lead">
+        Nhập số liệu cả năm 2026 để biết bạn được hoàn hay phải nộp thêm bao nhiêu thuế.
+        Dành cho cá nhân cư trú có thu nhập từ tiền lương, tiền công.
+      </p>
+      <p class="scope">
+        Công cụ chưa tính cho người nước ngoài là cá nhân cư trú mà lần đầu đến Việt Nam, hoặc kết thúc hợp đồng và rời Việt Nam
+        trong năm. Khi đó giảm trừ bản thân được tính theo số tháng, không phải đủ 12 tháng.
+      </p>
+    </header>
+
+    <div class="tool" id="settlement">
+      <form class="inputs" id="settle-form" autocomplete="off" novalidate>
+        <details class="more">
+          <summary>Ước tính từ lương tháng</summary>
+          <p class="hint">
+            Dùng khi bạn chưa có chứng từ khấu trừ thuế. Phép tính coi lương không đổi, bảo hiểm đóng trên toàn bộ lương
+            và công ty khấu trừ thuế theo quy định mới cả năm.
+          </p>
+          <MoneyField id="est-gross" label="Lương gross mỗi tháng" placeholder="Ví dụ: 30.000.000">
+            Không gồm tiền làm thêm giờ, ca đêm được miễn thuế.
+          </MoneyField>
+          <div class="pair">
+            <div class="field">
+              <label for="est-from">Làm từ</label>
+              <select id="est-from">{months.map((n) => <option value={n}>Tháng {n}</option>)}</select>
+            </div>
+            <div class="field">
+              <label for="est-to">Đến hết</label>
+              <select id="est-to" aria-describedby="est-to-error">
+                {months.map((n) => <option value={n} selected={n === 12}>Tháng {n}</option>)}
+              </select>
+            </div>
+          </div>
+          <p class="error" id="est-to-error"></p>
+          <MoneyField id="est-bonus" label="Thưởng trong năm">
+            Tính vào tháng làm việc cuối cùng, không đóng bảo hiểm trên khoản này.
+          </MoneyField>
+          <div class="field">
+            <label for="est-dependents">Người phụ thuộc công ty đã trừ mỗi tháng</label>
+            <select id="est-dependents" aria-describedby="est-dependents-hint">
+              {Array.from({ length: MAX_DEPENDENTS + 1 }, (_, n) => <option value={n}>{n === 0 ? 'Không có' : `${n} người`}</option>)}
+            </select>
+            <p class="hint" id="est-dependents-hint">Chỉ dùng để ước tính thuế đã khấu trừ. Bạn vẫn cần khai ở mục Số người phụ thuộc bên dưới.</p>
+          </div>
+          <div class="field">
+            <label for="est-region">Nơi làm việc</label>
+            <select id="est-region" aria-describedby="est-region-hint">
+              {['I', 'II', 'III', 'IV'].map((name, i) => <option value={i + 1}>Vùng {name}</option>)}
+            </select>
+            <p class="hint" id="est-region-hint">Vùng I gồm nội thành Hà Nội, TP.HCM và các đô thị lớn. Chỉ ảnh hưởng mức trần bảo hiểm thất nghiệp.</p>
+          </div>
+          <p class="notice" id="est-stale" role="status"></p>
+          <button type="button" class="fill" id="est-fill">Điền số ước tính vào ba ô bên dưới</button>
+        </details>
+
+        <div role="status" id="est-status">
+          <p class="note" id="est-note" hidden>
+            Đây là số ước tính. Nửa đầu năm 2026 công ty có thể đã khấu trừ theo luật cũ, hãy thay bằng số trên chứng từ khấu trừ thuế.
+          </p>
+        </div>
+        <button type="button" class="undo" id="est-undo" hidden>Khôi phục số bạn đã nhập trước đó</button>
+
+        <MoneyField id="gross" label="Thu nhập chịu thuế cả năm" placeholder="Ví dụ: 420.000.000">
+          Tổng thu nhập chịu thuế của cả năm 2026 theo chứng từ khấu trừ thuế, không phải lương gross ghi trong hợp đồng.
+          Cộng mọi nơi bạn có hợp đồng từ 3 tháng trở lên, tính trước khi trừ bảo hiểm và giảm trừ gia cảnh.
+          Không gồm tiền làm thêm giờ, ca đêm được miễn thuế.
+        </MoneyField>
+        <MoneyField id="insurance" label="Bảo hiểm bắt buộc đã đóng" placeholder="Ví dụ: 40.000.000" notice>
+          BHXH, BHYT, BHTN trừ vào lương của bạn, cộng cả năm ở các nơi trên. Không gồm phần công ty đóng.
+          Nếu bạn tự đóng BHXH tự nguyện hoặc BHYT tự nguyện, hãy cộng cả vào đây.
+        </MoneyField>
+        <MoneyField id="withheld" label="Thuế TNCN đã khấu trừ" placeholder="Ví dụ: 12.000.000">
+          Cộng số thuế trên chứng từ khấu trừ thuế của các nơi trên. Thuế của thu nhập phụ nhập ở mục riêng bên dưới.
+        </MoneyField>
+
+        <div class="field">
+          <label for="dependents">Số người phụ thuộc</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Bớt một người phụ thuộc">−</button>
+            <input id="dependents" inputmode="numeric" value="0" aria-describedby="dependents-error dependents-hint" />
+            <button type="button" data-step="1" aria-label="Thêm một người phụ thuộc">+</button>
+          </div>
+          <p class="error" id="dependents-error"></p>
+          <p class="hint" id="dependents-hint">
+            Chọn số tháng được giảm trừ trong năm cho từng người, kể từ tháng bạn bắt đầu có nghĩa vụ nuôi dưỡng.
+            Mỗi tháng được trừ {formatNumber(DEPENDENT_DEDUCTION)} đ.
+          </p>
+          <div class="dependent-list" id="dependent-list" hidden></div>
+        </div>
+
+        <div class="field">
+          <label for="single-employer">Cả năm chỉ có một nơi ký hợp đồng từ 3 tháng trở lên?</label>
+          <select id="single-employer" aria-describedby="single-employer-hint">
+            <option value="1">Có, chỉ một nơi</option>
+            <option value="0">Không, có nhiều nơi</option>
+          </select>
+          <p class="hint" id="single-employer-hint">
+            Vẫn tính là một nơi nếu bạn được điều chuyển do công ty sáp nhập, hợp nhất, chia, tách, chuyển đổi loại hình,
+            hoặc chuyển giữa hai đơn vị trong cùng hệ thống.
+          </p>
+        </div>
+        <div class="field">
+          <label for="still-employed">Bạn còn làm ở đó lúc quyết toán?</label>
+          <select id="still-employed" aria-describedby="still-employed-hint">
+            <option value="1">Có, vẫn còn làm</option>
+            <option value="0">Không, đã nghỉ</option>
+          </select>
+          <p class="hint" id="still-employed-hint">Tính tại lúc làm quyết toán cho năm 2026, không phải lúc hết năm.</p>
+        </div>
+
+        <div class="extras">
+          <details class="more" id="side-details">
+            <summary>Thu nhập phụ đã khấu trừ 10%</summary>
+            <MoneyField id="side-income" label="Tổng thu nhập phụ cả năm">
+              Tiền công từ nơi bạn không ký hợp đồng lao động hoặc ký dưới 3 tháng, kể cả khoản công ty cũ trả sau khi hợp đồng
+              lao động đã chấm dứt. Chỉ nhập khoản đã bị khấu trừ thuế 10%.
+              Với khoản công ty cũ trả, văn bản chưa nói rõ có được để riêng hay không, hãy hỏi cơ quan thuế.
+              Được để riêng khi bình quân không quá {formatMillions(SIDE_INCOME_MONTHLY_LIMIT)} mỗi tháng.
+              Chúng tôi lấy tổng cả năm chia 12, tức không quá {formatMillions(12 * SIDE_INCOME_MONTHLY_LIMIT)} một năm.
+            </MoneyField>
+            <MoneyField id="side-withheld" label="Thuế đã khấu trừ trên thu nhập phụ">
+              Lấy theo chứng từ khấu trừ thuế của các khoản này.
+            </MoneyField>
+          </details>
+          <details class="more" id="expense-details">
+            <summary>Y tế, giáo dục, từ thiện</summary>
+            <MoneyField id="medical" label="Chi phí khám chữa bệnh">
+              Tính tối đa {formatMillions(MEDICAL_CAP)} một năm. Khám chữa bệnh trong nước, thuộc danh mục BHYT chi trả,
+              có hóa đơn và chưa được nơi khác chi trả.
+            </MoneyField>
+            <MoneyField id="education" label="Chi phí học tập">
+              Tính tối đa {formatMillions(EDUCATION_CAP)} một năm. Học phí trong nước của bạn hoặc người phụ thuộc,
+              có hóa đơn và chưa được nơi khác chi trả.
+            </MoneyField>
+            <MoneyField id="charity" label="Đóng góp từ thiện, nhân đạo">
+              Đóng cho tổ chức, quỹ được cơ quan nhà nước cho phép hoặc công nhận, có chứng từ.
+            </MoneyField>
+          </details>
+          <details class="more" id="pension-details">
+            <summary>Hưu trí tự nguyện, bảo hiểm nhân thọ</summary>
+            <MoneyField id="pension" label="Số tiền bạn tự đóng cả năm">
+              Gồm bảo hiểm hưu trí bổ sung, hưu trí tự nguyện và bảo hiểm nhân thọ. Được trừ tối đa
+              {formatMillions(PENSION_MONTHLY_CAP)} mỗi tháng cho cả ba loại, tính chung với phần công ty đóng cho bạn.
+              Nếu công ty có đóng, phần bạn được trừ có thể ít hơn mức này.
+              BHXH tự nguyện và BHYT tự nguyện không nhập ở đây mà cộng vào ô Bảo hiểm bắt buộc đã đóng.
+            </MoneyField>
+            <div class="field">
+              <label for="pension-months">Số tháng có đóng</label>
+              <select id="pension-months">
+                {months.map((n) => <option value={n} selected={n === 12}>{n} tháng</option>)}
+              </select>
+            </div>
+          </details>
+        </div>
+      </form>
+
+      <section class="result" aria-labelledby="result-heading">
+        <h2 id="result-heading" class="visually-hidden">Kết quả</h2>
+        <svg class="waves" viewBox="-158 -42 240 168" fill="none" stroke="currentColor" stroke-width=".65" aria-hidden="true">
+          {Array.from({ length: 36 }, (_, i) => <ellipse rx="113" ry="51" transform={`rotate(${i * 5})`} />)}
+        </svg>
+        <div class="headline-block" id="headline-block" tabindex="-1">
+          <p class="headline-label" id="headline-label">Kết quả quyết toán</p>
+          <p class="headline is-message" id="headline">Chưa có số liệu</p>
+          <p class="headline-note" id="headline-note">Nhập thu nhập, bảo hiểm và thuế đã khấu trừ cả năm để xem kết quả.</p>
+          <p class="headline-warning" id="headline-warning"></p>
+        </div>
+
+        <div class="details" id="result-body" hidden>
+          <dl class="breakdown" id="breakdown"></dl>
+          <ul class="notes" id="notes"></ul>
+
+          <div class="compare" id="side-block" hidden>
+            <h3>Thu nhập phụ: để riêng hay gộp?</h3>
+            <dl id="side-options">
+              <dt>Để riêng</dt><dd id="side-apart"></dd>
+              <dt>Gộp vào quyết toán</dt><dd id="side-merged"></dd>
+            </dl>
+            <p id="side-verdict"></p>
+          </div>
+
+          <div class="compare">
+            <h3>Tự quyết toán hay ủy quyền?</h3>
+            <p id="filing-verdict"></p>
+            <ul id="filing-reasons"></ul>
+            <p id="filing-optional" hidden>Nếu nộp thừa mà không cần hoàn hoặc bù trừ, bạn không phải quyết toán.</p>
+          </div>
+
+          <details class="brackets">
+            <summary>Thuế theo từng bậc</summary>
+            <table>
+              <caption class="visually-hidden">Thuế TNCN cả năm tính theo từng bậc thu nhập</caption>
+              <thead><tr><th scope="col">Bậc</th><th scope="col">Thu nhập trong bậc</th><th scope="col">Thuế</th></tr></thead>
+              <tbody id="bracket-body"></tbody>
+            </table>
+          </details>
+
+          <div class="actions">
+            <button type="button" id="copy-link" aria-describedby="copy-hint">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M9 15l6-6M10 6l2-2a5.66 5.66 0 0 1 8 8l-2 2M14 18l-2 2a5.66 5.66 0 0 1-8-8l2-2" />
+              </svg>
+              Sao chép liên kết kết quả
+            </button>
+            <span class="toast" id="toast" role="status"></span>
+          </div>
+          <input id="link-fallback" readonly aria-label="Liên kết kết quả" hidden />
+          <p class="hint" id="copy-hint">Liên kết chứa các số liệu bạn đã nhập. Ai có liên kết đều xem được.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Short summary for screen readers, spoken once typing pauses. -->
+    <p class="visually-hidden" id="sr-summary" aria-live="polite" aria-atomic="true"></p>
+
+    <!-- Mobile only: keeps the headline figure visible while the form fills the screen. -->
+    <div class="peek" id="peek" hidden>
+      <div class="peek-figures">
+        <span class="peek-label" id="peek-label">Kết quả quyết toán</span>
+        <span class="peek-value is-message" id="peek-value">Chưa có số liệu</span>
+      </div>
+      <button type="button" class="peek-more" id="peek-more">Xem chi tiết</button>
+    </div>
+
+    <article class="reading content">
+      <section>
+        <h2>Ai phải quyết toán thuế TNCN 2026?</h2>
+        <p>
+          Quyết toán là tính lại thuế trên tổng thu nhập cả năm rồi so với số đã bị khấu trừ. Với cá nhân cư trú có thu nhập
+          từ tiền lương, tiền công:
+        </p>
+        <ul>
+          <li><strong>Còn thiếu thuế:</strong> bạn cần quyết toán. Số còn thiếu từ {waiver} trở xuống được miễn nộp (xem bên dưới).</li>
+          <li><strong>Nộp thừa và muốn lấy lại:</strong> bạn quyết toán để yêu cầu hoàn thuế hoặc bù trừ vào kỳ sau.</li>
+          <li><strong>Nộp thừa nhưng không cần hoàn hay bù trừ:</strong> bạn không phải quyết toán.</li>
+          <li><strong>Khấu trừ vừa đủ, hoặc không phải nộp thuế và cũng không bị khấu trừ:</strong> quy định không nêu riêng trường hợp này. Nếu cần chắc chắn, hãy hỏi công ty hoặc cơ quan thuế.</li>
+        </ul>
+        <p>
+          Nếu có thêm thu nhập ở nơi khác bình quân không quá {sideLimit} mỗi tháng và đã bị khấu trừ {sideRate}, bạn không phải
+          quyết toán phần thu nhập đó.
+        </p>
+      </section>
+
+      <section>
+        <h2>Ủy quyền cho công ty hay tự quyết toán?</h2>
+        <p>Bạn được ủy quyền cho nơi trả lương làm thay khi có đủ hai điều kiện, kể cả khi không làm đủ 12 tháng:</p>
+        <ul>
+          <li>cả năm chỉ có một nơi ký hợp đồng lao động từ 3 tháng trở lên;</li>
+          <li>bạn đang làm ở đó lúc quyết toán.</li>
+        </ul>
+        <p>
+          Có thêm thu nhập phụ thuộc diện không phải quyết toán ở trên thì bạn vẫn được ủy quyền. Chuyển sang đơn vị mới do công
+          ty sáp nhập, hợp nhất, chia, tách, chuyển đổi loại hình, hoặc chuyển giữa hai đơn vị cùng hệ thống, vẫn tính là một nơi.
+        </p>
+        <p>Khi quyết toán, bạn phải tự làm nếu không đủ hai điều kiện trên, nếu có thu nhập phụ không được để riêng, hoặc nếu muốn trừ một trong các khoản sau:</p>
+        <ul>
+          <li>chi phí khám chữa bệnh, tối đa {formatMillions(MEDICAL_CAP)} một năm;</li>
+          <li>chi phí giáo dục, đào tạo, tối đa {formatMillions(EDUCATION_CAP)} một năm;</li>
+          <li>đóng góp từ thiện, nhân đạo cho nơi được cơ quan nhà nước cho phép hoặc công nhận.</li>
+        </ul>
+        <p>
+          Các khoản này cần hóa đơn, chứng từ và chỉ được trừ trong năm phát sinh. Theo cách chúng tôi hiểu, riêng hưu trí tự
+          nguyện và bảo hiểm nhân thọ không buộc bạn phải tự quyết toán.
+        </p>
+        <p>Người xin giảm thuế cũng phải tự quyết toán. Công cụ này không tính phần giảm thuế.</p>
+      </section>
+
+      <section>
+        <h2>Vì sao bạn có thể được hoàn thuế TNCN?</h2>
+        <p>Công ty khấu trừ thuế theo từng tháng, còn quyết toán tính trên cả năm. Hai kết quả có thể lệch nhau vì:</p>
+        <ul>
+          <li>
+            <strong>Giảm trừ bản thân đủ 12 tháng.</strong> Bạn được trừ {formatMillions(ANNUAL_PERSONAL_DEDUCTION)} cho cả năm dù
+            chỉ đi làm một phần của năm. Ví dụ lương gross {formatMillions(salary)}, làm từ tháng 1 đến hết tháng 6: đã khấu trừ
+            {' '}{formatVnd(halfYear.withheld)}, thuế cả năm là {formatVnd(halfYear.tax)}, nên được hoàn {formatVnd(halfYear.difference)}.
+          </li>
+          <li>
+            <strong>Người phụ thuộc được tính muộn.</strong> Tháng nào công ty chưa trừ thì được tính lại, kể từ tháng bạn bắt đầu
+            có nghĩa vụ nuôi dưỡng. Bạn cần đăng ký trước ngày 31/12. Xem <a href="/giam-tru-gia-canh-2026/">ai được tính là người phụ thuộc</a>.
+          </li>
+          <li>
+            <strong>Tháng có thưởng bị khấu trừ ở bậc cao hơn.</strong> Ví dụ lương gross {formatMillions(salary)} đủ 12 tháng,
+            thưởng {formatMillions(bonus)} trong một tháng: đã khấu trừ {formatVnd(withBonus.withheld)}, thuế cả năm là
+            {' '}{formatVnd(withBonus.tax)}, nên được hoàn {formatVnd(withBonus.difference)}.
+          </li>
+          <li>
+            <strong>Đầu năm 2026 công ty có thể đã khấu trừ theo quy định cũ.</strong> Phần đã kê khai, nộp theo quy định cũ trước 01/7/2026
+            được điều chỉnh khi quyết toán năm 2026.
+          </li>
+        </ul>
+        <p class="source">
+          Hai ví dụ trên coi như không có người phụ thuộc, đóng bảo hiểm trên toàn bộ lương, làm ở vùng I và công ty khấu trừ
+          theo quy định mới cả năm.
+        </p>
+      </section>
+
+      <section>
+        <h2>Ví dụ quyết toán thuế cả năm</h2>
+        <p>
+          Một người có thu nhập chịu thuế {formatMillions(example.income)}, đóng {formatMillions(example.insurance)} bảo hiểm, nuôi
+          một người phụ thuộc cả năm và đã bị khấu trừ {formatMillions(example.withheld)} tiền thuế.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>Tính từ thu nhập chịu thuế đến số thuế được hoàn</caption>
+            <tbody>
+              {exampleRows.map(([label, value]) => <tr><th scope="row">{label}</th><td class="num">{value}</td></tr>)}
+              <tr class="total"><th scope="row">Được hoàn</th><td class="num">{formatVnd(example.difference)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Biểu thuế năm có 5 bậc, mỗi mốc gấp 12 lần mốc tháng. Xem <a href="/bieu-thue-tncn-2026/">biểu thuế TNCN 2026</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Thu nhập phụ đã khấu trừ {sideRate}</h2>
+        <p>
+          Nơi trả tiền từ 5 triệu mỗi lần cho người không ký hợp đồng lao động hoặc ký dưới 3 tháng phải khấu trừ {sideRate}. Bạn có
+          thể để riêng phần này khi quyết toán nếu đủ hai điều kiện: thuế {sideRate} đã thực sự được khấu trừ, và bình quân không
+          quá {sideLimit} mỗi tháng. Quy định không nói rõ cách chia bình quân. Công cụ giả định lấy tổng cả năm chia 12.
+        </p>
+        <p>
+          Khoản chưa bị khấu trừ, chẳng hạn mỗi lần nhận dưới 5 triệu hoặc bạn đã làm cam kết, không thuộc diện để riêng mà phải gộp khi quyết toán.
+        </p>
+        <p>
+          Để riêng hay gộp có lợi hơn tùy mức thuế của bạn. Gộp có thể giúp bạn được hoàn khi thu nhập cả năm thấp, nhưng có thể
+          khiến bạn nộp thêm khi phần thu nhập này rơi vào bậc trên {sideRate}. Công cụ ở trên so sánh hai cách. Nếu gộp, bạn phải
+          tự quyết toán.
+        </p>
+        <p>
+          <strong>Điểm chưa rõ:</strong> nếu bạn thuộc diện tự quyết toán, ví dụ để trừ chi phí y tế, văn bản không nói rõ bạn có
+          còn được để riêng thu nhập phụ hay không. Hãy hỏi cơ quan thuế trước khi nộp.
+        </p>
+      </section>
+
+      <section>
+        <h2>Chênh lệch từ {waiver} trở xuống</h2>
+        <ul>
+          <li><strong>Nộp thừa:</strong> không được hoàn mà bù trừ vào kỳ sau.</li>
+          <li>
+            <strong>Còn thiếu:</strong> được miễn. Đây là cách chúng tôi hiểu quy định: mức {waiver} áp dụng cho số còn phải nộp sau
+            khi đã trừ phần thuế bị khấu trừ trong năm. Văn bản chỉ miễn số thuế này, không nói bạn được bỏ qua việc quyết toán.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Hạn quyết toán thuế TNCN 2026</h2>
+        <p>{deadline}</p>
+        <p>Hạn này áp dụng cho cá nhân tự quyết toán. Nếu ủy quyền, hãy hỏi công ty ngày cần gửi hồ sơ.</p>
+        <p>{leavingDeadline}</p>
+      </section>
+
+      <section>
+        <h2>Câu hỏi thường gặp</h2>
+        {
+          faq.map((f) => (
+            <details class="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </section>
+
+      <aside aria-labelledby="related-heading">
+        <h2 id="related-heading">Xem thêm</h2>
+        <ul class="guide-links">
+          {relatedLinks(path).map((g) => <li><a href={g.path}>{g.label}</a></li>)}
+        </ul>
+      </aside>
+
+      <p class="source">
+        Căn cứ: Luật Thuế TNCN số 109/2025/QH15 (Điều 9, 10), Nghị định 253/2026/NĐ-CP (Điều 46, 48 đến 51, 70), Nghị định
+        252/2026/NĐ-CP (Điều 3, 10, 29, 32).
+      </p>
+      <p class="disclaimer">
+        Kết quả và nội dung mang tính tham khảo, không thay cho tư vấn thuế. Cập nhật ngày <time datetime={updatedIso}>{updatedText}</time>.
+      </p>
+    </article>
+  </main>
+</Base>
+
+<script>
+  import '../scripts/settlement';
+</script>
+
+<style>
+  [hidden] { display: none; }
+
+  .scope {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .undo {
+    border: 1px solid var(--field-border);
+    background: var(--paper);
+    color: var(--accent);
+  }
+  .undo:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+
+  .more > .hint, .more > .pair, .more > .fill, .more > :is(.error, .notice) { margin-top: var(--space-3); }
+  .more > .hint { margin-top: var(--space-2); }
+  .more > :is(.error, .notice):empty { margin: 0; }
+  .more > .fill {
+    width: 100%;
+    margin-bottom: var(--space-3);
+  }
+  .pair .field { margin-top: 0; }
+  /* Room for the focus ring, which the clipped panel would cut off. */
+  .more::details-content { overflow-clip-margin: 8px; }
+  .extras .more + .more { border-top: none; }
+  .extras .more[open] { padding-bottom: var(--space-3); }
+  .pair, .dependent-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .dependent-list[hidden], #est-status:not(:has(> :not([hidden]))) { display: none; }
+  .tool :global(.error) {
+    color: var(--tax);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  /* A remark, not an error, so it keeps the text colour. */
+  .tool :global(.notice) {
+    padding-left: var(--space-2);
+    border-left: 3px solid var(--si);
+    font-size: var(--fs-sm);
+  }
+  .tool :global(:is(.error, .notice):empty) { display: none; }
+  select[aria-invalid] { border-color: var(--tax); }
+  .note {
+    padding: var(--space-3);
+    border-radius: var(--radius-field);
+    background: color-mix(in srgb, var(--si) 8%, var(--surface));
+    font-size: var(--fs-sm);
+  }
+
+  /* A sentence instead of an amount. */
+  .headline.is-message {
+    font-size: var(--fs-lg);
+    letter-spacing: -.01em;
+  }
+  :is(.headline, .peek-value).is-message { color: var(--ink); }
+  .headline[data-tone='owe'], .peek-value[data-tone='owe'] { color: var(--tax); }
+  .headline[data-tone='flat'], .peek-value[data-tone='flat'] { color: var(--ink); }
+  .headline-note { color: var(--muted); }
+  .headline-warning {
+    margin-top: var(--space-2);
+    padding: var(--space-3);
+    border-left: 3px solid var(--tax);
+    border-radius: var(--radius-link);
+    background: var(--paper);
+  }
+  .headline-warning:empty { display: none; }
+
+  .details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .details[hidden] { display: none; }
+  .notes, .compare ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .notes {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  .notes:empty, .compare ul:empty { display: none; }
+  .compare {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .compare[hidden], .compare dl[hidden] { display: none; }
+  .compare h3 { font-size: var(--fs-base); }
+  .compare dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+  }
+  .compare dt { color: var(--muted); }
+  .compare dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .content {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .content section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .content .num { font-variant-numeric: tabular-nums; }
+  .content .total > * {
+    border-top: 2px dashed var(--line);
+    font-weight: 700;
+    color: var(--net);
+  }
+</style>

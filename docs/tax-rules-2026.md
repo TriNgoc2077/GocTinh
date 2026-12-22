@@ -53,7 +53,7 @@ từ tiền lương của cá nhân cư trú áp dụng cho **kỳ tính thuế 
 - Khám chữa bệnh trong nước, thuộc danh mục BHYT chi trả: tổng ≤ **23 triệu/năm**.
 - Giáo dục - đào tạo trong nước (học phí mầm non → đại học, kỹ năng chuyên môn): tổng ≤ **24 triệu/năm**.
 - Cần hóa đơn ghi tên người nộp thuế hoặc người phụ thuộc, không được chi trả từ nguồn khác, không chuyển sang năm sau.
-- Máy tính tháng **chưa** đưa vào (để cho công cụ quyết toán năm).
+- Máy tính tháng **chưa** đưa vào (để cho công cụ quyết toán năm, xem mục 7).
 
 ## 4. Bảo hiểm bắt buộc phần người lao động ✅
 
@@ -119,10 +119,103 @@ ngày 14/12/2026. Được kiểm tra tự động trong `src/lib/tax/calc.test.
 TC3 chi tiết: BHXH+BHYT = 50,6tr × 9,5% = 4.807.000; BHTN = 100tr × 1% = 1.000.000.
 Thuế = 0,5 + 2,0 + 6,0 + 12,493 × 30% = 12,2479 triệu.
 
+## 7. Quyết toán năm (kỳ tính thuế 2026) ✅
+
+Đã đọc nguyên văn trên Công báo: [Luật 109/2025/QH15](https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/24/109signed-17692403594311667615452.pdf),
+[NĐ 253/2026/NĐ-CP](https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf),
+[NĐ 252/2026/NĐ-CP](https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469958-1784169386_v1_1784170386_signed.pdf)
+(về quản lý thuế). Hai nghị định hiệu lực từ 01/7/2026; phần tiền lương của cá nhân cư trú trong NĐ 253 áp dụng từ kỳ
+tính thuế 2026 (NĐ 253 Điều 69 khoản 1a), riêng quy định tiền ăn giữa ca, ăn trưa (điểm g khoản 2 Điều 8) áp dụng từ
+01/7/2026 (khoản 1b).
+
+### Biểu thuế và giảm trừ theo năm
+
+| Bậc | Thu nhập tính thuế / năm | Thuế suất |
+|---|---|---|
+| 1 | Đến 120 triệu | 5% |
+| 2 | Trên 120 – 360 triệu | 10% |
+| 3 | Trên 360 – 720 triệu | 20% |
+| 4 | Trên 720 – 1.200 triệu | 30% |
+| 5 | Trên 1.200 triệu | 35% |
+
+- Luật 109 Điều 9 khoản 2 có sẵn cột năm (bảng trên).
+- Luật 109 Điều 10 khoản 1: bản thân **186 triệu/năm**; người phụ thuộc 6,2 triệu/tháng.
+- Bản thân được trừ đủ 12 tháng khi quyết toán, dù trong năm chưa trừ hoặc trừ chưa đủ (NĐ 253 Điều 48 khoản 1b).
+  Người nước ngoài là cá nhân cư trú: tính từ tháng 1, hoặc từ tháng đến Việt Nam nếu là lần đầu có mặt, đến tháng kết
+  thúc hợp đồng lao động và rời Việt Nam trong năm (khoản 1c).
+- Người phụ thuộc tính theo tháng, kể từ tháng phát sinh nghĩa vụ nuôi dưỡng (NĐ 253 Điều 48 khoản 2a).
+- Bảo hiểm hưu trí bổ sung, hưu trí tự nguyện, bảo hiểm nhân thọ: được trừ tổng tối đa **3 triệu/tháng** cho cả ba loại,
+  gồm cả phần công ty đóng và phần người lao động đóng (NĐ 253 Điều 46 khoản 2a).
+- BHXH tự nguyện và BHYT tự nguyện cũng được trừ (Điều 46 khoản 2a), không nằm trong mức 3 triệu nói trên.
+
+### Y tế, giáo dục, từ thiện (NĐ 253 Điều 49)
+
+- Từ thiện, nhân đạo (khoản 1): đóng cho tổ chức, cơ sở chăm sóc, nuôi dưỡng trẻ em đặc biệt khó khăn, người tàn tật,
+  người già không nơi nương tựa; quỹ từ thiện, nhân đạo, khuyến học; hoặc tổ chức có chức năng huy động tài trợ. Các nơi
+  này phải được cơ quan nhà nước có thẩm quyền cho phép thành lập hoặc công nhận, không vì lợi nhuận. Cần bản chụp chứng
+  từ thu hợp pháp của nơi nhận, hoặc chứng từ thanh toán không dùng tiền mặt qua tổ chức tín dụng.
+- Y tế tối đa **23 triệu/năm**, giáo dục - đào tạo tối đa **24 triệu/năm** (khoản 2, chi tiết ở mục 3).
+- Phải có hóa đơn, chứng từ ghi thông tin người nộp thuế hoặc người phụ thuộc (y tế thêm bảng kê chi phí khám chữa
+  bệnh), không được chi trả từ nguồn khác (khoản 3).
+- Không tính các khoản chi đã áp dụng giảm thuế y tế theo Điều 40, hoặc thuộc điểm b, g, i khoản 4 Điều 8 (khoản 4).
+- Phát sinh năm nào trừ năm đó, không chuyển sang năm sau (khoản 5).
+- Ai muốn được trừ các khoản ở Điều 49 (kể cả từ thiện) thì **phải tự quyết toán** (Điều 51 khoản 3).
+
+### Ai phải quyết toán, ủy quyền (NĐ 253 Điều 50, 51)
+
+- Chi trả từ 5 triệu/lần cho cá nhân cư trú không ký HĐLĐ hoặc ký dưới 3 tháng: khấu trừ **10%** (Điều 50 khoản 2).
+  Gồm cả tiền lương, thu nhập khác trả cho người lao động đã chấm dứt HĐLĐ.
+  Dưới 5 triệu/lần chỉ khấu trừ 10% khi cá nhân yêu cầu; người đã làm cam kết (ước tính chưa đến mức phải nộp thuế) thì
+  tạm thời không bị khấu trừ.
+- Không phải quyết toán nếu nộp thừa mà không yêu cầu hoàn hoặc bù trừ (Điều 51 khoản 1a). Văn bản ghi số phải
+  nộp "nhỏ hơn" số đã nộp, nên trường hợp hai số bằng nhau không được liệt kê vào diện này.
+- Thu nhập thêm nơi khác bình quân tháng trong năm **không quá 15 triệu**, đã khấu trừ 10%: không phải quyết toán thuế
+  đối với phần thu nhập này (Điều 51 khoản 1b). Mức 15 triệu chỉ áp dụng khi thuế đã thực sự được khấu trừ. Văn bản
+  không nêu số tháng để chia "bình quân tháng trong năm"; công cụ giả định là tổng cả năm ÷ 12.
+- Được ủy quyền cho nơi trả lương khi chỉ có một nguồn từ HĐLĐ từ 3 tháng trở lên tại một tổ chức và đang làm ở đó lúc
+  quyết toán (Điều 51 khoản 2a), kể cả khi được điều chuyển từ tổ chức cũ sang tổ chức mới do tổ chức cũ sáp nhập, hợp
+  nhất, chia, tách, chuyển đổi loại hình doanh nghiệp, hoặc hai tổ chức cùng một hệ thống.
+- Vẫn được ủy quyền nếu ngoài nguồn đó còn thu nhập đã khấu trừ thuế thuộc điểm b khoản 1 (khoản 2b). Cả hai trường hợp
+  áp dụng kể cả khi không làm đủ 12 tháng (khoản 2). Trường hợp ở khoản 3 (xin giảm thuế, hoặc yêu cầu trừ khoản ở
+  Điều 49) phải tự quyết toán.
+- Hưu trí bổ sung, hưu trí tự nguyện, bảo hiểm nhân thọ tự chúng không buộc phải tự quyết toán. Đây là suy luận của chúng
+  tôi: khoản 3 Điều 51 chỉ nêu Điều 40 (giảm thuế) và Điều 49, còn các khoản này nằm ở Điều 46.
+- Thuế kỳ 2026 đã kê khai, nộp theo quy định cũ trước 01/7/2026: không nộp lại tờ khai tháng, quý mà điều chỉnh khi
+  quyết toán năm 2026 (NĐ 253 Điều 70 khoản 2).
+
+⚠️ **Chưa rõ: thu nhập thêm khi tự quyết toán.** Điều 51 khoản 1b cho không quyết toán phần thu nhập thêm nói trên.
+Nhưng đoạn ngay sau viết: cá nhân chọn quyết toán trực tiếp thì hệ thống quản lý thuế "sẽ hỗ trợ tổng hợp tất cả các
+nguồn thu nhập từ tiền lương, tiền công phát sinh trong năm tính thuế" và trừ số thuế đã khấu trừ. Văn bản không nói
+rõ người tự quyết toán (ví dụ để được trừ y tế, giáo dục) có còn được bỏ phần này ra hay không.
+
+⚠️ **Chưa rõ: khoản công ty cũ trả sau khi chấm dứt HĐLĐ.** Điều 50 khoản 2 quy định khấu trừ 10% với khoản này,
+nhưng Điều 51 khoản 1b chỉ nói thu nhập thêm "ở nơi khác". Văn bản không nói rõ khoản do chính công ty cũ trả có được
+để riêng, không quyết toán, hay không.
+
+### Hạn nộp (NĐ 252)
+
+- Cá nhân trực tiếp quyết toán: chậm nhất ngày cuối cùng của tháng thứ 4 sau khi kết thúc năm (Điều 10 khoản 5c).
+- Năm đầu tiên có mặt tại Việt Nam dưới 183 ngày trong năm dương lịch nhưng từ 183 ngày trở lên tính trong 12 tháng liên
+  tục kể từ ngày đầu tiên có mặt: chậm nhất ngày cuối cùng của tháng thứ 4 kể từ ngày cuối cùng của tháng tính đủ 12
+  tháng liên tục đó (Điều 10 khoản 5c).
+- Người nước ngoài là cá nhân cư trú kết thúc hợp đồng lao động tại Việt Nam: nộp trước khi xuất cảnh, nhưng không quá 45
+  ngày kể từ ngày kết thúc hợp đồng (Điều 10 khoản 5d).
+- Ngày cuối trùng ngày nghỉ thì tính ngày làm việc liền sau (Điều 3 khoản 7). Kỳ 2026: 30/4/2027 là ngày lễ →
+  **dự kiến 4/5/2027** (lịch nghỉ 2027 theo tin báo chí, không phải từ Công báo).
+
+### Mức 50.000 đồng (NĐ 252)
+
+- Nộp thừa sau quyết toán từ 50.000 đ trở xuống: không hoàn, bù trừ vào kỳ sau (Điều 29 khoản 4a).
+- Miễn thuế cho cá nhân "có số tiền thuế phát sinh phải nộp hằng năm sau quyết toán thuế thu nhập cá nhân từ tiền
+  lương, tiền công trên hồ sơ quyết toán thuế từ 50.000 đồng trở xuống" (Điều 32 khoản 2a). Hiểu đây là số **còn phải
+  nộp** sau khi trừ thuế đã khấu trừ là cách hiểu của chúng tôi.
+  Văn bản miễn số thuế, không nói được bỏ qua việc nộp hồ sơ quyết toán.
+
 ## Nguồn
 
 - Luật 109/2025/QH15, nguyên văn (Công báo số 37, 22/01/2026): https://congbao.chinhphu.vn/van-ban/luat-so-109-2025-qh15-468671.htm
 - Nghị định 253/2026/NĐ-CP, nguyên văn (Công báo số 402, 16/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf
+- Nghị định 252/2026/NĐ-CP, nguyên văn (Công báo số 401, 16/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469958-1784169386_v1_1784170386_signed.pdf
 - EY tóm tắt Thông tư 87/2026/TT-BTC (người phụ thuộc 3 triệu): https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-circular-87-provides-new-guidance-on-dependents-and-personal-income-tax-on-derivativesecurities-vi.pdf
 - KPMG tóm tắt NĐ 158/2025 (lương đóng BHXH): https://assets.kpmg.com/content/dam/kpmg/vn/pdf/2025/07/gms-alert-decree-158-social-insurance-vi.pdf
 - EY — Luật Thuế TNCN 109/2025/QH15: https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/luat-thue-thu-nhap-ca-nhan-109-2025-qh15

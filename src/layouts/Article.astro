@@ -1,7 +1,7 @@
 ---
 import '../styles/article.css';
 import Base from './Base.astro';
-import { GUIDES, SITE_NAME, UPDATED_ISO } from '../lib/guides';
+import { relatedLinks, SITE_NAME, UPDATED_ISO } from '../lib/guides';
 
 interface Props {
   /** <title>, also used for the Article headline. */
@@ -50,7 +50,7 @@ if (faq.length) {
   });
 }
 
-const related = GUIDES.filter((g) => g.path !== path);
+const related = relatedLinks(path);
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd}>

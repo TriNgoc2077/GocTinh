@@ -11,7 +11,7 @@ import {
   baseSalary,
 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatNumber, formatVnd } from '../lib/format';
-import { calcLink } from '../lib/guides';
+import { calcLink, SETTLEMENT_PATH } from '../lib/guides';
 
 const period = { year: 2026, month: 7 };
 const ex1 = grossToNet({ gross: 30_000_000, dependents: 0, region: 1, period });
@@ -93,6 +93,10 @@ const faq = [
     <li>
       Không có người phụ thuộc thì lương gross đến khoảng {formatMillions(limit)} chưa phải nộp thuế.
       Xem <a href="/luong-bao-nhieu-phai-dong-thue-tncn/">lương bao nhiêu thì phải đóng thuế</a>.
+    </li>
+    <li>
+      Thuế khấu trừ mỗi tháng được tính lại trên tổng thu nhập cả năm khi quyết toán, nên bạn có thể được hoàn hoặc phải nộp
+      thêm. Xem <a href={SETTLEMENT_PATH}>công cụ quyết toán thuế TNCN 2026</a>.
     </li>
   </ul>
 

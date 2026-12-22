@@ -28,7 +28,7 @@ const faq = [
   },
   {
     q: 'Thu nhập dưới ngưỡng có cần quyết toán thuế không?',
-    a: 'Nếu cả năm không có thu nhập tính thuế thì không phát sinh thuế phải nộp. Nếu công ty đã khấu trừ thuế (ví dụ do tháng có thưởng), bạn có thể quyết toán để được hoàn.',
+    a: 'Nếu cả năm không có thu nhập tính thuế thì không phát sinh thuế phải nộp. Nếu công ty đã khấu trừ thuế (ví dụ do tháng có thưởng), bạn có thể quyết toán để được hoàn. Nếu không bị khấu trừ đồng nào, bạn không có gì để hoàn hay nộp thêm; quy định không nêu riêng trường hợp này có phải quyết toán hay không, nên hãy hỏi công ty hoặc cơ quan thuế nếu cần chắc chắn.',
   },
 ];
 ---
@@ -38,6 +38,7 @@ const faq = [
   description={`Từ năm 2026, lương gross trên khoảng ${formatMillions(rows[0].limit)}/tháng mới phải đóng thuế TNCN nếu không có người phụ thuộc. Bảng ngưỡng theo số người phụ thuộc, so với luật cũ.`}
   h1="Lương bao nhiêu thì phải đóng thuế TNCN năm 2026?"
   crumb="Lương bao nhiêu phải đóng thuế"
+  updatedIso="2026-12-22"
   faq={faq}
 >
   <p class="answer">

@@ -1,13 +1,13 @@
 ---
 import SiteBrand from './SiteBrand.astro';
-import { CONTACT_EMAIL, GUIDES, INFO_PAGES, SITE_NAME } from '../lib/guides';
+import { CONTACT_EMAIL, GUIDES, INFO_PAGES, SITE_NAME, TOOLS } from '../lib/guides';
 
 const here = Astro.url.pathname;
 const groups = [
   {
     id: 'huong-dan',
-    title: 'Hướng dẫn thuế TNCN 2026',
-    links: [{ path: '/', label: 'Máy tính lương Gross ↔ Net' }, ...GUIDES],
+    title: 'Công cụ và hướng dẫn thuế TNCN 2026',
+    links: [...TOOLS, ...GUIDES],
   },
   { id: 'footer-info', title: `Về ${SITE_NAME}`, links: INFO_PAGES },
 ];

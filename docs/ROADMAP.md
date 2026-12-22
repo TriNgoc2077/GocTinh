@@ -25,8 +25,16 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - `docs/tax-rules-2026.md`: **nguồn sự thật** về quy định. Sửa con số nào thì sửa cả file này và `src/lib/tax/rules.ts`.
 - `src/lib/tax/`: phần tính toán thuần (`grossToNet`, `netToGross`, `compareWithOldLaw`), có test.
 - `src/scripts/calculator.ts`: xử lý tương tác trên trang. `src/pages/index.astro`: trang chính kèm nội dung SEO.
+- Công cụ quyết toán năm ở `src/pages/quyet-toan-thue-tncn-2026.astro`:
+  - `src/lib/tax/annual.ts`: phần tính thuần (`settleYear` tính quyết toán, `estimateYear` ước tính cả năm từ lương tháng), có test.
+  - `src/lib/settlement-link.ts`: đọc và ghi số liệu trong liên kết chia sẻ, đặt sau dấu `#`, có test. Trang không tự ghi số tiền vào URL.
+  - `src/scripts/settlement.ts`: đọc ô nhập, báo lỗi, hiển thị kết quả. Chưa có test tự động, chỉ kiểm tra trên trình duyệt.
+  - Ngày cập nhật là `updatedIso` ngay trong trang, không dùng `UPDATED_TEXT`.
+- Dùng chung cho hai công cụ: `src/styles/tool.css` (khung ô nhập và kết quả), `src/scripts/money-input.ts` (định dạng ô tiền),
+  `src/scripts/peek.ts` (thanh ghim trên điện thoại). Sửa ba file này thì kiểm tra lại cả hai trang.
 - Trang hướng dẫn: mỗi trang là một file trong `src/pages/`, dùng `src/layouts/Article.astro` (breadcrumb, FAQ, xem thêm, JSON-LD).
-  Danh sách trang ở `src/lib/guides.ts` (thêm trang mới thì thêm vào đây để có trong footer và mục "Xem thêm").
+  Danh sách trang ở `src/lib/guides.ts` (thêm trang mới thì thêm vào đây để có trong footer và mục "Xem thêm"):
+  bài viết ở `GUIDES`, công cụ ở `TOOLS`.
   Ví dụ, bảng, ngưỡng và các mức giảm trừ, tỷ lệ bảo hiểm được tính từ `src/lib/tax/` lúc build. Một số câu chữ vẫn gõ tay
   (thuế suất 5%–35% trong lời văn, "bỏ mức 15% và 25%", các ví dụ 20 triệu, 150%), nên đổi luật thì phải tìm lại trong `src/pages/`.
   Ngày cập nhật: `UPDATED_TEXT` trong `guides.ts`.
@@ -99,10 +107,16 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 
 ### Sau khi ra mắt
 - [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic. Trước khi bật: thêm mục Quảng cáo vào chính sách bảo mật (có sẵn ghi chú TODO trong `chinh-sach-bao-mat.astro`)
-- [ ] Công cụ quyết toán thuế cả năm
+- [x] Công cụ quyết toán thuế cả năm (`/quyet-toan-thue-tncn-2026/`, xong 22/12/2026)
 - [ ] Công cụ tính lương hưu (dùng lại phần tính bảo hiểm), trang lịch trả và mức tăng lương hưu
 - [ ] Theo dõi văn bản mới: lương tối thiểu vùng 2027, lương cơ sở mới. (Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra;
-      giảm trừ y tế 23tr/năm, giáo dục 24tr/năm, bảo hiểm hưu trí bổ sung chưa đưa vào máy tính, để cho công cụ quyết toán năm)
+      giảm trừ y tế 23tr/năm, giáo dục 24tr/năm, bảo hiểm hưu trí bổ sung đã có trong công cụ quyết toán năm)
+- [ ] Theo dõi lịch nghỉ lễ 30/4/2027 chính thức để sửa hạn quyết toán "dự kiến 4/5/2027"
+- [x] Máy tính lương: `?luong=` từng bị gửi kèm trong header `Referer` khi trình duyệt tải lại favicon hoặc khi bấm sang
+      trang khác. Đã đổi `Referrer-Policy` sang `strict-origin` trong `public/_headers`
+- [ ] Sau khi deploy: kiểm tra trên site thật là `Referer` không còn chứa `luong=`
+- [ ] Tải lại trang hoặc mở liên kết `?luong=` vẫn gửi số lên máy chủ. Muốn hết hẳn phải chuyển dữ liệu ra sau dấu `#`
+      (vẫn phải đọc được liên kết `?` cũ)
 
 ## Ghi chú cách làm việc
 
@@ -159,3 +173,10 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   điện thoại lẫn máy tính. Đã commit và push 22/12.
 - **22/12/2026:** Kiểm tra bản đang chạy: 8 trang trả 200, giao diện mới đã lên site, email `lienhe@` nhận được thư, sitemap đã được Google đọc
   thành công (lần cuối 21/12). Xong giai đoạn 4. Buổi sau: chọn việc trong mục "Sau khi ra mắt".
+- **22/12/2026 (buổi 2):** Làm công cụ quyết toán thuế TNCN 2026: tính số được hoàn hoặc phải nộp thêm, ước tính từ lương tháng, so sánh
+  gộp hay để riêng thu nhập phụ, tự quyết toán hay ủy quyền. Đọc nguyên văn Nghị định 252 và 253/2026, thêm mục 7 vào `tax-rules-2026.md`.
+  Bên dưới công cụ có bài viết và FAQ, liên kết từ trang chủ, footer, "Xem thêm" và hai bài hướng dẫn. Sửa chính sách bảo mật: trước đó
+  ghi "không dùng công cụ thống kê" trong khi Cloudflare Web Analytics đang chạy, và ghi việc gõ số không tạo yêu cầu nào trong khi
+  Chrome tải lại favicon kèm địa chỉ có số lương; đã chặn bằng `Referrer-Policy: strict-origin`. 149 test. Lighthouse trang mới và trang chủ: 100 cả bốn mục trên máy tính;
+  trên điện thoại hiệu năng 99–100, ba mục còn lại 100. Đã commit và push lên `main`. Buổi sau: kiểm tra `Referer`
+  trên site thật và gửi trang mới trong Search Console.

@@ -9,7 +9,7 @@ import {
   TAX_BRACKETS_2026,
 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatVnd } from '../lib/format';
-import { calcLink } from '../lib/guides';
+import { calcLink, SETTLEMENT_PATH } from '../lib/guides';
 
 const m = (n: number) => formatMillions(n, 2);
 const period = { year: 2026, month: 7 };
@@ -130,7 +130,7 @@ const faq = [
   <p class="note">
     Các khoản này phải có hóa đơn, chứng từ ghi tên bạn hoặc người phụ thuộc, không được chi trả từ nguồn khác (kể cả bảo hiểm),
     và chỉ trừ trong năm phát sinh. Đây là khoản tính theo năm, thường được tính khi quyết toán, nên máy tính lương theo tháng
-    chưa đưa vào.
+    chưa đưa vào. Bạn có thể nhập ở <a href={SETTLEMENT_PATH}>công cụ quyết toán thuế TNCN 2026</a>.
   </p>
 
   <p class="source">

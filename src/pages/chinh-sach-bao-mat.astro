@@ -1,44 +1,81 @@
 ---
 import Article from '../layouts/Article.astro';
-import { CONTACT_EMAIL, SITE_NAME } from '../lib/guides';
+import { CONTACT_EMAIL, SETTLEMENT_PATH, SITE_NAME } from '../lib/guides';
 ---
 
 <Article
   title={`Chính sách bảo mật | ${SITE_NAME}`}
-  description="Trang tính lương không yêu cầu tài khoản, không dùng cookie và không lưu số lương bạn nhập. Những gì được ghi lại khi bạn truy cập."
+  description="Trang không yêu cầu tài khoản, không đặt cookie. Cách hai công cụ dùng số liệu bạn nhập, thống kê lượt xem bằng Cloudflare Web Analytics và những gì máy chủ có thể ghi lại."
   h1="Chính sách bảo mật"
   crumb="Chính sách bảo mật"
-  updatedIso="2026-12-21"
+  updatedIso="2026-12-22"
 >
   <p class="answer">
-    Trang không có tài khoản, không có biểu mẫu gửi đi và hiện không dùng cookie. Số lương bạn nhập được tính ngay trên trình
-    duyệt, không được gửi về máy chủ để tính toán.
+    Trang không có tài khoản, không có biểu mẫu gửi đi và không đặt cookie. Mọi phép tính chạy trên trình duyệt của bạn. Tuy
+    vậy, máy tính lương ghi số bạn nhập vào địa chỉ trang. Khi bạn tải lại trang hoặc mở một liên kết có các số đó, máy chủ lưu
+    trữ trang nhận được chúng.
   </p>
 
   <h2>Số liệu bạn nhập</h2>
+  <p>Hai công cụ đều tính bằng JavaScript trên thiết bị của bạn, nhưng dùng địa chỉ trang theo hai cách khác nhau.</p>
+
+  <h3>Máy tính lương Gross ↔ Net</h3>
   <p>
-    Máy tính chạy hoàn toàn bằng JavaScript trên thiết bị của bạn. Để bạn chia sẻ được kết quả, các số đã nhập (lương, số
-    người phụ thuộc, vùng, tiền làm thêm giờ…) được ghi vào địa chỉ trang, ví dụ <code>?luong=30000000</code>. Việc ghi này
-    diễn ra trên trình duyệt, không tạo yêu cầu nào gửi lên máy chủ.
+    Để bạn chia sẻ được kết quả, các số đã nhập (lương, số người phụ thuộc, vùng, tiền làm thêm giờ…) được ghi ngay vào địa
+    chỉ trang, sau dấu <code>?</code>, ví dụ <code>?luong=30000000</code>. Khi bạn tải lại trang hoặc mở một liên
+    kết có các số đó, máy chủ lưu trữ trang nhận được địa chỉ đầy đủ này.
   </p>
   <p>
-    Lưu ý: khi bạn tải lại trang, mở một liên kết có các số này hoặc gửi liên kết cho người khác, địa chỉ đầy đủ sẽ đi tới máy
-    chủ lưu trữ trang như mọi lượt truy cập web khác, và người nhận liên kết sẽ thấy các số đó. Trình duyệt cũng có thể lưu địa
-    chỉ này trong lịch sử. Nếu không muốn, hãy xóa phần sau dấu <code>?</code> trước khi chia sẻ.
+    Khi bạn đổi số liệu hoặc bấm sang trang khác, trang yêu cầu trình duyệt chỉ gửi kèm tên miền, không gửi kèm các số bạn đã
+    nhập.
+  </p>
+  <p>
+    Trình duyệt cũng có thể lưu địa chỉ này trong lịch sử, và người nhận liên kết sẽ thấy các số đó. Nếu không muốn chia sẻ
+    số liệu, hãy xóa phần từ dấu <code>?</code> trở đi trước khi gửi liên kết.
+  </p>
+
+  <h3>Công cụ quyết toán thuế</h3>
+  <p>
+    <a href={SETTLEMENT_PATH}>Công cụ quyết toán thuế TNCN</a> không ghi gì vào địa chỉ trang khi bạn nhập. Số liệu chỉ nằm
+    trong liên kết khi bạn bấm "Sao chép liên kết kết quả", và được đặt sau dấu <code>#</code>. Trình duyệt không gửi phần sau
+    dấu <code>#</code> lên máy chủ khi mở trang.
+  </p>
+  <p>
+    Liên kết này vẫn chứa đủ các số bạn đã nhập: ai có liên kết đều xem được, dịch vụ bạn dùng để gửi liên kết có thể lưu lại,
+    và trình duyệt của người mở có thể giữ nó trong lịch sử.
   </p>
 
   <h2>Thông tin ghi lại khi bạn truy cập</h2>
   <p>
     Như mọi trang web, máy chủ lưu trữ và mạng phân phối nội dung có thể ghi nhật ký kỹ thuật cho mỗi lượt truy cập: địa chỉ
-    IP, thời gian, địa chỉ trang, loại trình duyệt. Thông tin này dùng để vận hành và chống tấn công, không dùng để nhận diện
-    bạn. Font chữ và hình ảnh được tải từ chính trang này, không qua dịch vụ bên ngoài.
+    IP, thời gian, địa chỉ trang, địa chỉ trang vừa xem trước đó, loại trình duyệt. Thông tin này dùng để vận hành và chống
+    tấn công, không dùng để nhận diện bạn. Font chữ và hình ảnh được tải từ chính trang này. Dịch vụ bên ngoài duy nhất mà
+    trang tải về là đoạn mã thống kê nêu dưới đây.
   </p>
 
   <h2>Cookie và thống kê</h2>
   <p>
-    Hiện trang không đặt cookie và không dùng công cụ thống kê hay quảng cáo nào. Nếu sau này có thêm thống kê lượt truy cập,
-    trang sẽ dùng loại không cần cookie và cập nhật chính sách này trước khi bật.
+    Trang không đặt cookie và không có quảng cáo. Để đếm lượt xem và đo tốc độ tải trang, trang dùng Cloudflare Web Analytics.
+    Đoạn mã của dịch vụ này được tải từ <code>static.cloudflareinsights.com</code> và gửi số liệu về{' '}
+    <code>cloudflareinsights.com</code>.
   </p>
+  <ul>
+    <li>
+      <strong>Số liệu thống kê chủ yếu gồm:</strong> trang được xem, trang dẫn tới đó, quốc gia, loại thiết bị, trình duyệt, hệ điều
+      hành và các chỉ số về tốc độ tải (theo <a href="https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/">tài liệu của Cloudflare</a>).
+    </li>
+    <li>
+      <strong>Không dùng cookie:</strong> Cloudflare <a href="https://www.cloudflare.com/web-analytics/">cho biết</a> dịch vụ
+      không dùng cookie hay <code>localStorage</code> để thu thập số liệu, và không nhận dạng từng người qua địa chỉ IP hay
+      thông tin trình duyệt để làm thống kê.
+    </li>
+    <li>
+      <strong>Số liệu bạn nhập:</strong> Cloudflare <a href="https://developers.cloudflare.com/web-analytics/faq/">cho biết</a>{' '}
+      không ghi lại phần sau dấu <code>?</code>. Chúng tôi đã thử trên Chrome ngày 22/12/2026: báo cáo mà đoạn mã gửi đi không
+      chứa phần sau dấu <code>?</code> lẫn phần sau dấu <code>#</code>. Khi bạn đổi số ở máy tính lương, đoạn mã có thể gửi
+      thêm báo cáo lượt xem, cũng không kèm các số đó. Đoạn mã do Cloudflare quản lý nên có thể thay đổi về sau.
+    </li>
+  </ul>
   <p>
     Khi bạn chọn giao diện sáng hoặc tối, trang chỉ lưu lựa chọn này trong trình duyệt của bạn để dùng cho lần sau,
     không gửi đi đâu.
@@ -46,7 +83,7 @@ import { CONTACT_EMAIL, SITE_NAME } from '../lib/guides';
   <!--
     TODO (khi bật AdSense): thêm mục "Quảng cáo": Google và các bên thứ ba dùng cookie để hiển thị quảng cáo dựa trên các lượt
     truy cập trước của người dùng; người dùng có thể tắt quảng cáo cá nhân hóa tại https://adssettings.google.com và xem cách
-    Google dùng dữ liệu tại https://policies.google.com/technologies/partner-sites. Cập nhật đoạn "Hiện trang không đặt cookie".
+    Google dùng dữ liệu tại https://policies.google.com/technologies/partner-sites. Cập nhật các câu "không đặt cookie" và "không có quảng cáo".
   -->
 
   <h2>Thay đổi chính sách</h2>

@@ -1,6 +1,6 @@
 ---
 import Article from '../layouts/Article.astro';
-import { CONTACT_EMAIL, GUIDES, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
+import { CONTACT_EMAIL, GUIDES, SETTLEMENT_PATH, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
 ---
 
 <Article
@@ -8,6 +8,7 @@ import { CONTACT_EMAIL, GUIDES, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
   description="Công cụ miễn phí tính lương Gross ↔ Net và thuế TNCN theo Luật 109/2025/QH15. Nguồn số liệu, cách tính và giới hạn của công cụ."
   h1="Giới thiệu"
   crumb="Giới thiệu"
+  updatedIso="2026-12-22"
 >
   <p class="answer">
     {SITE_NAME} là công cụ miễn phí giúp người đi làm ở Việt Nam đổi lương gross sang lương net (và ngược lại), xem tiền bảo
@@ -19,6 +20,10 @@ import { CONTACT_EMAIL, GUIDES, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
     <li>Tính lương net từ lương gross, hoặc lương gross cần có để nhận đủ một mức net.</li>
     <li>Tách bảo hiểm xã hội, y tế, thất nghiệp và thuế TNCN theo từng bậc.</li>
     <li>So sánh số thuế với luật cũ và tính tổng chi phí doanh nghiệp phải trả.</li>
+    <li>
+      <a href={SETTLEMENT_PATH}>Tính quyết toán thuế TNCN cả năm 2026</a>: được hoàn hay phải nộp thêm bao nhiêu, tự làm
+      hay ủy quyền được.
+    </li>
     <li>
       Giải thích các quy định mới qua các bài hướng dẫn:{' '}
       {GUIDES.map((g, i) => (
@@ -32,26 +37,28 @@ import { CONTACT_EMAIL, GUIDES, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
   <h2>Số liệu lấy từ đâu</h2>
   <p>
     Mọi con số được lấy từ văn bản pháp luật đã ban hành: Luật Thuế thu nhập cá nhân số 109/2025/QH15, Nghị quyết
-    110/2025/UBTVQH15 về giảm trừ gia cảnh, Nghị định 253/2026/NĐ-CP hướng dẫn Luật Thuế TNCN, Luật Bảo hiểm xã hội 2024,
+    110/2025/UBTVQH15 về giảm trừ gia cảnh, Nghị định 253/2026/NĐ-CP hướng dẫn Luật Thuế TNCN, Nghị
+    định 252/2026/NĐ-CP về quản lý thuế, Luật Bảo hiểm xã hội 2024,
     các nghị định về lương cơ sở và lương tối thiểu vùng. Luật và nghị định được đối chiếu với bản đăng trên Công báo. Kết
-    quả tính được kiểm tra bằng các ví dụ tính tay và đối chiếu với công cụ tính khác.
+    quả tính được kiểm tra bằng các ví dụ tính tay. Riêng máy tính lương còn được đối chiếu với công cụ tính khác.
   </p>
   <p>
-    Nội dung được rà soát lần gần nhất ngày {UPDATED_TEXT}. Khi có văn bản mới (mức giảm trừ, lương cơ sở, lương tối thiểu
+    Các bài hướng dẫn được rà soát lần gần nhất ngày {UPDATED_TEXT}. Khi có văn bản mới (mức giảm trừ, lương cơ sở, lương tối thiểu
     vùng), trang sẽ được cập nhật.
   </p>
 
   <h2>Giới hạn của công cụ</h2>
   <p class="note">
-    Kết quả chỉ để tham khảo và không thay cho tư vấn thuế. Công cụ tính cho cá nhân cư trú có thu nhập từ tiền lương, tiền
-    công, theo từng tháng. Số thuế công ty khấu trừ hằng tháng có thể khác do thưởng, phụ cấp, các khoản giảm trừ khác hoặc
+    Kết quả chỉ để tham khảo và không thay cho tư vấn thuế. Các công cụ tính cho cá nhân cư trú có thu nhập từ tiền
+    lương, tiền công: máy tính lương theo từng tháng, công cụ quyết toán theo cả năm 2026. Số thuế công ty khấu trừ hằng tháng có thể khác do thưởng, phụ cấp, các khoản giảm trừ khác hoặc
     cách công ty tính. Số thuế cuối cùng được xác định khi quyết toán năm.
   </p>
 
   <h2>Quyền riêng tư</h2>
   <p>
-    Mọi phép tính chạy ngay trên trình duyệt của bạn, trang không có tài khoản và không lưu số lương của bạn. Xem chi tiết
-    ở <a href="/chinh-sach-bao-mat/">chính sách bảo mật</a>.
+    Mọi phép tính chạy ngay trên trình duyệt của bạn và trang không có tài khoản. Trang đếm lượt xem bằng Cloudflare Web
+    Analytics. Máy tính lương ghi số bạn nhập vào địa chỉ trang, nên máy chủ lưu trữ nhận được các số đó khi bạn tải lại
+    trang hoặc mở một liên kết có chúng. Xem chi tiết ở <a href="/chinh-sach-bao-mat/">chính sách bảo mật</a>.
   </p>
 
   {

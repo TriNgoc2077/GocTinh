@@ -1,0 +1,25 @@
+---
+/**
+ * Money input with a hint (slot) and a place for an error message.
+ * Styled by styles/tool.css, except .error and .notice, which the page using this must style.
+ */
+interface Props {
+  id: string;
+  label: string;
+  placeholder?: string;
+  /** Adds a place for a remark that does not make the value invalid. */
+  notice?: boolean;
+}
+const { id, label, placeholder = '0', notice = false } = Astro.props;
+---
+
+<div class="field">
+  <label for={id}>{label}</label>
+  <div class="money">
+    <input id={id} inputmode="numeric" autocomplete="off" placeholder={placeholder} aria-describedby={`${id}-error ${notice ? `${id}-notice ` : ''}${id}-hint`} />
+    <span aria-hidden="true">đ</span>
+  </div>
+  <p class="error" id={`${id}-error`}></p>
+  {notice && <p class="notice" id={`${id}-notice`} />}
+  <p class="hint" id={`${id}-hint`}><slot /></p>
+</div>

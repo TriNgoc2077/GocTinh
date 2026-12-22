@@ -1,8 +1,9 @@
 # Cloudflare Pages response headers. https://developers.cloudflare.com/pages/configuration/headers/
 
+# strict-origin keeps the salary in ?luong= out of the Referer header, including on same-origin requests.
 /*
   X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
+  Referrer-Policy: strict-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 

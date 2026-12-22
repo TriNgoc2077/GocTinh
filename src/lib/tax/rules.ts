@@ -1,7 +1,7 @@
 /**
  * Legal parameters for Vietnamese PIT and compulsory insurance.
  * Source of truth: docs/tax-rules-2026.md. Update both together.
- * All money values are VND per month. Rates are in basis points (1% = 100).
+ * Money values are VND per month unless noted (annual values say "per year"). Rates are in basis points (1% = 100).
  */
 
 export type Region = 1 | 2 | 3 | 4;
@@ -29,6 +29,42 @@ export const TAX_BRACKETS_2026: readonly TaxBracket[] = [
 
 export const PERSONAL_DEDUCTION = 15_500_000;
 export const DEPENDENT_DEDUCTION = 6_200_000;
+
+/* Annual settlement (quyết toán), tax period 2026. See docs/tax-rules-2026.md §7. */
+
+/** Yearly column of the schedule, Luật 109/2025 Điều 9 khoản 2. `upTo` is VND per year. */
+export const ANNUAL_TAX_BRACKETS_2026: readonly TaxBracket[] = [
+  { upTo: 120_000_000, rateBp: 500 },
+  { upTo: 360_000_000, rateBp: 1000 },
+  { upTo: 720_000_000, rateBp: 2000 },
+  { upTo: 1_200_000_000, rateBp: 3000 },
+  { upTo: null, rateBp: 3500 },
+];
+
+/** VND per year. Luật 109 Điều 10 khoản 1a; full 12 months at settlement (NĐ 253/2026 Điều 48 khoản 1b). */
+export const ANNUAL_PERSONAL_DEDUCTION = 186_000_000;
+
+/** VND per year, taxpayer and dependents combined. NĐ 253/2026 Điều 49 khoản 2a. */
+export const MEDICAL_CAP = 23_000_000;
+/** VND per year, taxpayer and dependents combined. NĐ 253/2026 Điều 49 khoản 2b. */
+export const EDUCATION_CAP = 24_000_000;
+
+/**
+ * VND per month. NĐ 253/2026 Điều 46 khoản 2a: one combined cap for supplementary pension, voluntary pension
+ * and life insurance, counting both employer and employee contributions.
+ */
+export const PENSION_MONTHLY_CAP = 3_000_000;
+
+/** VND per month, yearly average, inclusive ("không quá"). NĐ 253/2026 Điều 51 khoản 1b. */
+export const SIDE_INCOME_MONTHLY_LIMIT = 15_000_000;
+/** Flat withholding on side income. NĐ 253/2026 Điều 50 khoản 2. */
+export const SIDE_WITHHOLDING_BP = 1000;
+
+/**
+ * VND per year, inclusive ("từ 50.000 đồng trở xuống"). NĐ 252/2026: an overpayment up to this is not refunded but
+ * offset against the next period (Điều 29 khoản 4a); an amount still payable up to this is exempt (Điều 32 khoản 2a).
+ */
+export const SETTLEMENT_WAIVER = 50_000;
 
 /** Previous law (Luật Thuế TNCN 2007, sửa đổi) — 7 brackets, used for the "old vs new" comparison. */
 export const TAX_BRACKETS_2025: readonly TaxBracket[] = [

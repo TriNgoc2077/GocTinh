@@ -1,5 +1,6 @@
 ---
 import '../styles/article.css';
+import '../styles/tool.css';
 import mediumDigits from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-500-normal.woff2?url';
 import boldDigits from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2?url';
 import Base from '../layouts/Base.astro';
@@ -11,7 +12,7 @@ import {
 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatNumber } from '../lib/format';
 import { taxFreeGrossLimit } from '../lib/tax/calc';
-import { GUIDES, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
+import { GUIDES, SETTLEMENT_PATH, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
 
 const limitPeriod = { year: 2026, month: 7 };
 const limit0 = taxFreeGrossLimit({ dependents: 0, region: 1, period: limitPeriod });
@@ -233,6 +234,10 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
       <button type="button" class="peek-more" id="peek-more">Xem chi tiết</button>
     </div>
 
+    <p class="next-tool">
+      Cần tính thuế cho cả năm? <a href={SETTLEMENT_PATH}>Xem bạn được hoàn hay phải nộp thêm khi quyết toán thuế TNCN 2026</a>.
+    </p>
+
     <article class="reading content">
       <section>
         <h2>Cách tính lương net năm 2026</h2>
@@ -283,92 +288,13 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
 </script>
 
 <style>
-  .page {
-    max-width: 68rem;
-    margin: 0 auto;
-    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 4vw, 2rem) 4rem;
-  }
-
-  .intro {
-    max-width: 48rem;
-    margin-bottom: var(--space-4);
-  }
-  .intro h1 {
-    font-size: clamp(var(--fs-lg), 4vw, var(--fs-xl));
-    margin-bottom: var(--space-2);
-    text-wrap: balance;
-  }
-  .lead, .hint, .employer, .legend, th {
+  .employer, .legend {
     color: var(--muted);
-  }
-  .tool {
-    display: grid;
-    grid-template-columns: minmax(22rem, 41%) minmax(0, 1fr);
-    background: var(--surface);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-panel);
-    border: 1px solid var(--line);
-  }
-  .inputs, .result {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: var(--space-3);
-    padding: clamp(var(--space-3), 2.4vw, var(--space-5));
-  }
-  .inputs {
-    border-right: 2px dashed var(--line);
-  }
-  @media (max-width: 52rem) {
-    .tool { grid-template-columns: minmax(0, 1fr); }
-    .inputs {
-      border-right: none;
-      border-bottom: 2px dashed var(--line);
-    }
-  }
-
-  .field {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
-  }
-  .field > label, summary, .headline-label {
-    font-weight: 500;
-  }
-  .hint, .employer, .legend, th, .brackets table {
     font-size: var(--fs-sm);
     line-height: 1.5;
   }
-  input, select {
-    width: 100%;
-    min-width: 0;
-    transition: border-color var(--duration-hover);
-  }
-  select { padding-inline: var(--space-2); }
   @media (max-width: 25rem), (52rem < width < 60rem) {
     #region { font-size: var(--fs-sm); }
-  }
-  input:hover, select:hover, input:focus, select:focus {
-    border-color: var(--accent);
-  }
-  input[aria-invalid] { border-color: var(--tax); }
-  input:disabled {
-    color: var(--muted);
-    background: var(--surface);
-    border-style: dashed;
-  }
-  .money { position: relative; }
-  .money input {
-    padding-right: var(--space-5);
-    font-weight: 500;
-  }
-  .money span {
-    position: absolute;
-    right: var(--space-3);
-    top: 50%;
-    translate: 0 -50%;
-    color: var(--muted);
-    pointer-events: none;
   }
   #amount {
     font-size: var(--fs-lg);
@@ -411,7 +337,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
     color: var(--muted);
     transition: background-color var(--duration-hover), color var(--duration-hover);
   }
-  .mode label:hover span, .stepper button:hover, .tool summary:hover {
+  .mode label:hover span {
     color: var(--ink);
     background: var(--hover);
   }
@@ -425,67 +351,13 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
   }
   @media (forced-colors: active) {
     .mode input:checked + span { border: 3px solid Highlight; }
-    button { border: 1px solid ButtonText; }
-  }
-  .stepper {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr) 3rem;
-    gap: var(--space-2);
-  }
-  .stepper input {
-    text-align: center;
-    font-weight: 700;
-  }
-  .stepper button {
-    padding: 0;
-    border: 1px solid var(--field-border);
-    background: var(--paper);
-    color: var(--accent);
-    font-size: var(--fs-lg);
   }
   @media (prefers-reduced-motion: no-preference) {
-    button:active, .mode label:active span { transform: scale(.98); }
+    .mode label:active span { transform: scale(.98); }
   }
 
-  .tool summary {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    min-height: 48px;
-    padding: var(--space-2);
-    border-radius: var(--radius-link);
-    transition: background-color var(--duration-hover);
-  }
-  .tool summary::-webkit-details-marker { display: none; }
-  .tool summary::after {
-    content: '';
-    flex: none;
-    width: .6rem;
-    height: .6rem;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    margin-right: var(--space-1);
-    transform: rotate(45deg);
-    transition: transform var(--duration-hover);
-  }
-  .tool details[open] summary::after { transform: rotate(225deg); }
-  .more, .brackets {
-    border-block: 1px solid var(--line);
-    padding-block: var(--space-1);
-  }
-  .more .field, .check { margin-top: var(--space-3); }
-  @supports (interpolate-size: allow-keywords) {
-    .more::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      overflow: clip;
-      transition: block-size var(--duration-flash), content-visibility var(--duration-flash) allow-discrete;
-    }
-    .more[open]::details-content { block-size: auto; }
-  }
   .check {
+    margin-top: var(--space-3);
     display: flex;
     min-height: 48px;
     gap: var(--space-2);
@@ -499,47 +371,6 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
     accent-color: var(--accent);
   }
 
-  .result {
-    position: relative;
-    container-type: inline-size;
-    overflow-wrap: anywhere;
-  }
-  .waves {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 28%;
-    max-width: 11rem;
-    clip-path: inset(0 round 0 var(--radius-panel) 0 0);
-    color: var(--net);
-    opacity: .22;
-    pointer-events: none;
-  }
-  @media (max-width: 52rem) {
-    .waves { clip-path: none; }
-  }
-  .headline-block {
-    position: relative;
-    border-radius: var(--radius-link);
-  }
-  /* Match the headline baseline while the bundled bold digits load. */
-  @font-face {
-    font-family: 'Headline fallback';
-    src: local('Arial Bold'), local('Liberation Sans Bold');
-    font-weight: 700;
-    ascent-override: 100%;
-    descent-override: 27%;
-    line-gap-override: 0%;
-  }
-  .headline {
-    font-family: 'Be Vietnam Pro', 'Headline fallback', system-ui, sans-serif;
-    font-size: min(var(--fs-hero), 13cqi);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -.04em;
-    line-height: 1.35;
-    color: var(--net);
-  }
   .split {
     display: grid;
     height: 14px;
@@ -576,130 +407,25 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
       grid-template-columns: 40% 60%;
       align-items: center;
     }
-    .legend b { text-align: right; }
-    .breakdown, .legend b { font-size: var(--fs-sm); }
-  }
-  .breakdown {
-    margin: 0;
-    display: grid;
-    grid-template-columns: 54% 46%;
-    border-top: 1px solid var(--line);
+    .legend b {
+      text-align: right;
+      font-size: var(--fs-sm);
+    }
   }
   /* Reserve eight default rows until the script populates the table. */
   .breakdown:empty { min-height: calc(12.8em + 8rem + 9px); }
-  .breakdown :global(dt), .breakdown :global(dd) {
-    padding-block: var(--space-2);
-    border-bottom: 1px solid var(--line);
-    margin: 0;
-  }
-  .breakdown :global(dd) {
-    text-align: right;
-    font-weight: 500;
-    padding-left: var(--space-2);
-  }
-  .breakdown :global(dt) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-  .breakdown :global(.swatch) {
-    width: .625rem;
-    height: .625rem;
-    border-radius: 50%;
-    flex: none;
-  }
-  .breakdown :global(.sub) { color: var(--muted); }
-  .breakdown :global(.total) { font-weight: 700; }
-
   .compare:empty { min-height: calc(3.2em + 2rem); }
-  .compare {
-    background: var(--paper);
-    border-left: 3px solid var(--net);
-    border-radius: var(--radius-link);
-    padding: var(--space-3);
-  }
-  .compare :global(strong) { color: var(--net); }
   .employer:empty { min-height: 3em; }
   .employer[hidden] { display: none; }
-  .brackets table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .brackets th, .brackets :global(td) {
-    padding: var(--space-2) var(--space-1);
-    border-bottom: 1px solid var(--line);
-    text-align: right;
-  }
-  .brackets th:first-child, .brackets :global(td:first-child) {
-    text-align: left;
-  }
-  .brackets :global(tr:last-child td) { border: none; }
-  th { font-weight: 500; }
-  .actions, #copy-link {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-  #copy-link { justify-content: center; }
-  .toast {
-    color: var(--net);
-    font-size: var(--fs-sm);
-    font-weight: 500;
-  }
 
-  /* Mobile peek bar */
-  .peek {
-    position: fixed;
-    inset: auto 0 0 0;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.7rem clamp(1rem, 4vw, 2rem) calc(0.7rem + env(safe-area-inset-bottom));
-    background: light-dark(var(--surface), var(--hover));
-    border-top: 2px solid var(--field-border);
-    box-shadow: 0 -8px 24px #0004;
-    transition: translate 0.2s ease;
+  .next-tool {
+    margin-top: var(--space-4);
+    text-align: center;
+    text-wrap: balance;
   }
-  .peek[hidden] {
-    display: none;
-  }
-  .peek.is-off {
-    translate: 0 calc(100% + 3rem);
-  }
-  /* Keep fields reached by Tab from sliding under the pinned bar. */
-  @media (max-width: 52rem) {
-    :global(html) {
-      scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
-    }
-  }
-  @media (min-width: 52.01rem) {
-    .peek {
-      display: none;
-    }
-  }
-  .peek-figures {
-    container-type: inline-size;
-    flex: 1;
-    display: grid;
-    min-width: 0;
-  }
-  .peek-label {
-    font-size: var(--fs-sm);
-    color: var(--muted);
-  }
-  .peek-value {
-    font-size: min(var(--fs-md), 11cqi);
-    font-weight: 700;
-    color: var(--net);
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-  .peek-more {
-    flex: none;
-    padding-inline: var(--space-2);
+  .next-tool a {
+    color: var(--si);
+    font-weight: 500;
   }
 
   .content {
