@@ -12,7 +12,7 @@ const { result: r, caption } = Astro.props;
 const deps = r.dependentDeduction > 0;
 ---
 
-<div class="table-wrap">
+<div class="table-wrap example">
   <table>
     <caption>{caption}</caption>
     <tbody>
@@ -22,9 +22,9 @@ const deps = r.dependentDeduction > 0;
           <tr><th scope="row">Trừ tiền làm thêm giờ (miễn thuế)</th><td class="num">−{formatVnd(r.taxExemptIncome)}</td></tr>
         )
       }
-      <tr><th scope="row">BHXH {formatBp(EMPLOYEE_RATES_BP.socialInsurance)}</th><td class="num">−{formatVnd(r.employeeInsurance.socialInsurance)}</td></tr>
-      <tr><th scope="row">BHYT {formatBp(EMPLOYEE_RATES_BP.healthInsurance)}</th><td class="num">−{formatVnd(r.employeeInsurance.healthInsurance)}</td></tr>
-      <tr><th scope="row">BHTN {formatBp(EMPLOYEE_RATES_BP.unemploymentInsurance)}</th><td class="num">−{formatVnd(r.employeeInsurance.unemploymentInsurance)}</td></tr>
+      <tr><th scope="row">BHXH {formatBp(EMPLOYEE_RATES_BP.socialInsurance)}</th><td class="num insurance">−{formatVnd(r.employeeInsurance.socialInsurance)}</td></tr>
+      <tr><th scope="row">BHYT {formatBp(EMPLOYEE_RATES_BP.healthInsurance)}</th><td class="num insurance">−{formatVnd(r.employeeInsurance.healthInsurance)}</td></tr>
+      <tr><th scope="row">BHTN {formatBp(EMPLOYEE_RATES_BP.unemploymentInsurance)}</th><td class="num insurance">−{formatVnd(r.employeeInsurance.unemploymentInsurance)}</td></tr>
       <tr><th scope="row">Giảm trừ bản thân</th><td class="num">−{formatVnd(r.personalDeduction)}</td></tr>
       {deps && <tr><th scope="row">Giảm trừ người phụ thuộc</th><td class="num">−{formatVnd(r.dependentDeduction)}</td></tr>}
       <tr><th scope="row">Thu nhập tính thuế</th><td class="num">{formatVnd(r.taxableIncome)}</td></tr>
@@ -36,8 +36,21 @@ const deps = r.dependentDeduction > 0;
           </tr>
         ))
       }
-      <tr><th scope="row">Thuế TNCN</th><td class="num">{formatVnd(r.incomeTax)}</td></tr>
+      <tr><th scope="row">Thuế TNCN</th><td class="num tax">{formatVnd(r.incomeTax)}</td></tr>
       <tr class="total"><th scope="row">Lương net (gross − bảo hiểm − thuế)</th><td class="num">{formatVnd(r.net)}</td></tr>
     </tbody>
   </table>
 </div>
+
+<style>
+  .example { box-shadow: var(--shadow-panel); }
+  .num { font-variant-numeric: tabular-nums; }
+  .insurance { color: var(--si); }
+  .tax { color: var(--tax); }
+  tr.total > * {
+    border-top: 2px dashed var(--line);
+    font-weight: 700;
+    color: var(--net);
+  }
+  .total .num { font-size: var(--fs-md); }
+</style>

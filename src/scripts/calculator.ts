@@ -71,32 +71,69 @@ function row(label: string, value: string, opts: { swatch?: string; cls?: string
   breakdown.append(dt, dd);
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let displayed: number | undefined;
+let target: number | undefined;
+let frame = 0;
+
+function showValue(value: number) {
+  displayed = value;
+  headline.textContent = peekValue.textContent = formatVnd(value);
+}
+
+// Both displays share one timeline. A change event after input may repeat the target.
+function countTo(value: number) {
+  if (target === value) return;
+  cancelAnimationFrame(frame);
+  target = value;
+  const from = displayed;
+  if (from === undefined || from === value || reducedMotion.matches) {
+    showValue(value);
+    return;
+  }
+
+  const start = performance.now();
+  const tick = (now: number) => {
+    const t = Math.max(0, (now - start) / 350);
+    if (t >= 1) {
+      showValue(value);
+      return;
+    }
+    showValue(Math.round(value + (from - value) * (1 - t) ** 3));
+    frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches && target !== undefined) {
+    cancelAnimationFrame(frame);
+    showValue(target);
+  }
+});
+
 function render(r: SalaryResult, m: Mode, deps: number) {
   headlineLabel.textContent = m === 'g2n' ? 'Lương net mỗi tháng' : 'Lương gross cần thỏa thuận';
-  headline.textContent = formatVnd(m === 'g2n' ? r.net : r.gross);
-  headline.style.color = m === 'g2n' ? 'var(--net)' : 'var(--ink)';
   peekLabel.textContent = m === 'g2n' ? 'Lương net' : 'Lương gross cần';
-  peekValue.textContent = headline.textContent;
-  peekValue.style.color = headline.style.color;
+  headline.style.color = peekValue.style.color = m === 'g2n' ? 'var(--net)' : 'var(--ink)';
+  countTo(m === 'g2n' ? r.net : r.gross);
 
   const ins = r.employeeInsurance;
-  const parts: Record<string, number> = {
-    net: r.net,
-    si: ins.socialInsurance,
-    hi: ins.healthInsurance,
-    ui: ins.unemploymentInsurance,
-    tax: r.incomeTax,
-  };
-  for (const seg of split.querySelectorAll<HTMLElement>('[data-seg]')) {
-    const v = parts[seg.dataset.seg!] ?? 0;
-    seg.style.flexBasis = r.gross > 0 ? `${(v / r.gross) * 100}%` : '0';
+  const parts = { net: r.net, si: ins.total, tax: r.incomeTax };
+  // Stack cumulative widths so the boundaries move without reflow.
+  let cumulative = 0;
+  for (const [key, value] of Object.entries(parts)) {
+    const segment = split.querySelector<HTMLElement>(`[data-seg="${key}"]`)!;
+    cumulative += value;
+    segment.style.transform = `scaleX(${r.gross > 0 ? cumulative / r.gross : 0})`;
+    $(`legend-${key}`).textContent = formatVnd(value);
   }
 
   breakdown.replaceChildren();
   row('Lương gross', formatVnd(r.gross), { cls: m === 'n2g' ? 'total' : undefined });
   row(`BHXH (8%)`, `− ${formatVnd(ins.socialInsurance)}`, { swatch: '--si' });
-  row(`BHYT (1,5%)`, `− ${formatVnd(ins.healthInsurance)}`, { swatch: '--hi' });
-  row(`BHTN (1%)`, `− ${formatVnd(ins.unemploymentInsurance)}`, { swatch: '--ui' });
+  row(`BHYT (1,5%)`, `− ${formatVnd(ins.healthInsurance)}`, { swatch: '--si' });
+  row(`BHTN (1%)`, `− ${formatVnd(ins.unemploymentInsurance)}`, { swatch: '--si' });
   if (r.taxExemptIncome > 0) row('Tiền làm thêm giờ (miễn thuế)', formatVnd(r.taxExemptIncome), { cls: 'sub' });
   row('Giảm trừ bản thân', formatVnd(r.personalDeduction), { cls: 'sub' });
   if (deps > 0) row(`Giảm trừ ${deps} người phụ thuộc`, formatVnd(r.dependentDeduction), { cls: 'sub' });
@@ -138,6 +175,7 @@ function render(r: SalaryResult, m: Mode, deps: number) {
     );
   }
 
+  employer.hidden = r.employerInsurance.total === 0;
   employer.textContent =
     r.employerInsurance.total > 0
       ? `Doanh nghiệp đóng thêm ${formatVnd(r.employerInsurance.total)} bảo hiểm (21,5%). Tổng chi phí cho vị trí này: ${formatVnd(r.employerCost)}.`
@@ -216,6 +254,8 @@ function update(speak = true) {
     amount.removeAttribute('aria-invalid');
     if (speak) announce(summary(r, m));
   } catch {
+    cancelAnimationFrame(frame);
+    displayed = target = undefined;
     headline.textContent = peekValue.textContent = 'Kiểm tra lại số liệu';
     amount.setAttribute('aria-invalid', 'true');
     if (speak) announce('Kiểm tra lại số liệu');
@@ -260,12 +300,13 @@ function setupPeek() {
   };
   setOff(true);
   peek.hidden = false;
-  new IntersectionObserver(([entry]) => {
-    setOff(entry.isIntersecting || entry.boundingClientRect.top < 0);
+  // Include the page above the viewport so jumping straight to the footer
+  // also crosses the observer boundary, even if the headline was skipped.
+  new IntersectionObserver(([entry]) => setOff(entry.isIntersecting), {
+    rootMargin: `${document.documentElement.scrollHeight}px 0px 0px`,
   }).observe(headline);
   $('peek-more').addEventListener('click', () => {
-    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    $('result-heading').closest('section')!.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    $('result-heading').closest('section')!.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
     $('headline-block').focus({ preventScroll: true });
   });
 }

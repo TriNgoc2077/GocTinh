@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc Tính · Phiếu lương và ba phương án logo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(1180px,92%);background:#101D28;color:#F1F6F5;font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.sizes,.sample,.bar{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:28px 0}
+nav{display:flex;gap:16px}
+a,p,small,label,.sizes,.colors{color:#B3C3CB}
+a{display:flex;align-items:center;min-height:44px;text-decoration:none;border-radius:8px;transition:background .16s,color .16s}
+a:hover{color:white;background:#284252}
+:focus-visible{outline:3px solid #D8EAE8;outline-offset:3px}
+section,footer,.options,.legend,.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+section{grid-template-columns:1fr 2fr;background:#192C39;border-radius:20px;box-shadow:0 12px 32px #0002;gap:0}
+aside,.result{padding:clamp(20px,4vw,48px)}
+aside{border-right:2px dashed #354C5B;align-self:center}
+.result{position:relative;overflow:hidden}
+.waves{position:absolute;right:-52px;top:-74px;opacity:.26;pointer-events:none}
+h1,h3,p{margin:0}
+h1,h3{font-size:18px}
+h2{margin:48px 0 18px}
+strong{display:block;font-size:clamp(30px,5vw,56px);line-height:1.4;letter-spacing:-.04em;position:relative}
+input,button{font:inherit;font-weight:600;border-radius:10px;min-height:48px;width:100%}
+input{background:#101D28;border:1px solid #728A98;padding:0 14px;color:white;margin:8px 0 16px}
+button{color:#101D28;background:#D8EAE8;border:none;cursor:pointer;transition:background .16s}
+button:hover{background:white}
+.net{color:#69E3AF}.bh{color:#80BFFF}.tax{color:#FF8296}
+.bar{height:14px;border-radius:5px;overflow:hidden;gap:3px;margin:24px 0 16px}
+.bar i{height:100%;background:currentColor;transition:flex-grow .32s}
+.legend{gap:8px;font-size:14px}
+b{display:block;font-size:16px}
+article p{font-size:15px;margin:8px 0 16px;min-height:4.8em}
+.sample{padding:22px 4px;justify-content:space-evenly;background:#192C39;border-radius:14px 14px 0 0;flex-wrap:wrap}
+.light{background:#F1F6F5;color:#101D28;border-radius:0 0 14px 14px}
+.light .sizes{color:#354C5B}
+.sizes{margin-top:16px;font-size:14px}
+.colors{grid-template-columns:repeat(10,1fr);font-size:14px;gap:12px}
+.colors i{display:block;height:52px;border:1px solid #ffffff30;border-radius:8px;margin-bottom:8px}
+footer{border-top:1px solid #354C5B;margin:56px 0;padding-top:32px;grid-template-columns:1fr 1.6fr 1fr}
+footer a{padding:0 8px;gap:12px}
+footer a:before{content:"›";font-size:22px;transition:transform .16s}
+footer a:hover:before{transform:translateX(3px)}
+@keyframes flash{from{color:white}}
+.flash{animation:flash .2s}
+@media(max-width:70rem){.options{grid-template-columns:1fr 1fr}.colors{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:52rem){section,footer,.options{grid-template-columns:1fr}aside{border-right:none;border-bottom:2px dashed #354C5B}article p{min-height:0}.colors{grid-template-columns:repeat(3,1fr)}header{flex-wrap:wrap}.waves{opacity:.12}.legend{grid-template-columns:1fr}.legend div{display:flex;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;animation:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mark-a">
+    <rect width="16" height="16" rx="4" fill="#101D28"/>
+    <path fill="#69E3AF" d="M15 4V1H8a7 7 0 1 0 7 7V7H8v3h3.46A4 4 0 1 1 8 4Z"/>
+<path fill="#80BFFF" d="M12 4V1l3 3Z"/><path fill="#101D28" d="M12 1h3v3Z"/>
+  </g><g id="mark-b">
+    <rect width="16" height="16" rx="4" fill="#101D28"/>
+    <path fill="#FF8296" d="M2 5 11 1v5H2Z"/>
+<path fill="#80BFFF" d="m1 6 13-3v5H1Z"/>
+<path fill="#69E3AF" d="M1 6h13q1 0 1 1v7q0 1-1 1H3q-2 0-2-2Z"/>
+<path fill="#101D28" d="M16 8H12a2.5 2.5 0 0 0 0 5h4Z"/><circle fill="#69E3AF" cx="12" cy="10.5" r="1"/>
+  </g><g id="mark-c">
+    <rect width="16" height="16" rx="4" fill="#101D28"/>
+    <circle fill="#80BFFF" cx="4" cy="4" r="3"/>
+<circle fill="#FF8296" cx="12" cy="12" r="3"/>
+<path stroke="#69E3AF" stroke-width="3" stroke-linecap="round" d="M3 14 13 2"/>
+  </g></defs></svg>
+<header><span aria-label="Góc Tính"><svg aria-hidden="true" width="171.0" height="36" viewBox="0 0 76 16"><use href="#mark-a"/><text x="20" y="12" fill="currentColor" font-weight="700" font-size="12">Góc Tính</text></svg></span><nav><a href="#logo">Logo</a><a href="#mau">Bảng màu</a></nav></header>
+<main>
+<section>
+<aside>
+<label for="gross">Lương gross mẫu (đ/tháng)</label>
+<input id="gross" readonly value="30.000.000">
+<button type="button">Thử mức 20 triệu</button>
+</aside>
+<div class="result">
+<svg class="waves" width="240" height="240" viewBox="-120 -120 240 240" fill="none" stroke="#69E3AF" stroke-width=".65" aria-hidden="true"><ellipse rx="113" ry="51" transform="rotate(0)"/><ellipse rx="113" ry="51" transform="rotate(5)"/><ellipse rx="113" ry="51" transform="rotate(10)"/><ellipse rx="113" ry="51" transform="rotate(15)"/><ellipse rx="113" ry="51" transform="rotate(20)"/><ellipse rx="113" ry="51" transform="rotate(25)"/><ellipse rx="113" ry="51" transform="rotate(30)"/><ellipse rx="113" ry="51" transform="rotate(35)"/><ellipse rx="113" ry="51" transform="rotate(40)"/><ellipse rx="113" ry="51" transform="rotate(45)"/><ellipse rx="113" ry="51" transform="rotate(50)"/><ellipse rx="113" ry="51" transform="rotate(55)"/><ellipse rx="113" ry="51" transform="rotate(60)"/><ellipse rx="113" ry="51" transform="rotate(65)"/><ellipse rx="113" ry="51" transform="rotate(70)"/><ellipse rx="113" ry="51" transform="rotate(75)"/><ellipse rx="113" ry="51" transform="rotate(80)"/><ellipse rx="113" ry="51" transform="rotate(85)"/><ellipse rx="113" ry="51" transform="rotate(90)"/><ellipse rx="113" ry="51" transform="rotate(95)"/><ellipse rx="113" ry="51" transform="rotate(100)"/><ellipse rx="113" ry="51" transform="rotate(105)"/><ellipse rx="113" ry="51" transform="rotate(110)"/><ellipse rx="113" ry="51" transform="rotate(115)"/><ellipse rx="113" ry="51" transform="rotate(120)"/><ellipse rx="113" ry="51" transform="rotate(125)"/><ellipse rx="113" ry="51" transform="rotate(130)"/><ellipse rx="113" ry="51" transform="rotate(135)"/><ellipse rx="113" ry="51" transform="rotate(140)"/><ellipse rx="113" ry="51" transform="rotate(145)"/><ellipse rx="113" ry="51" transform="rotate(150)"/><ellipse rx="113" ry="51" transform="rotate(155)"/><ellipse rx="113" ry="51" transform="rotate(160)"/><ellipse rx="113" ry="51" transform="rotate(165)"/><ellipse rx="113" ry="51" transform="rotate(170)"/><ellipse rx="113" ry="51" transform="rotate(175)"/></svg>
+<h1>Lương net</h1>
+<strong class="net" aria-live="polite">26.215.000 đ</strong>
+<div class="bar" aria-hidden="true"><i class="net" style="flex-grow:26215"></i><i class="bh" style="flex-grow:3150"></i><i class="tax" style="flex-grow:635"></i></div>
+<div class="legend">
+<div>Thực nhận<b class="net">26.215.000 đ</b></div>
+<div>Bảo hiểm<b class="bh">3.150.000 đ</b></div>
+<div>Thuế TNCN<b class="tax">635.000 đ</b></div>
+</div></div>
+</section>
+<h2 id="logo">Ba phương án logo</h2>
+<div class="options"><article><h3>A · Gấp góc</h3><p>Chữ G khép bằng một góc vuông, phía trên gấp lại như mép phiếu lương.</p><div class="sample"><svg aria-hidden="true" width="128" height="128" viewBox="0 0 16 16"><use href="#mark-a"/></svg><div><svg aria-hidden="true" width="152.0" height="32" viewBox="0 0 76 16"><use href="#mark-a"/><text x="20" y="12" fill="currentColor" font-weight="700" font-size="12">Góc Tính</text></svg><div class="sizes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><use href="#mark-a"/></svg> 16px <svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><use href="#mark-a"/></svg> 32px</div></div></div><div class="sample light"><svg aria-hidden="true" width="128" height="128" viewBox="0 0 16 16"><use href="#mark-a"/></svg><div><svg aria-hidden="true" width="152.0" height="32" viewBox="0 0 76 16"><use href="#mark-a"/><text x="20" y="12" fill="currentColor" font-weight="700" font-size="12">Góc Tính</text></svg><div class="sizes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><use href="#mark-a"/></svg> 16px <svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><use href="#mark-a"/></svg> 32px</div></div></div></article>
+<article><h3>B · Ví lương</h3><p>Ba ngăn tiền xếp lệch, khóa ví tròn nằm ngay trên phần thực nhận.</p><div class="sample"><svg aria-hidden="true" width="128" height="128" viewBox="0 0 16 16"><use href="#mark-b"/></svg><div><svg aria-hidden="true" width="152.0" height="32" viewBox="0 0 76 16"><use href="#mark-b"/><text x="20" y="12" fill="currentColor" font-weight="700" font-size="12">Góc Tính</text></svg><div class="sizes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><use href="#mark-b"/></svg> 16px <svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><use href="#mark-b"/></svg> 32px</div></div></div><div class="sample light"><svg aria-hidden="true" width="128" height="128" viewBox="0 0 16 16"><use href="#mark-b"/></svg><div><svg aria-hidden="true" width="152.0" height="32" viewBox="0 0 76 16"><use href="#mark-b"/><text x="20" y="12" fill="currentColor" font-weight="700" font-size="12">Góc Tính</text></svg><div class="sizes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><use href="#mark-b"/></svg> 16px <svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><use href="#mark-b"/></svg> 32px</div></div></div></article>
+<article><h3>C · Chia phần</h3><p>Dấu phần trăm tách thành ba nét, mỗi nét ứng với một khoản trên phiếu lương.</p><div class="sample"><svg aria-hidden="true" width="128" height="128" viewBox="0 0 16 16"><use href="#mark-c"/></svg><div><svg aria-hidden="true" width="152.0" height="32" viewBox="0 0 76 16"><use href="#mark-c"/><text x="20" y="12" fill="currentColor" font-weight="700" font-size="12">Góc Tính</text></svg><div class="sizes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><use href="#mark-c"/></svg> 16px <svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><use href="#mark-c"/></svg> 32px</div></div></div><div class="sample light"><svg aria-hidden="true" width="128" height="128" viewBox="0 0 16 16"><use href="#mark-c"/></svg><div><svg aria-hidden="true" width="152.0" height="32" viewBox="0 0 76 16"><use href="#mark-c"/><text x="20" y="12" fill="currentColor" font-weight="700" font-size="12">Góc Tính</text></svg><div class="sizes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><use href="#mark-c"/></svg> 16px <svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16"><use href="#mark-c"/></svg> 32px</div></div></div></article>
+</div>
+<h2 id="mau">Bảng màu</h2>
+<div class="colors"><div><i style="background:#101D28"></i>Nền<br>#101D28</div><div><i style="background:#192C39"></i>Thẻ<br>#192C39</div><div><i style="background:#354C5B"></i>Viền<br>#354C5B</div><div><i style="background:#728A98"></i>Ô nhập<br>#728A98</div><div><i style="background:#F1F6F5"></i>Chữ<br>#F1F6F5</div><div><i style="background:#B3C3CB"></i>Chữ phụ<br>#B3C3CB</div><div><i style="background:#D8EAE8"></i>Nhấn<br>#D8EAE8</div><div><i style="background:#69E3AF"></i>Net<br>#69E3AF</div><div><i style="background:#80BFFF"></i>Bảo hiểm<br>#80BFFF</div><div><i style="background:#FF8296"></i>Thuế<br>#FF8296</div></div>
+</main>
+<footer>
+<div><span aria-label="Góc Tính"><svg aria-hidden="true" width="171.0" height="36" viewBox="0 0 76 16"><use href="#mark-a"/><text x="20" y="12" fill="currentColor" font-weight="700" font-size="12">Góc Tính</text></svg></span><p>Tính lương và thuế TNCN 2026</p><a href="mailto:lienhe@goctinh.io.vn">lienhe@goctinh.io.vn</a></div>
+<div><h3>Hướng dẫn</h3><a href="https://goctinh.io.vn/thue-tncn-2026-tinh-nhu-the-nao/">Thuế TNCN 2026 tính như thế nào</a>
+<a href="https://goctinh.io.vn/bieu-thue-tncn-2026/">Biểu thuế TNCN 5 bậc 2026</a>
+<a href="https://goctinh.io.vn/giam-tru-gia-canh-2026/">Giảm trừ gia cảnh 2026</a>
+<a href="https://goctinh.io.vn/luong-bao-nhieu-phai-dong-thue-tncn/">Lương bao nhiêu thì phải đóng thuế</a>
+<a href="https://goctinh.io.vn/tien-tang-ca-co-tinh-thue-tncn/">Tiền tăng ca có tính thuế không</a></div>
+<div><h3>Về Góc Tính</h3><a href="https://goctinh.io.vn/gioi-thieu/">Giới thiệu</a>
+<a href="https://goctinh.io.vn/chinh-sach-bao-mat/">Chính sách bảo mật</a></div>
+</footer>
+<script>
+const button=document.querySelector('button'), gross=document.querySelector('input'), net=document.querySelector('strong')
+const money=n=>n.toLocaleString('vi-VN')
+button.onclick=()=>{
+  const lower=gross.value==='30.000.000'
+  gross.value=money(lower?20000000:30000000)
+  button.textContent=lower?'Thử mức 30 triệu':'Thử mức 20 triệu'
+  const amounts=lower?[17780,2100,120]:[26215,3150,635]
+  document.querySelectorAll('.bar i').forEach((el,i)=>el.style.flexGrow=amounts[i])
+  document.querySelectorAll('b').forEach((el,i)=>el.textContent=money(amounts[i]*1000)+' đ')
+  net.textContent=money(amounts[0]*1000)+' đ'
+  net.classList.add('flash')
+}
+net.onanimationend=()=>net.classList.remove('flash')
+</script>
+</html>

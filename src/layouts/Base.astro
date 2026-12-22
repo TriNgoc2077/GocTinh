@@ -33,6 +33,19 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f5f1" />
+    <meta name="theme-color" content="#101d28" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').media = theme === 'light' ? 'all' : 'not all';
+        }
+      } catch {
+        // Storage may be disabled. Keep the system preference.
+      }
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -53,7 +66,6 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f2f5f1" />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
   <body>

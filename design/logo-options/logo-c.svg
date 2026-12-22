@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 16" role="img" aria-label="Góc Tính">
+  <view id="icon" viewBox="0 0 16 16"/>
+  <style>text{fill:#101D28} @media(prefers-color-scheme:dark){text{fill:#F1F6F5}}</style>
+  <g id="mark-c">
+    <rect width="16" height="16" rx="4" fill="#101D28"/>
+    <circle fill="#80BFFF" cx="4" cy="4" r="3"/>
+<circle fill="#FF8296" cx="12" cy="12" r="3"/>
+<path stroke="#69E3AF" stroke-width="3" stroke-linecap="round" d="M3 14 13 2"/>
+  </g>
+  <text x="20" y="12" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12">Góc Tính</text>
+</svg>

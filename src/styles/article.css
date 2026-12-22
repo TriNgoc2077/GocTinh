@@ -1,0 +1,161 @@
+/* Shared by the guide layout, home page article and 404. */
+.reading {
+  /* Match 70ch in Be Vietnam Pro without shifting when the font loads. */
+  max-width: 47.32em;
+  margin-inline: auto;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.reading.article {
+  width: calc(100% - 2 * clamp(1rem, 4vw, 2rem));
+  margin-top: clamp(var(--space-4), 4vw, var(--space-6));
+}
+.reading h1 {
+  font-size: clamp(1.75rem, 4vw, var(--fs-xl));
+  text-wrap: balance;
+}
+.reading h2 { text-wrap: pretty; }
+.reading .answer {
+  font-size: clamp(1.0625rem, 2vw, var(--fs-md));
+  line-height: 1.6;
+}
+.reading :is(.source, .disclaimer) {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.reading :is(.prose, section) :is(ul, ol) {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: var(--space-2);
+}
+.reading a {
+  color: var(--si);
+  text-decoration-thickness: 1px;
+}
+.reading a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+.reading .cta {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-field);
+  background: var(--accent);
+  color: var(--paper);
+  text-decoration: none;
+  text-align: center;
+  font-size: var(--fs-base);
+  font-weight: 700;
+}
+.reading .cta:is(:hover, :focus-visible) {
+  background: var(--ink);
+  text-decoration-line: underline;
+}
+
+.reading .table-wrap {
+  overflow-x: auto;
+  overflow-wrap: normal;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+.reading table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.5;
+  text-align: left;
+}
+.reading table:has(th:nth-child(4)) { min-width: 36rem; }
+.reading :is(caption, th, td) {
+  padding: 0.75rem var(--space-3);
+  text-align: left;
+}
+.reading caption {
+  background: var(--hover);
+  font-weight: 500;
+}
+.reading th { font-weight: 400; }
+.reading thead th {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.reading tbody tr {
+  border-top: 1px solid var(--line);
+  transition: background-color var(--duration-hover);
+}
+.reading tbody tr:not(.total):hover { background: var(--hover); }
+.reading .num {
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 30rem) {
+  .reading table { font-size: var(--fs-sm); }
+  .reading :is(caption, th, td) { padding: 0.75rem; }
+}
+
+.reading .faq, .guide-links a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-field);
+}
+.faq summary, .guide-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-field);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--duration-hover);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after, .guide-links a::after {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: var(--space-1);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--duration-hover);
+}
+.faq[open] summary::after { transform: rotate(225deg); }
+.faq p {
+  padding: 0 var(--space-3) var(--space-3);
+  color: var(--muted);
+}
+.faq summary + p { padding-top: var(--space-2); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .faq::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--duration-flash), content-visibility var(--duration-flash) allow-discrete;
+    }
+    .faq[open]::details-content { block-size: auto; }
+  }
+}
+.guide-links {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-3);
+}
+.guide-links li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.reading .guide-links a {
+  height: 100%;
+  text-decoration: none;
+  color: var(--ink);
+}
+.guide-links a::after { transform: rotate(-45deg); }
+.guide-links a:is(:hover, :focus-visible)::after { transform: translateX(3px) rotate(-45deg); }
+:is(.faq summary, .guide-links a):is(:hover, :focus-visible) { background: var(--hover); }

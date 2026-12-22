@@ -1,41 +1,119 @@
 ---
-import { SITE_NAME } from '../lib/guides';
-const isHome = Astro.url.pathname === '/';
+import SiteBrand from './SiteBrand.astro';
+
+const home = Astro.url.pathname === '/';
 ---
 
 <header class="site-header">
-  <a class="brand" href="/" aria-current={isHome ? 'page' : undefined}>
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-      <clipPath id="brand-clip"><rect width="32" height="32" rx="7"></rect></clipPath>
-      <g clip-path="url(#brand-clip)">
-        <rect width="32" height="32" fill="var(--tax)"></rect>
-        <rect width="27" height="27" fill="var(--si)"></rect>
-        <rect width="21" height="21" fill="var(--net)"></rect>
-      </g>
-    </svg>
-    <span>{SITE_NAME}</span>
-  </a>
+  <SiteBrand />
+  <nav aria-label="Điều hướng chính">
+    <a aria-current={home ? 'page' : undefined} href={home ? '#calculator' : '/#calculator'}>Máy tính</a>
+    <a href="#huong-dan">Hướng dẫn</a>
+    <button type="button" id="theme-toggle" aria-label="Giao diện tối" disabled>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </g>
+        <path class="moon" d="M21 13.5A9 9 0 1 1 10.5 3a8 8 0 0 0 10.5 10.5Z" />
+      </svg>
+    </button>
+  </nav>
 </header>
+
+<script is:inline>
+  {
+    const button = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+    const sync = () => button.setAttribute('aria-pressed', String(isDark()));
+    sync();
+    button.disabled = false;
+    system.addEventListener('change', sync);
+    const lightMeta = document.querySelector('meta[name="theme-color"]');
+    const applyTheme = (theme) => {
+      if (theme === 'light' || theme === 'dark') {
+        root.dataset.theme = theme;
+        lightMeta.media = theme === 'light' ? 'all' : 'not all';
+      } else {
+        delete root.dataset.theme;
+        lightMeta.media = '(prefers-color-scheme: light)';
+      }
+      sync();
+    };
+    window.addEventListener('storage', (event) => {
+      if ((event.key === 'theme' || event.key === null) && event.storageArea === localStorage) {
+        applyTheme(event.newValue);
+      }
+    });
+    button.addEventListener('click', () => {
+      const theme = isDark() ? 'light' : 'dark';
+      applyTheme(theme);
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {
+        // Keep the selection on this page even when storage is blocked.
+      }
+    });
+  }
+</script>
 
 <style>
   .site-header {
     max-width: 68rem;
     margin: 0 auto;
-    padding: 1rem clamp(1rem, 4vw, 2rem) 0;
-  }
-  .brand {
-    display: inline-flex;
+    padding: clamp(1rem, 3vw, 1.75rem) clamp(1rem, 4vw, 2rem) 0;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem;
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: var(--fs-md);
-    letter-spacing: -0.015em;
+    justify-content: space-between;
+    gap: var(--space-2);
   }
-  .mark {
-    width: 1.75rem;
-    height: 1.75rem;
+  nav {
+    display: flex;
+    gap: var(--space-1);
+  }
+  button {
+    display: grid;
+    place-items: center;
     flex: none;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: var(--radius-link);
+    color: var(--ink);
+    background: transparent;
+  }
+  button:disabled { visibility: hidden; }
+  @media (forced-colors: active) {
+    button { border: 1px solid ButtonText; }
+    button:focus-visible { outline-color: Highlight; }
+  }
+  .sun, .moon {
+    transform-origin: center;
+    transition: opacity var(--duration-hover), transform var(--duration-hover);
+  }
+  [aria-pressed='false'] .sun,
+  [aria-pressed='true'] .moon {
+    opacity: 0;
+    transform: rotate(-30deg) scale(0.65);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: clamp(0.5rem, 2vw, 1rem);
+    border-radius: var(--radius-link);
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: clamp(var(--fs-sm), 2vw, var(--fs-base));
+  }
+  a[aria-current] { color: var(--ink); }
+  :is(a, button):is(:hover, :focus-visible) {
+    color: var(--ink);
+    background: var(--hover);
   }
 </style>

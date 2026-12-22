@@ -19,7 +19,7 @@ export FONTCONFIG_FILE="$tmp/fonts.conf"
 rsvg-convert -w 1200 -h 630 design/og-image.svg -o "$tmp/og.png"
 magick "$tmp/og.png" -strip -quality 92 public/og-image.png
 
-rsvg-convert -w 180 -h 180 -b '#f2f5f1' public/favicon.svg -o public/apple-touch-icon.png
+rsvg-convert -w 180 -h 180 -b '#101D28' public/favicon.svg -o public/apple-touch-icon.png
 rsvg-convert -w 192 -h 192 public/favicon.svg -o public/icon-192.png
 rsvg-convert -w 512 -h 512 public/favicon.svg -o public/icon-512.png
 for s in 16 32 48; do rsvg-convert -w $s -h $s public/favicon.svg -o "$tmp/f$s.png"; done

@@ -1,4 +1,5 @@
 ---
+import '../styles/article.css';
 import Base from '../layouts/Base.astro';
 import { GUIDES, SITE_NAME } from '../lib/guides';
 ---
@@ -8,14 +9,24 @@ import { GUIDES, SITE_NAME } from '../lib/guides';
   description="Trang bạn tìm không tồn tại hoặc đã được chuyển đi."
   noindex
 >
-  <main class="article">
+  <main class="reading article">
     <h1>Không tìm thấy trang</h1>
     <p class="answer">
-      Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Bạn có thể quay về <a href="/">máy tính lương Gross ↔ Net</a>
+      Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Bạn có thể quay về <a class="cta" href="/">máy tính lương Gross ↔ Net</a>
       hoặc xem các bài hướng dẫn bên dưới.
     </p>
-    <ul>
+    <ul class="guide-links">
       {GUIDES.map((g) => <li><a href={g.path}>{g.label}</a></li>)}
     </ul>
   </main>
 </Base>
+
+<style>
+  main {
+    padding-top: clamp(3rem, 9vw, 7rem);
+  }
+  p { margin-block: var(--space-4) var(--space-5); }
+  .answer .cta {
+    margin-block: var(--space-3);
+  }
+</style>

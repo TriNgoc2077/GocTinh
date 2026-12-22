@@ -31,10 +31,16 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   (thuế suất 5%–35% trong lời văn, "bỏ mức 15% và 25%", các ví dụ 20 triệu, 150%), nên đổi luật thì phải tìm lại trong `src/pages/`.
   Ngày cập nhật: `UPDATED_TEXT` trong `guides.ts`.
 - `site` lấy từ biến môi trường `SITE_URL` (mặc định `https://example.com`; build trên Cloudflare Pages sẽ báo lỗi nếu thiếu). `trailingSlash: 'always'`: link nội bộ phải có `/` cuối.
-- Thiết kế: font Be Vietnam Pro, màu lấy từ tiền polymer (xanh lá 100k = net, xanh dương 500k = bảo hiểm, đỏ thẫm = thuế).
-  Điểm nhấn duy nhất là con số net và thanh chia lương. Tránh các mẫu thiết kế "trông như AI làm" (xem skill frontend-design).
-- Thương hiệu: tên "Góc Tính" ở `SITE_NAME` (`src/lib/guides.ts`). Logo là ba góc lồng nhau (xanh lá, xanh dương, đỏ thẫm),
-  vẽ giống nhau ở `public/favicon.svg`, `src/components/SiteHeader.astro` và `design/og-image.svg`: đổi logo thì sửa cả ba.
+- CSS được nhúng vào HTML (`build.inlineStylesheets: 'always'` trong `astro.config.mjs`),
+  nên cache `/_astro/*` trong `public/_headers` chỉ còn áp dụng cho font và JS.
+- Thiết kế dùng font Be Vietnam Pro, nền tối mặc định, chuyển sang nền sáng theo hệ điều hành hoặc nút ở đầu trang.
+  Nút lưu lựa chọn vào khóa `theme` trong `localStorage`. Script chặn trong `Base.astro` đặt `data-theme` trên `<html>`
+  trước khi hiển thị để tránh nháy màu. Token dùng chung ở `src/styles/global.css`, CSS bài viết ở `src/styles/article.css`.
+  Ba màu lấy từ tiền polymer vẫn chỉ lương net (xanh lá), bảo hiểm (xanh dương) và thuế (đỏ thẫm), dùng sắc sáng hơn trên nền tối.
+  Hướng thiết kế ở `design/ui-direction.md`.
+- Thương hiệu "Góc Tính" ở `SITE_NAME` (`src/lib/guides.ts`). Logo B "Ví lương" (ba ngăn tiền và khóa ví)
+  vẽ giống nhau ở `public/favicon.svg`, `src/components/SiteBrand.astro` và `design/og-image.svg`. Đổi logo thì sửa cả ba.
+  Các phương án cũ ở `design/logo-options/`.
 - Ảnh: nguồn ảnh OG ở `design/og-image.svg`, favicon ở `public/favicon.svg`. Sửa xong chạy `scripts/render-images.sh`
   để xuất lại PNG/ICO (cần `rsvg-convert` và ImageMagick). Ảnh OG ghi cứng số liệu ví dụ gross 30tr, đổi luật thì vẽ lại.
 - Triển khai: Cloudflare Pages build từ nhánh `main`, các bước ở `docs/deploy-cloudflare.md`. `src/pages/404.astro` là bắt buộc
@@ -82,6 +88,14 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
 - [x] Trang Giới thiệu, Chính sách bảo mật (cần cho AdSense)
 - [x] Email liên hệ công khai `lienhe@goctinh.io.vn` (`CONTACT_EMAIL` trong `src/lib/guides.ts`), nhận thư qua Cloudflare Email Routing
+
+### Làm mới giao diện (21/12/2026) ✅
+- [x] Chốt hướng thiết kế và chọn logo B "Ví lương" trong ba phương án
+- [x] Làm lại đầu trang, nhóm liên kết ở chân trang, thêm nút chuyển sáng/tối và ghi cách lưu lựa chọn trong chính sách bảo mật
+- [x] Làm lại máy tính, bảng kết quả, FAQ và thanh ghim trên điện thoại
+- [x] Cập nhật giao diện năm bài hướng dẫn, trang Giới thiệu, Chính sách bảo mật và 404
+- [x] Thay logo trên site, xuất lại favicon, biểu tượng ứng dụng và ảnh chia sẻ
+- [x] Kiểm tra bản build ở 390 px và đo Lighthouse trên trang chủ, Biểu thuế TNCN 2026 và Giới thiệu
 
 ### Sau khi ra mắt
 - [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic. Trước khi bật: thêm mục Quảng cáo vào chính sách bảo mật (có sẵn ghi chú TODO trong `chinh-sach-bao-mat.astro`)
@@ -140,3 +154,6 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   HTTPS chạy lúc 16:27: trang chủ 200, URL sai 404 có noindex, www → gốc giữ `?luong=`, canonical/sitemap/og:image đúng tên miền.
   Cloudflare bật sẵn Email Obfuscation nên email trên trang được mã hóa trong HTML (cần JavaScript để hiện).
   Buổi sau: gửi thử email, rồi Search Console và Web Analytics.
+- **21/12/2026:** Làm mới giao diện máy tính và các trang bài viết, nhóm lại liên kết ở chân trang, thêm nút sáng/tối và thay logo
+  "Ví lương". Nhúng CSS vào HTML và giữ ổn định chiều rộng bài viết khi tải font. Lighthouse 100/100/100/100 trên cả 3 trang, cả
+  điện thoại lẫn máy tính. Đã commit 22/12, chưa push.

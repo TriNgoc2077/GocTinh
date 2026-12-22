@@ -20,5 +20,7 @@ export default defineConfig({
   // Pages are built as folders (/bieu-thue-tncn-2026/), so canonical URLs, the sitemap
   // and internal links all end with a slash.
   trailingSlash: 'always',
+  // Keep the small stylesheets off the critical request chain on mobile.
+  build: { inlineStylesheets: 'always' },
   integrations: [sitemap()],
 });

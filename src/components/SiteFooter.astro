@@ -1,66 +1,110 @@
 ---
-import { GUIDES, INFO_PAGES } from '../lib/guides';
+import SiteBrand from './SiteBrand.astro';
+import { CONTACT_EMAIL, GUIDES, INFO_PAGES, SITE_NAME } from '../lib/guides';
+
 const here = Astro.url.pathname;
+const groups = [
+  {
+    id: 'huong-dan',
+    title: 'Hướng dẫn thuế TNCN 2026',
+    links: [{ path: '/', label: 'Máy tính lương Gross ↔ Net' }, ...GUIDES],
+  },
+  { id: 'footer-info', title: `Về ${SITE_NAME}`, links: INFO_PAGES },
+];
 ---
 
 <footer class="site-footer">
-  <nav aria-labelledby="footer-guides">
-    <h2 id="footer-guides">Hướng dẫn thuế TNCN 2026</h2>
-    <ul>
-      <li><a href="/" aria-current={here === '/' ? 'page' : undefined}>Máy tính lương Gross ↔ Net</a></li>
-      {
-        GUIDES.map((g) => (
-          <li>
-            <a href={g.path} aria-current={here === g.path ? 'page' : undefined}>{g.label}</a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-  <nav aria-label="Thông tin trang" class="info">
-    {
-      INFO_PAGES.map((g) => (
-        <a href={g.path} aria-current={here === g.path ? 'page' : undefined}>{g.label}</a>
-      ))
-    }
-  </nav>
+  <div>
+    <SiteBrand />
+    <p class="description">Tính lương và thuế TNCN 2026</p>
+    {CONTACT_EMAIL && <a class="row" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
+  </div>
+  {
+    groups.map(({ id, title, links }) => (
+      <nav aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        <ul>
+          {links.map(({ path, label }) => (
+            <li>
+              <a class="row" href={path} aria-current={here === path ? 'page' : undefined}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))
+  }
   <p class="note">Công cụ miễn phí, mọi phép tính chạy trên trình duyệt của bạn. Số liệu theo Luật 109/2025/QH15.</p>
 </footer>
 
 <style>
   .site-footer {
     max-width: 68rem;
-    margin: 4rem auto 0;
-    padding: 2rem clamp(1rem, 4vw, 2rem) 3rem;
+    margin: var(--space-6) auto 0;
+    padding: var(--space-5) clamp(1rem, 4vw, 2rem) var(--space-6);
     border-top: 1px solid var(--line);
     display: grid;
-    gap: 1.25rem;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: var(--space-4);
+    color: var(--muted);
+  }
+  @media (max-width: 52rem) {
+    .site-footer {
+      grid-template-columns: 1fr;
+    }
+    /* A jump to the page end can skip the calculator's intersection observer. */
+    :global(body:has(#peek)) .site-footer {
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+  }
+  .description {
+    margin-block: var(--space-2);
   }
   h2 {
-    font-size: var(--fs-base);
-    margin-bottom: 0.75rem;
+    color: var(--ink);
+    font-size: 1.125rem;
+    padding-block: var(--space-2);
   }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: 0.5rem 2rem;
   }
-  a[aria-current='page'] {
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .info {
+  .row {
+    overflow-wrap: anywhere;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    font-size: var(--fs-sm);
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 44px;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-link);
+    text-decoration: none;
+    color: inherit;
+  }
+  .row::before {
+    content: '';
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    transition: translate var(--duration-hover);
+  }
+  .row[aria-current='page'] {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .row:is(:hover, :focus-visible) {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .row:is(:hover, :focus-visible)::before {
+    translate: 3px;
   }
   .note {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-4);
     font-size: var(--fs-sm);
-    color: var(--muted);
   }
 </style>
