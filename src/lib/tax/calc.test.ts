@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compareWithOldLaw, grossToNet, netToGross, progressiveTax, quickTaxTable, taxFreeGrossLimit } from './calc';
+import { employerTotalBp } from './rules';
 
 const H1_2026 = { year: 2026, month: 3 };
 const H2_2026 = { year: 2026, month: 9 };
@@ -122,6 +123,21 @@ describe('grossToNet — rules', () => {
     const r = grossToNet({ gross: 20_000_000, dependents: 0, region: 1, period: H1_2026 });
     expect(r.employerInsurance.total).toBe(4_300_000);
     expect(r.employerCost).toBe(24_300_000);
+  });
+
+  // NĐ 424/2026/NĐ-CP: TNLĐ-BNN is 0.3% from 01/02/2027 to 31/12/2027.
+  it.each([
+    [2027, 1, 2150, 4_300_000],
+    [2027, 2, 2130, 4_260_000],
+    [2027, 12, 2130, 4_260_000],
+    [2028, 1, 2150, 4_300_000],
+  ])('employer insurance in %i-%i is %i bp = %i', (year, month, bp, total) => {
+    const period = { year, month };
+    const r = grossToNet({ gross: 20_000_000, dependents: 0, region: 1, period });
+    expect(employerTotalBp(period)).toBe(bp);
+    expect(r.employerInsurance.total).toBe(total);
+    expect(r.employerCost).toBe(20_000_000 + total);
+    expect(r.employeeInsurance.total).toBe(2_100_000);
   });
 
   it('rejects invalid input', () => {

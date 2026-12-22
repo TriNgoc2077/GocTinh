@@ -23,7 +23,7 @@ import { CONTACT_EMAIL, GUIDES, SETTLEMENT_PATH, SITE_NAME, UPDATED_TEXT } from 
       <a href={SETTLEMENT_PATH}>Tính quyết toán thuế TNCN cả năm 2026</a>: được hoàn hay nộp thêm, tự làm hay ủy quyền được.
     </li>
     <li>
-      Hướng dẫn quy định mới:{' '}
+      Hướng dẫn:{' '}
       {GUIDES.map((g, i) => (
         <>
           <a href={g.path}>{g.label}</a>{i < GUIDES.length - 1 ? ', ' : '.'}
@@ -41,10 +41,10 @@ import { CONTACT_EMAIL, GUIDES, SETTLEMENT_PATH, SITE_NAME, UPDATED_TEXT } from 
     </li>
     <li>
       <strong>Kiểm tra:</strong> đối chiếu luật và nghị định với Công báo, kết quả với ví dụ tính tay. Riêng máy tính lương còn
-      đối chiếu với công cụ khác.
+      đối chiếu với công cụ khác. Mức doanh nghiệp đóng từ 01/02/2027 (Nghị định 424/2026) hiện lấy theo Báo Chính phủ.
     </li>
     <li>
-      <strong>Cập nhật:</strong> khi có văn bản mới. Các bài hướng dẫn được rà soát lần gần nhất ngày {UPDATED_TEXT}.
+      <strong>Cập nhật:</strong> khi có văn bản mới. Các bài hướng dẫn được cập nhật lần gần nhất ngày {UPDATED_TEXT}.
     </li>
   </ul>
 

@@ -3,9 +3,10 @@ import Article from '../layouts/Article.astro';
 import WorkedExample from '../components/WorkedExample.astro';
 import { grossToNet } from '../lib/tax/calc';
 import { formatMillions, formatVnd } from '../lib/format';
-import { calcLink } from '../lib/guides';
+import { calcLink, EXAMPLE_PERIOD } from '../lib/guides';
+import { toPeriod } from '../lib/salary-period';
 
-const period = { year: 2026, month: 7 };
+const period = toPeriod(EXAMPLE_PERIOD);
 const gross = 30_000_000;
 const ot = 6_000_000;
 // Overtime is not part of the insurance salary, so both cases use the same insurance base.
@@ -30,7 +31,7 @@ const faq = [
 ---
 
 <Article
-  title="Tiền tăng ca có tính thuế TNCN không? Quy định mới năm 2026"
+  title="Tiền tăng ca có tính thuế TNCN không? Quy định năm 2027"
   description="Từ kỳ tính thuế 2026, tiền làm thêm giờ, làm ca đêm và tiền phép chưa nghỉ được miễn thuế TNCN theo Luật 109/2025, trong giới hạn của luật lao động. Ví dụ lương 30 triệu có 6 triệu tăng ca và số thuế được giảm."
   h1="Tiền tăng ca có tính thuế TNCN không?"
   crumb="Tiền tăng ca có tính thuế không"
@@ -38,8 +39,8 @@ const faq = [
 >
   <p class="answer">
     <strong>Không</strong>, nếu làm thêm đúng giới hạn của luật lao động. Theo Luật Thuế TNCN 109/2025/QH15, toàn bộ tiền lương
-    làm thêm giờ, làm việc ban đêm và tiền lương trả cho những ngày không nghỉ phép theo quy định được miễn thuế TNCN, áp dụng
-    cho thu nhập từ tiền lương của kỳ tính thuế 2026. Phần trả vượt mức quy định của pháp luật vẫn phải tính thuế.
+    làm thêm giờ, làm việc ban đêm và tiền lương trả cho những ngày không nghỉ phép theo quy định được miễn thuế TNCN
+    từ kỳ tính thuế 2026 và giữ nguyên cho năm 2027. Phần trả vượt mức quy định của pháp luật vẫn phải tính thuế.
   </p>
 
   <h2>Khác gì so với trước?</h2>
@@ -72,7 +73,7 @@ const faq = [
   </details>
 
   <h2>Ví dụ: lương 30 triệu, trong đó 6 triệu tiền tăng ca</h2>
-  <WorkedExample result={exempt} caption={`Lương gross ${formatMillions(gross)} gồm ${formatMillions(ot)} tăng ca, không có người phụ thuộc, vùng I`} />
+  <WorkedExample result={exempt} caption={`Lương gross ${formatMillions(gross)} gồm ${formatMillions(ot)} tăng ca, không có người phụ thuộc, vùng I, từ tháng 1/2027`} />
   <p>
     Nếu {formatMillions(ot)} tăng ca phải tính thuế, thuế tháng này là {formatVnd(taxed.incomeTax)}. Nhờ được miễn, bạn nộp ít
     hơn <strong>{formatVnd(saving)}</strong>.
@@ -88,6 +89,6 @@ const faq = [
   <p class="source">
     Căn cứ: khoản 8 Điều 4 và khoản 2 Điều 29 Luật Thuế TNCN số 109/2025/QH15; Điều 26 Nghị định 253/2026/NĐ-CP; Luật Thuế
     TNCN 2007 và Thông tư 111/2013/TT-BTC cho quy định cũ. Xem thêm
-    <a href="/thue-tncn-2026-tinh-nhu-the-nao/">cách tính thuế TNCN 2026</a>.
+    <a href="/thue-tncn-2026-tinh-nhu-the-nao/">cách tính thuế TNCN 2027</a>.
   </p>
 </Article>

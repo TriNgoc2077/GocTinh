@@ -43,7 +43,7 @@ describe('resolveSalaryPeriod', () => {
   });
 
   it.each(['luong=30000000', 'luong=30000000&ky=2030-01', 'luong=30000000&ky=', 'luong='])(
-    'an older or guide link (%s) keeps 2026-07',
+    'a link with a salary but no known ky (%s) keeps 2026-07',
     (query) => {
       expect(resolve(query, AFTER)).toBe('2026-07');
     },

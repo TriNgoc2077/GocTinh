@@ -11,26 +11,23 @@ import {
 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatNumber } from '../lib/format';
 import { taxFreeGrossLimit } from '../lib/tax/calc';
-import { GUIDES, SETTLEMENT_PATH, SITE_NAME } from '../lib/guides';
-import { defaultSalaryPeriod, regionLabel, SALARY_PERIODS } from '../lib/salary-period';
-
-// Only this page was re-reviewed for the 2027 period; the guides keep UPDATED_TEXT.
-const updatedText = '22/12/2026';
+import { EXAMPLE_PERIOD, GUIDES, SETTLEMENT_PATH, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
+import { defaultSalaryPeriod, regionLabel, SALARY_PERIODS, toPeriod } from '../lib/salary-period';
 
 // Preselected in the static HTML; the calculator script picks again from the link and the visitor's date.
 const buildPeriod = defaultSalaryPeriod(new Date());
 
-const limitPeriod = { year: 2026, month: 7 };
+const limitPeriod = toPeriod(EXAMPLE_PERIOD);
 const limit0 = taxFreeGrossLimit({ dependents: 0, region: 1, period: limitPeriod });
 const limitStep = taxFreeGrossLimit({ dependents: 1, region: 1, period: limitPeriod }) - limit0;
 
-const title = 'Tính lương Gross sang Net và thuế TNCN 2026 (biểu thuế 5 bậc mới)';
+const title = 'Tính lương Gross sang Net và thuế TNCN 2027 (biểu thuế 5 bậc)';
 const description =
   'Nhập lương gross hoặc net để biết ngay lương thực nhận, tiền bảo hiểm và thuế TNCN theo Luật 109/2025, giảm trừ gia cảnh 15,5 triệu. So sánh số thuế với luật cũ.';
 
 const faq: { q: string; a: string; link?: string }[] = [
   {
-    q: 'Thuế TNCN năm 2026 tính như thế nào?',
+    q: 'Thuế TNCN năm 2027 tính như thế nào?',
     a: 'Lấy lương gross trừ bảo hiểm bắt buộc (10,5%), trừ giảm trừ bản thân 15,5 triệu và 6,2 triệu cho mỗi người phụ thuộc, rồi áp biểu thuế lũy tiến 5 bậc: 5%, 10%, 20%, 30% và 35%.',
     link: '/thue-tncn-2026-tinh-nhu-the-nao/',
   },
@@ -40,13 +37,13 @@ const faq: { q: string; a: string; link?: string }[] = [
     link: '/tien-tang-ca-co-tinh-thue-tncn/',
   },
   {
-    q: 'Lương bao nhiêu thì phải đóng thuế TNCN từ năm 2026?',
+    q: 'Lương bao nhiêu thì phải đóng thuế TNCN năm 2027?',
     a: `Người không có người phụ thuộc và đóng bảo hiểm trên toàn bộ lương chỉ bắt đầu nộp thuế khi lương gross trên khoảng ${formatMillions(limit0)} đồng mỗi tháng. Mỗi người phụ thuộc nâng mức này thêm khoảng ${formatMillions(limitStep)}.`,
     link: '/luong-bao-nhieu-phai-dong-thue-tncn/',
   },
   {
     q: 'Biểu thuế mới áp dụng từ khi nào?',
-    a: 'Luật 109/2025/QH15 có hiệu lực từ 01/7/2026, nhưng biểu thuế 5 bậc và mức giảm trừ gia cảnh mới (Nghị quyết 110/2025/UBTVQH15) áp dụng cho thu nhập từ tiền lương của cả kỳ tính thuế 2026, tức từ 01/01/2026.',
+    a: 'Luật 109/2025/QH15 có hiệu lực từ 01/7/2026, nhưng biểu thuế 5 bậc và mức giảm trừ gia cảnh mới (Nghị quyết 110/2025/UBTVQH15) áp dụng cho thu nhập từ tiền lương của cả kỳ tính thuế 2026, tức từ 01/01/2026. Năm 2027 vẫn áp dụng như vậy.',
     link: '/bieu-thue-tncn-2026/',
   },
 ];
@@ -63,7 +60,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'Tính lương Gross Net và thuế TNCN 2026',
+    name: 'Tính lương Gross Net và thuế TNCN 2027',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Any',
     inLanguage: 'vi',
@@ -99,7 +96,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
   <link rel="preload" href={boldDigits} as="font" type="font/woff2" crossorigin />
   <main class="page">
     <header class="intro">
-      <h1>Tính lương net và thuế TNCN 2026</h1>
+      <h1>Tính lương net và thuế TNCN 2027</h1>
       <p class="lead">Nhập lương gross để biết lương net, hoặc ngược lại.</p>
     </header>
 
@@ -138,7 +135,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
               ))
             }
           </select>
-          <p class="hint" id="region-hint">Nội thành Hà Nội, TP.HCM và đô thị lớn: vùng I.</p>
+          <p class="hint" id="region-hint">Vùng I: hầu hết Hà Nội, TP.HCM, Hải Phòng; một phần Đồng Nai, Quảng Ninh, Tây Ninh.</p>
         </div>
 
         <div class="field">
@@ -246,7 +243,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
 
     <article class="reading content">
       <section>
-        <h2>Cách tính lương net năm 2026</h2>
+        <h2>Cách tính lương net năm 2027</h2>
         <ol>
           <li><strong>Bảo hiểm:</strong> BHXH 8%, BHYT 1,5%, BHTN 1% lương đóng bảo hiểm.</li>
           <li><strong>Thu nhập tính thuế:</strong> gross trừ bảo hiểm, tiền làm thêm được miễn thuế, {formatNumber(PERSONAL_DEDUCTION)} đ cho bản thân và {formatNumber(DEPENDENT_DEDUCTION)} đ mỗi người phụ thuộc.</li>
@@ -265,7 +262,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
             </tbody>
           </table>
         </div>
-        <p class="source">Theo Luật Thuế thu nhập cá nhân số 109/2025/QH15. Biểu cũ có 7 bậc, bậc cao nhất 35% áp dụng từ 80 triệu. <a href="/bieu-thue-tncn-2026/">Xem cách tính nhanh và so sánh biểu cũ</a>.</p>
+        <p class="source">Theo Luật Thuế thu nhập cá nhân số 109/2025/QH15, áp dụng từ kỳ tính thuế 2026, giữ nguyên cho 2027. Biểu cũ có 7 bậc, bậc cao nhất 35% áp dụng từ 80 triệu. <a href="/bieu-thue-tncn-2026/">Xem cách tính nhanh và so sánh biểu cũ</a>.</p>
       </section>
 
       <section>
@@ -282,7 +279,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
       </section>
 
       <p class="disclaimer">
-        Kết quả để tham khảo, có thể khác nếu bạn có thu nhập hoặc giảm trừ khác. Cập nhật ngày {updatedText}.
+        Kết quả để tham khảo, có thể khác nếu bạn có thu nhập hoặc giảm trừ khác. Cập nhật ngày {UPDATED_TEXT}.
       </p>
     </article>
   </main>
@@ -420,11 +417,11 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
   /* Reserve eight default rows until the script populates the table. */
   .breakdown:empty { min-height: calc(12.8em + 8rem + 9px); }
   .compare:empty { min-height: calc(3.2em + 2rem); }
-  .employer:empty { min-height: 3em; }
-  /* Wide panels fit both default sentences on one line. */
+  .employer:empty { min-height: 6em; }
+  /* Wide panels fit each default sentence on one line; the employer box holds two in the 2027 period. */
   @container (min-width: 33rem) {
     .compare:empty { min-height: calc(1.6em + 2rem); }
-    .employer:empty { min-height: 1.5em; }
+    .employer:empty { min-height: 3em; }
   }
   .employer[hidden] { display: none; }
 

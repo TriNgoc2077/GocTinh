@@ -3,9 +3,10 @@ import Article from '../layouts/Article.astro';
 import { taxFreeGrossLimit } from '../lib/tax/calc';
 import { PERSONAL_DEDUCTION, DEPENDENT_DEDUCTION, EMPLOYEE_TOTAL_BP } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatVnd } from '../lib/format';
-import { calcLink } from '../lib/guides';
+import { calcLink, EXAMPLE_PERIOD } from '../lib/guides';
+import { toPeriod } from '../lib/salary-period';
 
-const period = { year: 2026, month: 7 };
+const period = toPeriod(EXAMPLE_PERIOD);
 const rows = [0, 1, 2, 3].map((d) => {
   const base = { dependents: d, region: 1 as const, period };
   return { d, limit: taxFreeGrossLimit(base), old: taxFreeGrossLimit(base, true) };
@@ -34,11 +35,10 @@ const faq = [
 ---
 
 <Article
-  title={`Lương bao nhiêu thì phải đóng thuế TNCN 2026? Ngưỡng từ ${formatMillions(rows[0].limit)}`}
+  title={`Lương bao nhiêu thì phải đóng thuế TNCN 2027? Ngưỡng từ ${formatMillions(rows[0].limit)}`}
   description={`Từ năm 2026, lương gross trên khoảng ${formatMillions(rows[0].limit)}/tháng mới phải đóng thuế TNCN nếu không có người phụ thuộc. Bảng ngưỡng theo số người phụ thuộc, so với luật cũ.`}
-  h1="Lương bao nhiêu thì phải đóng thuế TNCN năm 2026?"
+  h1="Lương bao nhiêu thì phải đóng thuế TNCN năm 2027?"
   crumb="Lương bao nhiêu phải đóng thuế"
-  updatedIso="2026-12-22"
   faq={faq}
 >
   <p class="answer">
@@ -49,8 +49,8 @@ const faq = [
 
   <div class="table-wrap">
     <table>
-      <caption>Lương gross tối đa chưa phải nộp thuế, vùng I, từ tháng 7/2026</caption>
-      <thead><tr><th scope="col">Người phụ thuộc</th><th scope="col" class="num">Từ 2026</th><th scope="col" class="num">Luật cũ</th></tr></thead>
+      <caption>Lương gross tối đa chưa phải nộp thuế, vùng I, từ tháng 1/2027</caption>
+      <thead><tr><th scope="col">Người phụ thuộc</th><th scope="col" class="num">Luật mới</th><th scope="col" class="num">Luật cũ</th></tr></thead>
       <tbody>
         {
           rows.map((r) => (
@@ -75,7 +75,7 @@ const faq = [
   </p>
   <p>
     Không có người phụ thuộc: {formatMillions(PERSONAL_DEDUCTION)} ÷ {rest} ≈ {formatMillions(rows[0].limit, 2)}. Xem từng bước
-    ở <a href="/thue-tncn-2026-tinh-nhu-the-nao/">thuế TNCN 2026 tính như thế nào</a>.
+    ở <a href="/thue-tncn-2026-tinh-nhu-the-nao/">thuế TNCN 2027 tính như thế nào</a>.
   </p>
 
   <h2>Trường hợp ngưỡng khác đi</h2>
@@ -93,5 +93,5 @@ const faq = [
   </ul>
   <a class="cta" href="/">Kiểm tra với lương của bạn</a>
 
-  <p class="source">Căn cứ: Luật Thuế TNCN số 109/2025/QH15, Nghị quyết 110/2025/UBTVQH15.</p>
+  <p class="source">Căn cứ: Luật Thuế TNCN số 109/2025/QH15, Nghị quyết 110/2025/UBTVQH15, áp dụng từ kỳ tính thuế 2026, giữ nguyên cho năm 2027.</p>
 </Article>

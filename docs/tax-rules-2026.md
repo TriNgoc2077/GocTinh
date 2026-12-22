@@ -16,6 +16,9 @@ từ tiền lương của cá nhân cư trú áp dụng cho **kỳ tính thuế 
 | 4 | Trên 60 – 100 triệu | 30% |
 | 5 | Trên 100 triệu | 35% |
 
+**Năm 2027:** biểu thuế (mục 1) và giảm trừ gia cảnh (mục 2) không đổi, vẫn theo Luật 109/2025 và Nghị quyết 110/2025 áp
+dụng từ kỳ tính thuế 2026. Tính đến 22/12/2026 chưa thấy văn bản nào sửa.
+
 ## 2. Giảm trừ gia cảnh ✅
 
 - Bản thân: **15,5 triệu/tháng** (trước: 11 triệu)
@@ -85,13 +88,31 @@ khoản 1, thay Nghị định 293/2025/NĐ-CP theo Điều 5 khoản 2; mức l
 | III | 4.450.000 | 89.000.000 |
 | IV | 4.040.000 | 80.800.000 |
 
-⚠️ Chưa đọc phụ lục danh mục địa bàn từng vùng của Nghị định 399/2026.
+**Địa bàn vùng** (phụ lục NĐ 399/2026, đã đọc): chỉ 6 trong 34 tỉnh, thành có vùng I là Hà Nội và TP.HCM (trừ một số ít xã
+thuộc vùng II), Hải Phòng (gần như toàn bộ), Đồng Nai, Quảng Ninh, Tây Ninh (một phần). Đà Nẵng, Cần Thơ, Huế không có
+vùng I, cao nhất là vùng II. Gợi ý ở ô "Nơi làm việc" viết theo tóm tắt này.
 
 ⚠️ **Lương cơ sở 2027:** tính đến 22/12/2026, theo tin báo chí chưa có quyết định thay đổi, nên giữ 2.530.000 đ
 (NĐ 161/2026). Nghị quyết 48/2026/QH16, theo tin báo chí, có bố trí ngân sách cải cách tiền lương trong năm 2027 nhưng
 không nêu mức. Cần theo dõi.
 
-(Phần doanh nghiệp đóng 21,5% — dùng cho tính năng "tổng chi phí doanh nghiệp".)
+**Phần doanh nghiệp đóng** (dùng cho tính năng "tổng chi phí doanh nghiệp"): BHXH 17,5% (gồm quỹ tai nạn lao động, bệnh
+nghề nghiệp, gọi tắt TNLĐ-BNN, 0,5%), BHYT 3%, BHTN 1%, tổng **21,5%**.
+
+**NĐ 424/2026/NĐ-CP** (ký 27/11/2026, hiệu lực 01/02/2027 theo tin báo chí) đổi mức đóng quỹ TNLĐ-BNN:
+
+| Thời gian | TNLĐ-BNN | Doanh nghiệp đóng tổng |
+|---|---|---|
+| Đến hết 31/01/2027 | 0,5% | 21,5% |
+| 01/02/2027 đến 31/12/2027 | 0,3% | 21,3% |
+| Từ 01/01/2028 | 0,5% | 21,5% |
+
+Phần người lao động vẫn 10,5%. ⚠️ Chưa đọc nguyên văn nghị định (nguồn: Báo Chính phủ). Chưa mô hình hóa trường hợp riêng:
+mức 0% trong 12 tháng cho một số doanh nghiệp nhỏ được chuyển đổi, và doanh nghiệp đã được áp dụng 0,3% theo
+NĐ 58/2020.
+
+**Theo dõi, chưa áp dụng:** Bộ Y tế đề xuất nâng BHYT từ 4,5% lên 5,1% trong năm 2027 (người lao động từ 1,5% lên 1,7%);
+một bài báo nêu mốc 01/7/2027. Mới là dự thảo, chưa có hiệu lực.
 
 ## 5. Công thức Gross → Net
 
@@ -233,6 +254,9 @@ nhưng Điều 51 khoản 1b chỉ nói thu nhập thêm "ở nơi khác". Văn 
 
 ## Nguồn
 
+- Nghị định 399/2026/NĐ-CP, bản PDF đã ký có phụ lục địa bàn vùng: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-7-signed-17936944277231626733610.pdf
+- Báo Chính phủ, mức đóng quỹ TNLĐ-BNN theo NĐ 424/2026/NĐ-CP: https://baochinhphu.vn/quy-dinh-moi-ve-muc-dong-bhxh-bat-buoc-vao-quy-bao-hiem-tai-nan-lao-dong-benh-nghe-nghiep-102261128182252702.htm
+- Báo Tin tức, đề xuất mức đóng BHYT 5,1%: https://baotintuc.vn/xa-hoi/de-xuat-tang-muc-dong-bao-hiem-y-te-len-51-tu-nam-2027-20260909114608410.htm
 - Nghị định 399/2026/NĐ-CP (lương tối thiểu vùng 2027), bản PDF đã ký: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-6-signed-17936943233711295080721.pdf
 - Luật 109/2025/QH15, nguyên văn (Công báo số 37, 22/01/2026): https://congbao.chinhphu.vn/van-ban/luat-so-109-2025-qh15-468671.htm
 - Nghị định 253/2026/NĐ-CP, nguyên văn (Công báo số 402, 16/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf

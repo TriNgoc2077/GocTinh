@@ -1,5 +1,5 @@
 import { compareWithOldLaw, grossToNet, netToGross, type SalaryResult } from '../lib/tax/calc';
-import type { Region } from '../lib/tax/rules';
+import { employerTotalBp, type Period, type Region } from '../lib/tax/rules';
 import { formatBp, formatVnd, parseAmount } from '../lib/format';
 import { regionLabel, resolveSalaryPeriod, toPeriod, type SalaryPeriod } from '../lib/salary-period';
 import { formatMoneyInput } from './money-input';
@@ -94,7 +94,18 @@ reducedMotion.addEventListener('change', () => {
   }
 });
 
-function render(r: SalaryResult, m: Mode, deps: number) {
+/** The employer rate changes one month into the 2027 period (NĐ 424/2026), so that period also shows February. */
+const RATE_CHANGE: Period = { year: 2027, month: 2 };
+
+function employerText(r: SalaryResult, later?: SalaryResult) {
+  if (r.employerInsurance.total === 0) return '';
+  const rate = (p: Period) => formatBp(employerTotalBp(p));
+  const text = `Công ty đóng thêm ${formatVnd(r.employerInsurance.total)} bảo hiểm (${rate(toPeriod(period.value))}), tổng chi phí ${formatVnd(r.employerCost)}.`;
+  if (!later) return text;
+  return `${text} Từ 01/02 đến hết 2027: ${formatVnd(later.employerInsurance.total)} (${rate(RATE_CHANGE)}), tổng chi phí ${formatVnd(later.employerCost)}.`;
+}
+
+function render(r: SalaryResult, m: Mode, deps: number, later?: SalaryResult) {
   headlineLabel.textContent = m === 'g2n' ? 'Lương net mỗi tháng' : 'Lương gross cần thỏa thuận';
   peekLabel.textContent = m === 'g2n' ? 'Lương net' : 'Lương gross cần';
   headline.style.color = peekValue.style.color = m === 'g2n' ? 'var(--net)' : 'var(--ink)';
@@ -158,10 +169,7 @@ function render(r: SalaryResult, m: Mode, deps: number) {
   }
 
   employer.hidden = r.employerInsurance.total === 0;
-  employer.textContent =
-    r.employerInsurance.total > 0
-      ? `Công ty đóng thêm ${formatVnd(r.employerInsurance.total)} bảo hiểm (21,5%), tổng chi phí ${formatVnd(r.employerCost)}.`
-      : '';
+  employer.textContent = employerText(r, later);
 }
 
 /**
@@ -239,7 +247,9 @@ function update(speak = true) {
       m === 'g2n'
         ? grossToNet({ ...base, gross: Math.max(value, base.taxExemptIncome) })
         : netToGross({ ...base, net: value });
-    render(r, m, deps);
+    const later =
+      period.value === '2027-01' ? grossToNet({ ...base, gross: r.gross, period: RATE_CHANGE }) : undefined;
+    render(r, m, deps, later);
     amount.removeAttribute('aria-invalid');
     if (speak) announce(summary(r, m));
   } catch {

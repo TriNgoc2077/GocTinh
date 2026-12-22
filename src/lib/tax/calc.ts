@@ -1,7 +1,6 @@
 import {
   DEPENDENT_DEDUCTION,
   EMPLOYEE_RATES_BP,
-  EMPLOYER_RATES_BP,
   INSURANCE_CAP_MULTIPLE,
   DEPENDENT_DEDUCTION_2025,
   PERSONAL_DEDUCTION,
@@ -9,6 +8,7 @@ import {
   TAX_BRACKETS_2025,
   TAX_BRACKETS_2026,
   baseSalary,
+  employerRates,
   regionalMinimumWage,
   type Period,
   type Region,
@@ -132,7 +132,7 @@ export function grossToNet(input: SalaryInput): SalaryResult {
     : insurance(insuranceSalary, region, period, EMPLOYEE_RATES_BP);
   const employerInsurance = noInsurance
     ? ZERO_INSURANCE
-    : insurance(insuranceSalary, region, period, EMPLOYER_RATES_BP);
+    : insurance(insuranceSalary, region, period, employerRates(period));
 
   const dependentDeduction = dependents * DEPENDENT_DEDUCTION;
   const taxableIncome = Math.max(

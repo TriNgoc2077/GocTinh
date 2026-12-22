@@ -26,6 +26,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - `src/lib/tax/`: phần tính toán thuần (`grossToNet`, `netToGross`, `compareWithOldLaw`), có test.
 - `src/lib/salary-period.ts`: các kỳ lương của máy tính, kỳ mặc định theo ngày giờ Việt Nam, đọc kỳ từ liên kết (`ky`,
   liên kết cũ có `luong` mà không có `ky` luôn là 2026-07) và nhãn vùng theo kỳ, có test.
+- Tỷ lệ doanh nghiệp đóng đổi theo kỳ (`employerRates` trong `rules.ts`, NĐ 424/2026). Ở kỳ 2027-01, máy tính ghi thêm số
+  từ 01/02/2027.
 - `src/scripts/calculator.ts`: xử lý tương tác trên trang. `src/pages/index.astro`: trang chính kèm nội dung SEO.
 - Công cụ quyết toán năm ở `src/pages/quyet-toan-thue-tncn-2026.astro`:
   - `src/lib/tax/annual.ts`: phần tính thuần (`settleYear` tính quyết toán, `estimateYear` ước tính cả năm từ lương tháng), có test.
@@ -39,7 +41,11 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   bài viết ở `GUIDES`, công cụ ở `TOOLS`.
   Ví dụ, bảng, ngưỡng và các mức giảm trừ, tỷ lệ bảo hiểm được tính từ `src/lib/tax/` lúc build. Một số câu chữ vẫn gõ tay
   (thuế suất 5%–35% trong lời văn, "bỏ mức 15% và 25%", các ví dụ 20 triệu, 150%), nên đổi luật thì phải tìm lại trong `src/pages/`.
-  Ngày cập nhật: `UPDATED_TEXT` trong `guides.ts`.
+  Ngày cập nhật: `UPDATED_ISO`/`UPDATED_TEXT` trong `guides.ts` (các bài hướng dẫn, trang Giới thiệu và trang chủ).
+- Ví dụ và bảng của các bài hướng dẫn và trang chủ dùng chung `EXAMPLE_PERIOD` trong `guides.ts` (2027-01); `calcLink` ghi
+  `ky` theo đó. Caption "từ tháng 1/2027" và các năm trong tiêu đề còn gõ tay.
+- URL và tên file vẫn giữ `2026` là cố ý (đang được lập chỉ mục), không chuyển hướng. Nội dung về quyết toán năm 2026 cũng
+  giữ 2026.
 - `site` lấy từ biến môi trường `SITE_URL` (mặc định `https://example.com`; build trên Cloudflare Pages sẽ báo lỗi nếu thiếu). `trailingSlash: 'always'`: link nội bộ phải có `/` cuối.
 - CSS được nhúng vào HTML (`build.inlineStylesheets: 'always'` trong `astro.config.mjs`),
   nên cache `/_astro/*` trong `public/_headers` chỉ còn áp dụng cho font và JS.
@@ -114,6 +120,9 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Máy tính lương có kỳ "Từ tháng 1/2027" với lương tối thiểu vùng theo NĐ 399/2026 (22/12/2026)
 - [ ] Theo dõi văn bản mới: lương cơ sở 2027. (Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra;
       giảm trừ y tế 23tr/năm, giáo dục 24tr/năm, bảo hiểm hưu trí bổ sung đã có trong công cụ quyết toán năm)
+- [x] Chuyển tiêu đề và nội dung sang 2027, ví dụ tính theo kỳ 1/2027, sửa gợi ý "Vùng I" theo phụ lục NĐ 399/2026 (22/12/2026)
+- [x] Tỷ lệ doanh nghiệp đóng 21,3% từ 01/02/2027 đến hết 2027 theo NĐ 424/2026 (22/12/2026)
+- [ ] Theo dõi đề xuất nâng BHYT 4,5% lên 5,1% trong năm 2027 (mới là dự thảo, chưa áp dụng)
 - [ ] Theo dõi lịch nghỉ lễ 30/4/2027 chính thức để sửa hạn quyết toán "dự kiến 4/5/2027"
 - [x] Máy tính lương: `?luong=` từng bị gửi kèm trong header `Referer` khi trình duyệt tải lại favicon hoặc khi bấm sang
       trang khác. Đã đổi `Referrer-Policy` sang `strict-origin` trong `public/_headers`
@@ -193,3 +202,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   pháp luật và liên kết nội bộ (đã so bản build trước và sau). Chi tiết ít gặp chuyển vào khối thu gọn. Ngày cập nhật các bài giữ nguyên
   vì không rà soát lại luật. Đã commit, chưa push. Sửa lỗi có sẵn: trang
   "Thuế TNCN 2026 tính như thế nào" ghi giảm trừ "16 triệu" và "6 triệu" do làm tròn, nay là 15,5 và 6,2 (cả trong meta description).
+- **22/12/2026 (buổi 5):** Chuyển tiêu đề, nội dung, ví dụ và ảnh chia sẻ sang 2027 (ghi rõ quy định thuế áp dụng từ kỳ tính
+  thuế 2026). Sửa gợi ý "Vùng I" theo phụ lục NĐ 399/2026. Thêm mức doanh nghiệp đóng theo NĐ 424/2026. Liên kết trong bài
+  hướng dẫn ghi `ky=2027-01`. Đối chiếu các bài với `tax-rules-2026.md` (một số ý chưa có trong file này nên chưa đối chiếu lại),
+  ngày cập nhật là 22/12/2026. Đã commit và push lên `main` cùng phần rút gọn chữ của buổi 4.
+  Buổi sau: theo dõi đề xuất BHYT, đọc nguyên văn NĐ 424/2026.

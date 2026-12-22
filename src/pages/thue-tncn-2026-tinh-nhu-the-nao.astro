@@ -11,9 +11,10 @@ import {
   baseSalary,
 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatVnd } from '../lib/format';
-import { calcLink, SETTLEMENT_PATH } from '../lib/guides';
+import { calcLink, EXAMPLE_PERIOD, SETTLEMENT_PATH } from '../lib/guides';
+import { toPeriod } from '../lib/salary-period';
 
-const period = { year: 2026, month: 7 };
+const period = toPeriod(EXAMPLE_PERIOD);
 const ex1 = grossToNet({ gross: 30_000_000, dependents: 0, region: 1, period });
 const ex2 = grossToNet({ gross: 50_000_000, dependents: 2, region: 1, period });
 const cap = INSURANCE_CAP_MULTIPLE * baseSalary(period);
@@ -38,10 +39,10 @@ const faq = [
 ---
 
 <Article
-  title="Thuế TNCN 2026 tính như thế nào? Công thức và ví dụ từng bước"
-  description={`Cách tính thuế TNCN năm 2026 từ lương gross: trừ bảo hiểm ${ins}, giảm trừ ${m(PERSONAL_DEDUCTION)} bản thân, ${m(DEPENDENT_DEDUCTION)} mỗi người phụ thuộc, áp biểu thuế 5 bậc. Có ví dụ lương 30 triệu và 50 triệu.`}
-  h1="Thuế TNCN 2026 tính như thế nào?"
-  crumb="Cách tính thuế TNCN 2026"
+  title="Thuế TNCN 2027 tính như thế nào? Công thức và ví dụ từng bước"
+  description={`Cách tính thuế TNCN năm 2027 từ lương gross: trừ bảo hiểm ${ins}, giảm trừ ${m(PERSONAL_DEDUCTION)} bản thân, ${m(DEPENDENT_DEDUCTION)} mỗi người phụ thuộc, áp biểu thuế 5 bậc. Có ví dụ lương 30 triệu và 50 triệu.`}
+  h1="Thuế TNCN 2027 tính như thế nào?"
+  crumb="Cách tính thuế TNCN 2027"
   faq={faq}
 >
   <p class="answer">
@@ -65,17 +66,17 @@ const faq = [
     </li>
     <li>
       <strong>Giảm trừ gia cảnh:</strong> cho bản thân và mỗi người phụ thuộc đã đăng ký.
-      Xem <a href="/giam-tru-gia-canh-2026/">giảm trừ gia cảnh 2026</a>.
+      Xem <a href="/giam-tru-gia-canh-2026/">giảm trừ gia cảnh 2027</a>.
     </li>
     <li><strong>Áp biểu thuế:</strong> tính từng phần rồi cộng lại, bậc cao chỉ đánh trên phần vượt ngưỡng.</li>
   </ol>
 
   <h2>Ví dụ 1: lương gross 30 triệu, không có người phụ thuộc</h2>
-  <WorkedExample result={ex1} caption="Lương gross 30 triệu, vùng I, từ tháng 7/2026" />
+  <WorkedExample result={ex1} caption="Lương gross 30 triệu, vùng I, từ tháng 1/2027" />
   <a class="cta" href={calcLink({ luong: ex1.gross })}>Tính thử với lương của bạn</a>
 
   <h2>Ví dụ 2: lương gross 50 triệu, 2 người phụ thuộc</h2>
-  <WorkedExample result={ex2} caption="Lương gross 50 triệu, 2 người phụ thuộc, vùng I, từ tháng 7/2026" />
+  <WorkedExample result={ex2} caption="Lương gross 50 triệu, 2 người phụ thuộc, vùng I, từ tháng 1/2027" />
   <a class="cta" href={calcLink({ luong: ex2.gross, npt: 2 })}>Mở ví dụ này trong máy tính</a>
 
   <h2>Những điểm hay tính nhầm</h2>
@@ -95,7 +96,7 @@ const faq = [
   </ul>
 
   <p class="source">
-    Căn cứ: Luật Thuế TNCN số 109/2025/QH15, Nghị quyết 110/2025/UBTVQH15 về mức giảm trừ gia cảnh, áp dụng cho kỳ tính
-    thuế 2026.
+    Căn cứ: Luật Thuế TNCN số 109/2025/QH15, Nghị quyết 110/2025/UBTVQH15 về mức giảm trừ gia cảnh, áp dụng từ kỳ tính
+    thuế 2026, giữ nguyên cho năm 2027.
   </p>
 </Article>

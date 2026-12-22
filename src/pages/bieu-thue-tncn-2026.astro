@@ -3,7 +3,8 @@ import Article from '../layouts/Article.astro';
 import { compareWithOldLaw, grossToNet, quickTaxTable, type QuickTaxRow } from '../lib/tax/calc';
 import { DEPENDENT_DEDUCTION_2025, PERSONAL_DEDUCTION_2025, TAX_BRACKETS_2025 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatNumber, formatVnd } from '../lib/format';
-import { calcLink } from '../lib/guides';
+import { calcLink, EXAMPLE_PERIOD } from '../lib/guides';
+import { toPeriod } from '../lib/salary-period';
 
 const range = (r: QuickTaxRow) =>
   r.upTo === null
@@ -17,7 +18,7 @@ const quick = (r: QuickTaxRow) =>
 const newRows = quickTaxTable();
 const oldRows = quickTaxTable(TAX_BRACKETS_2025);
 
-const period = { year: 2026, month: 7 };
+const period = toPeriod(EXAMPLE_PERIOD);
 const compare = [15, 20, 30, 50, 80, 120].map((mil) => {
   const r = grossToNet({ gross: mil * 1e6, dependents: 0, region: 1, period });
   const old = compareWithOldLaw(r, 0);
@@ -45,15 +46,16 @@ const faq = [
 ---
 
 <Article
-  title="Biểu thuế TNCN 5 bậc 2026 và cách tính nhanh (so với biểu 7 bậc cũ)"
-  description="Biểu thuế TNCN lũy tiến 5 bậc năm 2026 theo Luật 109/2025: 5%, 10%, 20%, 30%, 35%. Bảng tính thuế rút gọn, so sánh biểu 7 bậc cũ và số thuế giảm theo từng mức lương."
-  h1="Biểu thuế TNCN 5 bậc năm 2026"
+  title="Biểu thuế TNCN 5 bậc 2027 và cách tính nhanh (so với biểu 7 bậc cũ)"
+  description="Biểu thuế TNCN lũy tiến 5 bậc năm 2027 theo Luật 109/2025: 5%, 10%, 20%, 30%, 35%. Bảng tính thuế rút gọn, so sánh biểu 7 bậc cũ và số thuế giảm theo từng mức lương."
+  h1="Biểu thuế TNCN 5 bậc năm 2027"
   crumb="Biểu thuế TNCN 5 bậc"
   faq={faq}
 >
   <p class="answer">
     Từ kỳ tính thuế 2026, thuế TNCN trên tiền lương tính theo biểu lũy tiến 5 bậc: 5%, 10%, 20%, 30% và 35%. Biểu cũ có
-    7 bậc. Các bậc mới rộng hơn, nên cùng một mức thu nhập phải nộp ít thuế hơn.
+    7 bậc. Các bậc mới rộng hơn, nên cùng một mức thu nhập phải nộp ít thuế hơn. Năm
+    2027 vẫn áp dụng biểu này.
   </p>
 
   <h2>Biểu thuế và cách tính nhanh</h2>
@@ -93,7 +95,7 @@ const faq = [
   </p>
   <div class="table-wrap">
     <table>
-      <caption>Thuế TNCN mỗi tháng theo luật cũ và luật mới, vùng I, từ tháng 7/2026</caption>
+      <caption>Thuế TNCN mỗi tháng theo luật cũ và luật mới, vùng I, từ tháng 1/2027</caption>
       <thead><tr><th scope="col">Lương gross</th><th scope="col" class="num">Luật cũ</th><th scope="col" class="num">Luật mới</th><th scope="col" class="num">Giảm</th></tr></thead>
       <tbody>
         {

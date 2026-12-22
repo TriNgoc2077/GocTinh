@@ -6,7 +6,7 @@ const here = Astro.url.pathname;
 const groups = [
   {
     id: 'huong-dan',
-    title: 'Công cụ và hướng dẫn thuế TNCN 2026',
+    title: 'Công cụ và hướng dẫn thuế TNCN 2027',
     links: [...TOOLS, ...GUIDES],
   },
   { id: 'footer-info', title: `Về ${SITE_NAME}`, links: INFO_PAGES },
@@ -16,7 +16,7 @@ const groups = [
 <footer class="site-footer">
   <div>
     <SiteBrand />
-    <p class="description">Tính lương và thuế TNCN 2026</p>
+    <p class="description">Tính lương và thuế TNCN 2027</p>
     {CONTACT_EMAIL && <a class="row" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
   </div>
   {

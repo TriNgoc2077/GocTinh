@@ -9,10 +9,11 @@ import {
   TAX_BRACKETS_2026,
 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatVnd } from '../lib/format';
-import { calcLink, SETTLEMENT_PATH } from '../lib/guides';
+import { calcLink, EXAMPLE_PERIOD, SETTLEMENT_PATH } from '../lib/guides';
+import { toPeriod } from '../lib/salary-period';
 
 const m = (n: number) => formatMillions(n, 2);
-const period = { year: 2026, month: 7 };
+const period = toPeriod(EXAMPLE_PERIOD);
 const gross = 30_000_000;
 const byDeps = [0, 1, 2, 3].map((d) => grossToNet({ gross, dependents: d, region: 1, period }));
 const lowRate = TAX_BRACKETS_2026[0].rateBp;
@@ -21,7 +22,7 @@ const topRate = TAX_BRACKETS_2026[TAX_BRACKETS_2026.length - 1].rateBp;
 const faq = [
   {
     q: `Giảm trừ gia cảnh ${m(PERSONAL_DEDUCTION)} áp dụng từ tháng nào?`,
-    a: 'Từ kỳ tính thuế 2026, tức thu nhập từ 01/01/2026, theo Nghị quyết 110/2025/UBTVQH15. Nếu các tháng đầu năm công ty vẫn khấu trừ theo mức cũ, phần thuế nộp thừa được tính lại khi quyết toán năm 2026.',
+    a: 'Từ kỳ tính thuế 2026, tức thu nhập từ 01/01/2026, theo Nghị quyết 110/2025/UBTVQH15. Nếu các tháng đầu năm 2026 công ty vẫn khấu trừ theo mức cũ, phần thuế nộp thừa được tính lại khi quyết toán năm 2026.',
   },
   {
     q: 'Hai vợ chồng có cùng đăng ký một con là người phụ thuộc được không?',
@@ -39,21 +40,22 @@ const faq = [
 ---
 
 <Article
-  title={`Giảm trừ gia cảnh 2026: ${m(PERSONAL_DEDUCTION)} bản thân, ${m(DEPENDENT_DEDUCTION)} người phụ thuộc`}
-  description={`Mức giảm trừ gia cảnh mới từ kỳ tính thuế 2026: bản thân ${m(PERSONAL_DEDUCTION)}/tháng, mỗi người phụ thuộc ${m(DEPENDENT_DEDUCTION)}/tháng theo Nghị quyết 110/2025. Ai là người phụ thuộc, so với mức cũ và ví dụ số thuế giảm.`}
-  h1="Giảm trừ gia cảnh năm 2026"
-  crumb="Giảm trừ gia cảnh 2026"
+  title={`Giảm trừ gia cảnh 2027: ${m(PERSONAL_DEDUCTION)} bản thân, ${m(DEPENDENT_DEDUCTION)} người phụ thuộc`}
+  description={`Mức giảm trừ gia cảnh 2027: bản thân ${m(PERSONAL_DEDUCTION)}/tháng, mỗi người phụ thuộc ${m(DEPENDENT_DEDUCTION)}/tháng theo Nghị quyết 110/2025, áp dụng từ kỳ tính thuế 2026. Ai là người phụ thuộc, so với mức cũ và ví dụ số thuế giảm.`}
+  h1="Giảm trừ gia cảnh năm 2027"
+  crumb="Giảm trừ gia cảnh 2027"
   faq={faq}
 >
   <p class="answer">
     Từ kỳ tính thuế 2026, mức giảm trừ gia cảnh là <strong>{m(PERSONAL_DEDUCTION)}/tháng</strong> cho người nộp thuế và{' '}
     <strong>{m(DEPENDENT_DEDUCTION)}/tháng</strong> cho mỗi người phụ thuộc, theo Nghị quyết 110/2025/UBTVQH15.
+    Năm 2027 giữ nguyên mức này.
   </p>
 
   <div class="table-wrap">
     <table>
       <caption>Mức giảm trừ gia cảnh mới và cũ</caption>
-      <thead><tr><th scope="col">Khoản giảm trừ</th><th scope="col" class="num">Đến hết 2025</th><th scope="col" class="num">Từ 2026</th><th scope="col" class="num">Cả năm 2026</th></tr></thead>
+      <thead><tr><th scope="col">Khoản giảm trừ</th><th scope="col" class="num">Đến hết 2025</th><th scope="col" class="num">Từ 2026</th><th scope="col" class="num">Cả năm</th></tr></thead>
       <tbody>
         <tr><td>Bản thân</td><td class="num">{m(PERSONAL_DEDUCTION_2025)}</td><td class="num">{m(PERSONAL_DEDUCTION)}</td><td class="num">{m(PERSONAL_DEDUCTION * 12)}</td></tr>
         <tr><td>Mỗi người phụ thuộc</td><td class="num">{m(DEPENDENT_DEDUCTION_2025)}</td><td class="num">{m(DEPENDENT_DEDUCTION)}</td><td class="num">{m(DEPENDENT_DEDUCTION * 12)}</td></tr>
@@ -69,7 +71,7 @@ const faq = [
   </p>
   <div class="table-wrap">
     <table>
-      <caption>Lương gross {formatMillions(gross)}, vùng I, từ tháng 7/2026</caption>
+      <caption>Lương gross {formatMillions(gross)}, vùng I, từ tháng 1/2027</caption>
       <thead><tr><th scope="col">Người phụ thuộc</th><th scope="col" class="num">Thu nhập tính thuế</th><th scope="col" class="num">Thuế TNCN</th><th scope="col" class="num">Lương net</th></tr></thead>
       <tbody>
         {

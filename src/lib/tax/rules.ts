@@ -91,12 +91,26 @@ export const EMPLOYEE_RATES_BP = {
 export const EMPLOYEE_TOTAL_BP =
   EMPLOYEE_RATES_BP.socialInsurance + EMPLOYEE_RATES_BP.healthInsurance + EMPLOYEE_RATES_BP.unemploymentInsurance;
 
-/** Employer contribution rates (BHXH incl. 0.5% TNLĐ-BNN). Total 21.5%. */
-export const EMPLOYER_RATES_BP = {
-  socialInsurance: 1750,
-  healthInsurance: 300,
-  unemploymentInsurance: 100,
-} as const;
+/**
+ * Employer contribution rates; BHXH includes TNLĐ-BNN (occupational accident and disease fund).
+ * NĐ 424/2026/NĐ-CP lowers TNLĐ-BNN from 0.5% to 0.3% from 01/02/2027 to 31/12/2027. Total 21.5%, or 21.3% then.
+ * Special cases (0% or an earlier 0.3% approval) are not modelled.
+ */
+export function employerRates(period: Period) {
+  const ym = period.year * 100 + period.month;
+  const reduced = ym >= 202702 && ym <= 202712;
+  return {
+    socialInsurance: reduced ? 1730 : 1750,
+    healthInsurance: 300,
+    unemploymentInsurance: 100,
+  };
+}
+
+/** Total employer rate in that period. */
+export function employerTotalBp(period: Period): number {
+  const rates = employerRates(period);
+  return rates.socialInsurance + rates.healthInsurance + rates.unemploymentInsurance;
+}
 
 /** Insurance base salary is capped at this multiple of the reference wage. */
 export const INSURANCE_CAP_MULTIPLE = 20;
