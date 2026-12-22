@@ -71,7 +71,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Sitemap, robots.txt, `site` trong astro.config (cần để `og:image` thành URL tuyệt đối), liên kết nội bộ giữa các trang
 - [x] Kiểm tra Lighthouse (tốc độ, SEO)
 
-### Giai đoạn 4 — Ra mắt
+### Giai đoạn 4 — Ra mắt ✅
 - [x] **Chủ dự án:** chọn và mua tên miền: **goctinh.io.vn**, thương hiệu **Góc Tính** (đăng ký 16/12/2026, hết hạn 16/12/2027 tại iNET;
       lúc đăng ký đang chờ VNNIC duyệt). Chọn tên rộng thay vì tên có từ khóa để sau này mở rộng sang quyết toán, lương hưu…
 - [x] Đổi tên hiển thị trên site thành "Góc Tính" (header có logo, ảnh OG, manifest, og:site_name, JSON-LD WebSite)
@@ -82,10 +82,10 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
       Redirect Rule chuyển `www` về tên miền gốc (301, giữ query string)
 - [x] HTTPS chạy trên `https://goctinh.io.vn` (chứng chỉ Let's Encrypt mất khoảng 1,5 giờ sau khi gắn tên miền)
 - [x] Email Routing: `lienhe@goctinh.io.vn` chuyển tiếp về Gmail của chủ dự án. Đã bỏ MX/SPF/`mail` của OxMail (iNET), giữ DMARC
-- [ ] Gửi thử một thư tới `lienhe@goctinh.io.vn`
+- [x] Gửi thử một thư tới `lienhe@goctinh.io.vn` (22/12/2026: đã gửi và nhận được)
 - [x] Đối chiếu văn bản gốc các nội dung chưa kiểm chứng trên trang hướng dẫn: miễn thuế làm thêm giờ, quy định cũ chỉ miễn phần chênh lệch,
       danh sách người phụ thuộc, câu "tiền làm thêm giờ không tính vào lương đóng BHXH" (chi tiết và mức độ kiểm chứng ở `docs/tax-rules-2026.md`)
-- [ ] Google Search Console (gửi sitemap), Analytics không dùng cookie (vd: Cloudflare Web Analytics)
+- [x] Google Search Console (sitemap gửi 18/12/2026, trạng thái Thành công, 8 trang), Cloudflare Web Analytics (đã có beacon trên site)
 - [x] Trang Giới thiệu, Chính sách bảo mật (cần cho AdSense)
 - [x] Email liên hệ công khai `lienhe@goctinh.io.vn` (`CONTACT_EMAIL` trong `src/lib/guides.ts`), nhận thư qua Cloudflare Email Routing
 
@@ -156,4 +156,6 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   Buổi sau: gửi thử email, rồi Search Console và Web Analytics.
 - **21/12/2026:** Làm mới giao diện máy tính và các trang bài viết, nhóm lại liên kết ở chân trang, thêm nút sáng/tối và thay logo
   "Ví lương". Nhúng CSS vào HTML và giữ ổn định chiều rộng bài viết khi tải font. Lighthouse 100/100/100/100 trên cả 3 trang, cả
-  điện thoại lẫn máy tính. Đã commit 22/12, chưa push.
+  điện thoại lẫn máy tính. Đã commit và push 22/12.
+- **22/12/2026:** Kiểm tra bản đang chạy: 8 trang trả 200, giao diện mới đã lên site, email `lienhe@` nhận được thư, sitemap đã được Google đọc
+  thành công (lần cuối 21/12). Xong giai đoạn 4. Buổi sau: chọn việc trong mục "Sau khi ra mắt".
