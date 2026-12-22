@@ -118,6 +118,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Máy tính lương: `?luong=` từng bị gửi kèm trong header `Referer` khi trình duyệt tải lại favicon hoặc khi bấm sang
       trang khác. Đã đổi `Referrer-Policy` sang `strict-origin` trong `public/_headers`
 - [x] Sau khi deploy: kiểm tra trên site thật là `Referer` không còn chứa `luong=` (22/12/2026, Chrome: 0/30 yêu cầu)
+- [x] Rút gọn chữ trên toàn site, giữ nguyên phần SEO (22/12/2026, quy tắc ở `docs/superpowers/plans/2026-12-22-rut-gon-chu.md`)
 - [ ] Tải lại trang hoặc mở liên kết `?luong=` vẫn gửi số lên máy chủ. Muốn hết hẳn phải chuyển dữ liệu ra sau dấu `#`
       (vẫn phải đọc được liên kết `?` cũ)
 
@@ -188,3 +189,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   Chưa đọc phụ lục địa bàn từng vùng. Công cụ quyết toán và các bài hướng dẫn giữ nguyên. 171 test. Đã thử trên Chrome
   (link cũ, đổi kỳ, mốc giao thừa). Đã commit và push lên `main`. Buổi sau: sau 01/01/2027 xem trang mặc định đã sang kỳ 2027 chưa,
   cân nhắc tiêu đề trang chủ (vẫn ghi 2026) và đối chiếu phụ lục địa bàn với gợi ý "Vùng I".
+- **22/12/2026 (buổi 4):** Rút gọn chữ trên mọi trang. Giữ nguyên title, description, tiêu đề, FAQ, đoạn mở đầu bài hướng dẫn, bảng, căn cứ
+  pháp luật và liên kết nội bộ (đã so bản build trước và sau). Chi tiết ít gặp chuyển vào khối thu gọn. Ngày cập nhật các bài giữ nguyên
+  vì không rà soát lại luật. Đã commit, chưa push. Sửa lỗi có sẵn: trang
+  "Thuế TNCN 2026 tính như thế nào" ghi giảm trừ "16 triệu" và "6 triệu" do làm tròn, nay là 15,5 và 6,2 (cả trong meta description).

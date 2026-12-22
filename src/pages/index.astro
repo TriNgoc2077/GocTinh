@@ -100,10 +100,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
   <main class="page">
     <header class="intro">
       <h1>Tính lương net và thuế TNCN 2026</h1>
-      <p class="lead">
-        Nhập lương gross để biết số tiền thực nhận, hoặc nhập lương net để biết cần thỏa thuận gross bao nhiêu.
-        Áp dụng biểu thuế 5 bậc và giảm trừ gia cảnh 15,5 triệu.
-      </p>
+      <p class="lead">Nhập lương gross để biết lương net, hoặc ngược lại.</p>
     </header>
 
     <div class="tool" id="calculator">
@@ -129,7 +126,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
             <input id="dependents" name="dependents" inputmode="numeric" value="0" aria-describedby="dependents-hint" />
             <button type="button" data-step="1" aria-label="Thêm một người phụ thuộc">+</button>
           </div>
-          <p class="hint" id="dependents-hint">Con, cha mẹ... đã đăng ký giảm trừ. Mỗi người được trừ {formatNumber(DEPENDENT_DEDUCTION)} đ.</p>
+          <p class="hint" id="dependents-hint">Con, cha mẹ... đã đăng ký giảm trừ: {formatNumber(DEPENDENT_DEDUCTION)} đ mỗi người.</p>
         </div>
 
         <div class="field">
@@ -141,7 +138,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
               ))
             }
           </select>
-          <p class="hint" id="region-hint">Vùng I gồm nội thành Hà Nội, TP.HCM và các đô thị lớn. Chỉ ảnh hưởng mức trần bảo hiểm thất nghiệp.</p>
+          <p class="hint" id="region-hint">Nội thành Hà Nội, TP.HCM và đô thị lớn: vùng I.</p>
         </div>
 
         <div class="field">
@@ -155,7 +152,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
               ))
             }
           </select>
-          <p class="hint" id="period-hint">Lương cơ sở tăng từ 2,34 lên 2,53 triệu từ 01/7/2026, lương tối thiểu vùng tăng từ 01/01/2027. Lương cơ sở quyết định mức trần đóng BHXH, BHYT; lương tối thiểu vùng quyết định mức trần đóng BHTN.</p>
+          <p class="hint" id="period-hint">Trần bảo hiểm đổi theo lương cơ sở (2,34 triệu, từ 01/7/2026 là 2,53 triệu) và lương tối thiểu vùng.</p>
         </div>
 
         <details class="more">
@@ -166,7 +163,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
               <input id="insurance" name="insurance" inputmode="numeric" autocomplete="off" placeholder="Bằng lương gross" aria-describedby="insurance-hint" />
               <span aria-hidden="true">đ</span>
             </div>
-            <p class="hint" id="insurance-hint">Nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn lương thực tế. Xem trên phiếu lương hoặc app VssID.</p>
+            <p class="hint" id="insurance-hint">Có thể thấp hơn lương gross. Xem phiếu lương hoặc app VssID.</p>
           </div>
           <div class="field">
             <label for="exempt">Tiền làm thêm giờ, ca đêm</label>
@@ -174,7 +171,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
               <input id="exempt" name="exempt" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="exempt-hint" />
               <span aria-hidden="true">đ</span>
             </div>
-            <p class="hint" id="exempt-hint">Đã nằm trong lương gross. Khoản này được miễn thuế từ năm 2026 nếu làm thêm đúng giới hạn của luật lao động.</p>
+            <p class="hint" id="exempt-hint">Đã gồm trong gross. Miễn thuế nếu đúng giới hạn luật lao động.</p>
           </div>
           <label class="check">
             <input type="checkbox" id="no-insurance" name="noInsurance" />
@@ -244,17 +241,17 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
     </div>
 
     <p class="next-tool">
-      Cần tính thuế cho cả năm? <a href={SETTLEMENT_PATH}>Xem bạn được hoàn hay phải nộp thêm khi quyết toán thuế TNCN 2026</a>.
+      Tính cả năm? <a href={SETTLEMENT_PATH}>Xem bạn được hoàn hay phải nộp thêm khi quyết toán thuế TNCN 2026</a>.
     </p>
 
     <article class="reading content">
       <section>
         <h2>Cách tính lương net năm 2026</h2>
         <ol>
-          <li>Trừ bảo hiểm bắt buộc phần người lao động đóng: BHXH 8%, BHYT 1,5%, BHTN 1% trên lương đóng bảo hiểm.</li>
-          <li>Trừ giảm trừ gia cảnh: {formatNumber(PERSONAL_DEDUCTION)} đ cho bản thân và {formatNumber(DEPENDENT_DEDUCTION)} đ cho mỗi người phụ thuộc. Phần tiền làm thêm giờ, ca đêm cũng được trừ ra vì miễn thuế.</li>
-          <li>Phần còn lại là thu nhập tính thuế. Áp biểu thuế lũy tiến 5 bậc bên dưới để ra thuế TNCN.</li>
-          <li>Lương net bằng lương gross trừ bảo hiểm và thuế TNCN.</li>
+          <li><strong>Bảo hiểm:</strong> BHXH 8%, BHYT 1,5%, BHTN 1% lương đóng bảo hiểm.</li>
+          <li><strong>Thu nhập tính thuế:</strong> gross trừ bảo hiểm, tiền làm thêm được miễn thuế, {formatNumber(PERSONAL_DEDUCTION)} đ cho bản thân và {formatNumber(DEPENDENT_DEDUCTION)} đ mỗi người phụ thuộc.</li>
+          <li><strong>Thuế TNCN:</strong> áp biểu thuế 5 bậc bên dưới.</li>
+          <li><strong>Lương net:</strong> gross trừ bảo hiểm và thuế TNCN.</li>
         </ol>
       </section>
 
@@ -285,8 +282,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
       </section>
 
       <p class="disclaimer">
-        Kết quả mang tính tham khảo, dựa trên quy định đang có hiệu lực. Cập nhật ngày {updatedText}.
-        Số thuế thực tế có thể khác nếu bạn có thu nhập khác hoặc khoản giảm trừ khác.
+        Kết quả để tham khảo, có thể khác nếu bạn có thu nhập hoặc giảm trừ khác. Cập nhật ngày {updatedText}.
       </p>
     </article>
   </main>
@@ -425,6 +421,11 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
   .breakdown:empty { min-height: calc(12.8em + 8rem + 9px); }
   .compare:empty { min-height: calc(3.2em + 2rem); }
   .employer:empty { min-height: 3em; }
+  /* Wide panels fit both default sentences on one line. */
+  @container (min-width: 33rem) {
+    .compare:empty { min-height: calc(1.6em + 2rem); }
+    .employer:empty { min-height: 1.5em; }
+  }
   .employer[hidden] { display: none; }
 
   .next-tool {

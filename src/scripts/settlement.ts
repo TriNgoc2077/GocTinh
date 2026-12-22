@@ -73,22 +73,22 @@ const STATUS_LABEL: Record<SettlementStatus, string> = {
 };
 
 const STATUS_NOTE: Record<SettlementStatus, string> = {
-  refund: 'Thuế đã khấu trừ nhiều hơn thuế phải nộp cả năm.',
-  offset: `Số nộp thừa từ ${formatVnd(SETTLEMENT_WAIVER)} trở xuống không được hoàn mà bù trừ vào kỳ sau.`,
-  even: 'Thuế đã khấu trừ bằng đúng thuế phải nộp cả năm. Quy định không nêu riêng trường hợp vừa đủ này có phải quyết toán hay không. Nếu cần chắc chắn, hãy hỏi công ty hoặc cơ quan thuế.',
-  waived: `Số còn phải nộp từ ${formatVnd(SETTLEMENT_WAIVER)} trở xuống được miễn nộp, theo cách chúng tôi hiểu quy định. Văn bản không nói bạn được bỏ qua việc quyết toán.`,
-  owe: 'Thuế đã khấu trừ ít hơn thuế phải nộp cả năm.',
+  refund: 'Đã khấu trừ nhiều hơn thuế phải nộp cả năm.',
+  offset: `Từ ${formatVnd(SETTLEMENT_WAIVER)} trở xuống không được hoàn mà bù trừ vào kỳ sau.`,
+  even: 'Đã khấu trừ vừa đủ. Quy định không nêu rõ có phải quyết toán hay không, hãy hỏi công ty hoặc cơ quan thuế.',
+  waived: `Từ ${formatVnd(SETTLEMENT_WAIVER)} trở xuống được miễn nộp, theo cách chúng tôi hiểu. Văn bản không nói bạn được bỏ qua việc quyết toán.`,
+  owe: 'Đã khấu trừ ít hơn thuế phải nộp cả năm.',
 };
 
 /** Shown instead of STATUS_NOTE.even when no tax is due and none was withheld. */
 const NO_TAX_NOTE =
-  'Cả năm bạn chưa đến mức phải nộp thuế và số thuế đã khấu trừ là 0 đ, nên không có gì để hoàn hay nộp thêm. Quy định không nêu riêng trường hợp này có phải quyết toán hay không. Nếu cần chắc chắn, hãy hỏi công ty hoặc cơ quan thuế.';
+  'Chưa đến mức phải nộp thuế và không bị khấu trừ. Quy định không nêu rõ có phải quyết toán hay không, hãy hỏi công ty hoặc cơ quan thuế.';
 
 const REASON_TEXT: Record<SelfFileReason, string> = {
-  multipleEmployers: 'Trong năm bạn có hợp đồng từ 3 tháng trở lên ở nhiều nơi.',
-  leftJob: 'Bạn không còn làm ở đó lúc quyết toán.',
-  otherDeductions: 'Bạn muốn trừ chi phí y tế, giáo dục hoặc từ thiện.',
-  sideIncomeMustMerge: 'Thu nhập phụ của bạn phải gộp vào quyết toán.',
+  multipleEmployers: 'Có hợp đồng từ 3 tháng trở lên ở nhiều nơi.',
+  leftJob: 'Không còn làm ở đó lúc quyết toán.',
+  otherDeductions: 'Muốn trừ chi phí y tế, giáo dục hoặc từ thiện.',
+  sideIncomeMustMerge: 'Thu nhập phụ phải gộp vào quyết toán.',
 };
 
 /** Same outcome as STATUS_LABEL, short enough to compare two results side by side. */
@@ -264,15 +264,15 @@ function renderBreakdown(r: SettlementResult, i: AnnualInput, isMerged: boolean)
 }
 
 const INSURANCE_NOTICE =
-  'Số bảo hiểm có vẻ cao so với thu nhập. Phần người lao động đóng bắt buộc thường không quá 10,5% lương. Hãy kiểm tra xem bạn có cộng nhầm phần công ty đóng không. Nếu đã gồm BHXH hoặc BHYT tự nguyện, số này có thể vẫn đúng.';
+  'Số bảo hiểm có vẻ cao, phần bắt buộc bạn đóng thường không quá 10,5% lương. Hãy xem có cộng nhầm phần công ty đóng không. Nếu gồm BHXH, BHYT tự nguyện thì có thể vẫn đúng.';
 
 function notes(r: SettlementResult, i: AnnualInput): string[] {
   const list: string[] = [];
-  if (estimated.size) list.push('Kết quả đang dùng số ước tính, chưa phải số trên chứng từ khấu trừ thuế.');
+  if (estimated.size) list.push('Đang dùng số ước tính, chưa phải số trên chứng từ.');
   if (insuranceLooksTooHigh(i)) list.push(INSURANCE_NOTICE);
   if ((i.pension ?? 0) > r.pension)
     list.push(
-      `Hưu trí, bảo hiểm nhân thọ chỉ được trừ ${formatVnd(r.pension)}, theo mức tối đa ${formatMillions(PENSION_MONTHLY_CAP)} mỗi tháng trong ${i.pensionMonths} tháng.`,
+      `Hưu trí, bảo hiểm nhân thọ chỉ được trừ ${formatVnd(r.pension)} (tối đa ${formatMillions(PENSION_MONTHLY_CAP)} mỗi tháng, ${i.pensionMonths} tháng).`,
     );
   if ((i.medical ?? 0) > r.medical) list.push(`Chi phí khám chữa bệnh chỉ được trừ tối đa ${formatVnd(MEDICAL_CAP)} một năm.`);
   if ((i.education ?? 0) > r.education) list.push(`Chi phí học tập chỉ được trừ tối đa ${formatVnd(EDUCATION_CAP)} một năm.`);
@@ -297,7 +297,7 @@ function missingWarning(missing: AmountName[]): string {
   if (!missing.length) return '';
   const names = missing.map((name) => MISSING_TEXT[name]!);
   const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} và ${names.at(-1)}` : names[0];
-  return `Bạn chưa nhập ${list}, đang tính là 0 đ. Nhập đủ rồi mới biết bạn được hoàn hay phải nộp thêm.`;
+  return `Chưa nhập ${list}, đang tính là 0 đ. Nhập đủ để biết bạn được hoàn hay phải nộp thêm.`;
 }
 
 /**
@@ -307,7 +307,7 @@ function missingWarning(missing: AmountName[]): string {
  */
 function estimateWarning(i: AnnualInput): string {
   if (estimated.size && !lastEstimate)
-    return 'Liên kết này có số liệu ước tính, nên kết quả có thể khác thực tế. Hãy thay bằng số trên chứng từ khấu trừ thuế.';
+    return 'Liên kết này có số ước tính, hãy thay bằng số trên chứng từ khấu trừ thuế.';
   if (!lastEstimate || !estimated.has('withheld')) return '';
   const { dependents: assumed, months } = lastEstimate;
   const declared = i.dependentMonths;
@@ -319,28 +319,28 @@ function estimateWarning(i: AnnualInput): string {
   const own = declared.length ? `khai ${declared.length} người, tổng ${total} tháng` : 'không khai người nào';
   // With the same count, choosing the count again would change nothing.
   const fix = sameCount
-    ? 'Hãy xem lại số tháng của từng người, hoặc nhập số trên chứng từ.'
-    : 'Hãy chọn lại số người phụ thuộc ở phần ước tính rồi bấm điền lại, hoặc nhập số trên chứng từ.';
-  return `Số thuế ước tính giả định công ty ${company}, còn bạn ${own}. Nếu thực tế công ty đã trừ khác, số tiền trên sẽ không đúng. ${fix}`;
+    ? 'Hãy xem lại số tháng từng người, hoặc nhập số trên chứng từ.'
+    : 'Hãy chọn lại số người ở phần ước tính rồi bấm điền lại, hoặc nhập số trên chứng từ.';
+  return `Ước tính giả định công ty ${company}, còn bạn ${own}. Nếu công ty trừ khác, kết quả sẽ không đúng. ${fix}`;
 }
 
 const sideOverLimit = (i: AnnualInput) => (i.sideIncome ?? 0) > 12 * SIDE_INCOME_MONTHLY_LIMIT;
 
 function sideVerdict({ mergeGain: gain, sideCanBeExcluded }: AnnualResult, i: AnnualInput, sideUnknown: boolean): string {
   if (sideUnknown)
-    return 'Bạn chưa nhập thuế đã khấu trừ trên thu nhập phụ, nên chưa biết khoản này có được để riêng hay không. Kết quả ở trên đang tạm gộp.';
+    return 'Hãy nhập thuế đã khấu trừ trên thu nhập phụ để biết có được để riêng hay không. Kết quả đang tạm gộp.';
   if (!sideCanBeExcluded) {
     const why = sideOverLimit(i)
       ? `bình quân vượt ${formatMillions(SIDE_INCOME_MONTHLY_LIMIT)} mỗi tháng (tổng cả năm chia 12)`
       : 'thuế đã khấu trừ chưa đủ 10%';
-    return `Khoản này phải gộp vào quyết toán vì ${why}. Kết quả ở trên đã gộp.`;
+    return `Phải gộp vì ${why}. Kết quả đã gộp.`;
   }
   if (i.taxableGross === 0)
-    return 'Bạn chỉ nhập thu nhập phụ, nên kết quả ở trên tính khi bạn quyết toán chính khoản này. Bạn không bắt buộc phải quyết toán nó.';
+    return 'Kết quả chỉ tính cho thu nhập phụ. Bạn không bắt buộc phải quyết toán khoản này.';
   if (gain === undefined)
-    return 'Bạn thuộc diện tự quyết toán. Văn bản chưa nói rõ trường hợp này còn được để riêng khoản thu nhập phụ hay không, hãy hỏi cơ quan thuế.';
-  if (gain === 0) return 'Hai cách không chênh nhau về số tiền bạn nhận lại hoặc phải nộp.';
-  if (gain > 0) return `Gộp có lợi hơn ${formatVnd(gain)}, nhưng khi đó bạn phải tự quyết toán, không ủy quyền được.`;
+    return 'Bạn thuộc diện tự quyết toán, văn bản chưa nói rõ có còn được để riêng hay không. Hãy hỏi cơ quan thuế.';
+  if (gain === 0) return 'Hai cách cho số tiền như nhau.';
+  if (gain > 0) return `Gộp có lợi hơn ${formatVnd(gain)}, nhưng bạn phải tự quyết toán.`;
   return `Để riêng có lợi hơn ${formatVnd(-gain)}.`;
 }
 
@@ -360,8 +360,8 @@ function render(result: AnnualResult, i: AnnualInput): string {
   if (merged && !isMerged)
     sideNote =
       mergeGain !== undefined
-        ? ' Tính khi để riêng thu nhập phụ.'
-        : ' Đây là số khi để riêng thu nhập phụ. Nếu phải gộp, kết quả sẽ khác, xem bên dưới.';
+        ? ' Đã để riêng thu nhập phụ.'
+        : ' Đang để riêng thu nhập phụ. Nếu phải gộp, kết quả sẽ khác, xem bên dưới.';
   else if (isMerged && i.taxableGross) sideNote = ' Đã gộp thu nhập phụ.';
   const tone = provisional ? 'flat' : main.status === 'owe' ? 'owe' : main.difference > 0 ? 'good' : 'flat';
   const warning = [missingWarning(missing), estimateWarning(i)].filter(Boolean).join(' ');
@@ -370,7 +370,7 @@ function render(result: AnnualResult, i: AnnualInput): string {
   showHeadline(
     STATUS_LABEL[main.status] + (marks && ` (${marks})`),
     formatVnd(Math.abs(main.difference)),
-    (provisional ? 'Đây mới là số tạm tính.' : statusNote) + sideNote,
+    (provisional ? 'Số tạm tính.' : statusNote) + sideNote,
     tone,
     warning,
   );
@@ -388,19 +388,19 @@ function render(result: AnnualResult, i: AnnualInput): string {
 
   // A blank field can turn a refund into a debt, so nobody is told to settle because of it.
   const owes = main.status === 'owe' && !provisional;
-  const mustSettle = owes ? 'Theo kết quả trên, bạn còn thiếu thuế nên cần quyết toán. ' : '';
-  let filing = `${owes ? `${mustSettle}Bạn` : 'Khi quyết toán, bạn'} phải tự làm, không ủy quyền được, vì:`;
+  const mustSettle = owes ? 'Bạn còn thiếu thuế nên cần quyết toán. ' : '';
+  let filing = `${owes ? `${mustSettle}Bạn` : 'Khi quyết toán, bạn'} phải tự làm vì:`;
   let reasons = result.selfFileReasons
     .filter((r) => !(sideUnknown && r === 'sideIncomeMustMerge'))
     .map((r) => REASON_TEXT[r]);
   if (i.taxableGross === 0) {
     // The two employer questions do not apply without such a contract.
-    filing = `${mustSettle}Chỉ người có thu nhập từ hợp đồng từ 3 tháng trở lên mới ủy quyền được. Bạn chưa nhập khoản này, nên ${owes ? '' : 'khi quyết toán thì '}phải tự làm.`;
+    filing = `${mustSettle}Bạn chưa nhập thu nhập từ hợp đồng từ 3 tháng trở lên, nên ${owes ? '' : 'khi quyết toán '}phải tự làm, không ủy quyền được.`;
     reasons = [];
   } else if (reasons.length === 0 && sideUnknown) {
-    filing = 'Hãy nhập thuế đã khấu trừ trên thu nhập phụ để biết bạn có ủy quyền được hay phải tự quyết toán.';
+    filing = 'Hãy nhập thuế đã khấu trừ trên thu nhập phụ để biết có ủy quyền được hay không.';
   } else if (reasons.length === 0) {
-    filing = `${mustSettle}Theo hai câu trả lời của bạn trong phần nhập số liệu, cả năm bạn chỉ có một nơi ký hợp đồng từ 3 tháng trở lên và còn làm ở đó lúc quyết toán, nên bạn có thể tự làm hoặc ủy quyền cho nơi trả lương làm thay.`;
+    filing = `${mustSettle}Theo câu trả lời của bạn, cả năm chỉ có một nơi ký hợp đồng từ 3 tháng trở lên và bạn còn làm ở đó. Bạn có thể tự làm hoặc ủy quyền cho nơi trả lương.`;
     if (merged) filing += ' Ủy quyền chỉ dùng được khi để riêng thu nhập phụ.';
   }
   $('filing-verdict').textContent = filing;
@@ -440,7 +440,7 @@ function update(speak = true) {
   const messages = Object.values(errors);
   if (dependentsError) messages.push(dependentsError);
   if (messages.length === 0 && !i.taxableGross && !i.sideIncome) {
-    showMessage('Chưa có số liệu', 'Nhập thu nhập, bảo hiểm và thuế đã khấu trừ cả năm để xem kết quả.');
+    showMessage('Chưa có số liệu', 'Nhập thu nhập, bảo hiểm và thuế đã khấu trừ cả năm.');
     clearTimeout(announceTimer);
     srSummary.textContent = '';
     return;
@@ -520,7 +520,7 @@ $('copy-link').addEventListener('click', async () => {
     toast.textContent = 'Đã sao chép liên kết';
     setTimeout(() => (toast.textContent = ''), 2500);
   } catch {
-    toast.textContent = 'Không tự sao chép được. Hãy sao chép liên kết bên dưới.';
+    toast.textContent = 'Không tự sao chép được, hãy chép liên kết bên dưới.';
     linkFallback.value = link;
     linkFallback.hidden = false;
     linkFallback.focus();
@@ -553,7 +553,7 @@ function setUndo(state: typeof undo) {
 function renderEstimateNote() {
   $('est-note').hidden = estimated.size === 0;
   const stale = estimated.size > 0 && lastEstimate && lastEstimate.inputs !== estimateInputs();
-  $('est-stale').textContent = stale ? 'Bạn đã đổi số liệu ước tính, bấm điền lại để cập nhật.' : '';
+  $('est-stale').textContent = stale ? 'Đã đổi số liệu ước tính, bấm điền lại để cập nhật.' : '';
 }
 
 $('est-fill').addEventListener('click', () => {

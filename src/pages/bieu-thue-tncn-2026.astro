@@ -67,14 +67,12 @@ const faq = [
     </table>
   </div>
   <p>
-    Ví dụ: thu nhập tính thuế {formatMillions(sample)} thuộc bậc {newRows.indexOf(sampleRow) + 1}. Thuế ={' '}
-    {formatMillions(sample)} × {formatBp(sampleRow.rateBp)} − {formatMillions(sampleRow.subtract, 2)} ={' '}
-    {formatVnd(sampleTax)}. Kết quả giống hệt cách chia từng bậc rồi cộng lại.
+    <strong>Ví dụ:</strong> TNTT {formatMillions(sample)} (bậc {newRows.indexOf(sampleRow) + 1}), thuế = {formatMillions(sample)} ×{' '}
+    {formatBp(sampleRow.rateBp)} − {formatMillions(sampleRow.subtract, 2)} = {formatVnd(sampleTax)}.
   </p>
   <p class="note">
-    Thu nhập tính thuế không phải lương gross. Phải trừ bảo hiểm và giảm trừ gia cảnh trước.
-    Xem <a href="/thue-tncn-2026-tinh-nhu-the-nao/">cách tính thuế TNCN từng bước</a>, hoặc{' '}
-    <a href="/">nhập lương vào máy tính</a> để ra ngay.
+    TNTT không phải lương gross. Xem <a href="/thue-tncn-2026-tinh-nhu-the-nao/">cách tính thuế TNCN từng bước</a>, hoặc{' '}
+    <a href="/">nhập lương vào máy tính</a>.
   </p>
 
   <h2>Biểu thuế 7 bậc cũ (đến hết năm 2025)</h2>
@@ -88,15 +86,10 @@ const faq = [
       </tbody>
     </table>
   </div>
-  <p>
-    Điểm khác chính: bỏ các mức 15% và 25%; bậc 5% mở rộng tới 10 triệu; mức 35% chỉ áp dụng trên 100 triệu thay vì trên 80
-    triệu.
-  </p>
 
   <h2>Thuế mỗi tháng giảm bao nhiêu?</h2>
   <p>
-    Bảng dưới so sánh cùng một mức lương gross, không có người phụ thuộc, đóng bảo hiểm trên toàn bộ lương. Phần giảm đến từ
-    cả biểu thuế mới lẫn mức giảm trừ gia cảnh mới.
+    Tính khi không có người phụ thuộc, đóng bảo hiểm trên toàn bộ lương. Thuế giảm nhờ cả biểu thuế mới lẫn mức giảm trừ mới.
   </p>
   <div class="table-wrap">
     <table>

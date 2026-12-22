@@ -65,8 +65,8 @@ const faq = [
     </table>
   </div>
   <p>
-    Lương bằng hoặc thấp hơn con số trong bảng thì thu nhập tính thuế bằng 0. Vượt lên thì phần vượt (sau bảo hiểm) chịu thuế
-    5% trước, theo <a href="/bieu-thue-tncn-2026/">biểu thuế 5 bậc</a>.
+    Vượt ngưỡng thì chỉ phần vượt (sau bảo hiểm) chịu thuế, bắt đầu từ 5%, theo{' '}
+    <a href="/bieu-thue-tncn-2026/">biểu thuế 5 bậc</a>.
   </p>
 
   <h2>Cách ra con số này</h2>
@@ -74,26 +74,22 @@ const faq = [
     Lương gross − {ins} bảo hiểm ≤ {formatMillions(PERSONAL_DEDUCTION)} + {formatMillions(DEPENDENT_DEDUCTION)} × số người phụ thuộc
   </p>
   <p>
-    Không có người phụ thuộc: {formatMillions(PERSONAL_DEDUCTION)} ÷ {rest} ≈ {formatMillions(rows[0].limit, 2)}. Chi tiết từng
-    bước xem ở <a href="/thue-tncn-2026-tinh-nhu-the-nao/">thuế TNCN 2026 tính như thế nào</a>.
+    Không có người phụ thuộc: {formatMillions(PERSONAL_DEDUCTION)} ÷ {rest} ≈ {formatMillions(rows[0].limit, 2)}. Xem từng bước
+    ở <a href="/thue-tncn-2026-tinh-nhu-the-nao/">thuế TNCN 2026 tính như thế nào</a>.
   </p>
 
   <h2>Trường hợp ngưỡng khác đi</h2>
   <ul>
     <li>
-      <strong>Không đóng bảo hiểm</strong> (ví dụ hợp đồng ngắn hạn): ngưỡng đúng bằng giảm trừ bản thân,{' '}
-      {formatVnd(noInsurance)}. Hợp đồng ngắn hạn có thể bị khấu trừ theo cách khác, nên hỏi bộ phận kế toán.
+      <strong>Không đóng bảo hiểm:</strong> ngưỡng đúng bằng giảm trừ bản thân, {formatVnd(noInsurance)}. Hợp đồng ngắn hạn có
+      thể bị khấu trừ theo cách khác, nên hỏi kế toán.
     </li>
+    <li><strong>Đóng bảo hiểm trên lương thấp hơn lương thực tế:</strong> ngưỡng thấp hơn bảng trên.</li>
     <li>
-      <strong>Đóng bảo hiểm trên lương thấp hơn lương thực tế:</strong> bảo hiểm ít hơn nên ngưỡng thấp hơn bảng trên.
-    </li>
-    <li>
-      <strong>Có tiền làm thêm giờ:</strong> phần này miễn thuế nên ngưỡng tính trên tổng thu nhập sẽ cao hơn. Xem{' '}
+      <strong>Có tiền làm thêm giờ:</strong> phần này miễn thuế nên ngưỡng trên tổng thu nhập cao hơn. Xem{' '}
       <a href="/tien-tang-ca-co-tinh-thue-tncn/">tiền tăng ca có tính thuế không</a>.
     </li>
-    <li>
-      <strong>Tháng có thưởng:</strong> thưởng cộng vào thu nhập tháng đó, nên có thể bị khấu trừ thuế dù lương bình thường dưới ngưỡng.
-    </li>
+    <li><strong>Tháng có thưởng:</strong> có thể bị khấu trừ thuế dù lương bình thường dưới ngưỡng.</li>
   </ul>
   <a class="cta" href="/">Kiểm tra với lương của bạn</a>
 

@@ -136,13 +136,9 @@ const jsonLd = [
   <main class="page">
     <header class="intro">
       <h1>Quyết toán thuế TNCN 2026</h1>
-      <p class="lead">
-        Nhập số liệu cả năm 2026 để biết bạn được hoàn hay phải nộp thêm bao nhiêu thuế.
-        Dành cho cá nhân cư trú có thu nhập từ tiền lương, tiền công.
-      </p>
+      <p class="lead">Biết ngay bạn được hoàn hay phải nộp thêm. Dành cho cá nhân cư trú có tiền lương, tiền công.</p>
       <p class="scope">
-        Công cụ chưa tính cho người nước ngoài là cá nhân cư trú mà lần đầu đến Việt Nam, hoặc kết thúc hợp đồng và rời Việt Nam
-        trong năm. Khi đó giảm trừ bản thân được tính theo số tháng, không phải đủ 12 tháng.
+        Chưa tính cho người nước ngoài lần đầu đến Việt Nam, hoặc kết thúc hợp đồng và rời Việt Nam trong năm.
       </p>
     </header>
 
@@ -151,8 +147,7 @@ const jsonLd = [
         <details class="more">
           <summary>Ước tính từ lương tháng</summary>
           <p class="hint">
-            Dùng khi bạn chưa có chứng từ khấu trừ thuế. Phép tính coi lương không đổi, bảo hiểm đóng trên toàn bộ lương
-            và công ty khấu trừ thuế theo quy định mới cả năm.
+            Dùng khi chưa có chứng từ. Giả định lương không đổi, đóng bảo hiểm trên toàn bộ lương, khấu trừ thuế theo quy định mới.
           </p>
           <MoneyField id="est-gross" label="Lương gross mỗi tháng" placeholder="Ví dụ: 30.000.000">
             Không gồm tiền làm thêm giờ, ca đêm được miễn thuế.
@@ -171,21 +166,21 @@ const jsonLd = [
           </div>
           <p class="error" id="est-to-error"></p>
           <MoneyField id="est-bonus" label="Thưởng trong năm">
-            Tính vào tháng làm việc cuối cùng, không đóng bảo hiểm trên khoản này.
+            Tính vào tháng làm cuối cùng, không đóng bảo hiểm.
           </MoneyField>
           <div class="field">
             <label for="est-dependents">Người phụ thuộc công ty đã trừ mỗi tháng</label>
             <select id="est-dependents" aria-describedby="est-dependents-hint">
               {Array.from({ length: MAX_DEPENDENTS + 1 }, (_, n) => <option value={n}>{n === 0 ? 'Không có' : `${n} người`}</option>)}
             </select>
-            <p class="hint" id="est-dependents-hint">Chỉ dùng để ước tính thuế đã khấu trừ. Bạn vẫn cần khai ở mục Số người phụ thuộc bên dưới.</p>
+            <p class="hint" id="est-dependents-hint">Chỉ để ước tính, vẫn cần khai lại bên dưới.</p>
           </div>
           <div class="field">
             <label for="est-region">Nơi làm việc</label>
             <select id="est-region" aria-describedby="est-region-hint">
               {['I', 'II', 'III', 'IV'].map((name, i) => <option value={i + 1}>Vùng {name}</option>)}
             </select>
-            <p class="hint" id="est-region-hint">Vùng I gồm nội thành Hà Nội, TP.HCM và các đô thị lớn. Chỉ ảnh hưởng mức trần bảo hiểm thất nghiệp.</p>
+            <p class="hint" id="est-region-hint">Nội thành Hà Nội, TP.HCM và đô thị lớn: vùng I.</p>
           </div>
           <p class="notice" id="est-stale" role="status"></p>
           <button type="button" class="fill" id="est-fill">Điền số ước tính vào ba ô bên dưới</button>
@@ -193,22 +188,20 @@ const jsonLd = [
 
         <div role="status" id="est-status">
           <p class="note" id="est-note" hidden>
-            Đây là số ước tính. Nửa đầu năm 2026 công ty có thể đã khấu trừ theo luật cũ, hãy thay bằng số trên chứng từ khấu trừ thuế.
+            Đây là số ước tính. Nửa đầu năm 2026 công ty có thể khấu trừ theo luật cũ, hãy thay bằng số trên chứng từ khấu trừ thuế.
           </p>
         </div>
         <button type="button" class="undo" id="est-undo" hidden>Khôi phục số bạn đã nhập trước đó</button>
 
         <MoneyField id="gross" label="Thu nhập chịu thuế cả năm" placeholder="Ví dụ: 420.000.000">
-          Tổng thu nhập chịu thuế của cả năm 2026 theo chứng từ khấu trừ thuế, không phải lương gross ghi trong hợp đồng.
-          Cộng mọi nơi bạn có hợp đồng từ 3 tháng trở lên, tính trước khi trừ bảo hiểm và giảm trừ gia cảnh.
-          Không gồm tiền làm thêm giờ, ca đêm được miễn thuế.
+          Lấy theo chứng từ khấu trừ thuế, không phải lương gross. Cộng mọi hợp đồng từ 3 tháng trở lên, trước khi trừ bảo hiểm
+          và giảm trừ. Không gồm tiền làm thêm giờ, ca đêm được miễn thuế.
         </MoneyField>
         <MoneyField id="insurance" label="Bảo hiểm bắt buộc đã đóng" placeholder="Ví dụ: 40.000.000" notice>
-          BHXH, BHYT, BHTN trừ vào lương của bạn, cộng cả năm ở các nơi trên. Không gồm phần công ty đóng.
-          Nếu bạn tự đóng BHXH tự nguyện hoặc BHYT tự nguyện, hãy cộng cả vào đây.
+          Cộng cả năm phần trừ vào lương bạn ở các nơi trên, không gồm phần công ty đóng. Gồm cả BHXH, BHYT tự nguyện nếu có.
         </MoneyField>
         <MoneyField id="withheld" label="Thuế TNCN đã khấu trừ" placeholder="Ví dụ: 12.000.000">
-          Cộng số thuế trên chứng từ khấu trừ thuế của các nơi trên. Thuế của thu nhập phụ nhập ở mục riêng bên dưới.
+          Theo chứng từ của các nơi trên. Thuế của thu nhập phụ nhập riêng bên dưới.
         </MoneyField>
 
         <div class="field">
@@ -220,8 +213,7 @@ const jsonLd = [
           </div>
           <p class="error" id="dependents-error"></p>
           <p class="hint" id="dependents-hint">
-            Chọn số tháng được giảm trừ trong năm cho từng người, kể từ tháng bạn bắt đầu có nghĩa vụ nuôi dưỡng.
-            Mỗi tháng được trừ {formatNumber(DEPENDENT_DEDUCTION)} đ.
+            Chọn số tháng trong năm cho từng người, từ tháng có nghĩa vụ nuôi dưỡng. Mỗi tháng trừ {formatNumber(DEPENDENT_DEDUCTION)} đ.
           </p>
           <div class="dependent-list" id="dependent-list" hidden></div>
         </div>
@@ -233,8 +225,7 @@ const jsonLd = [
             <option value="0">Không, có nhiều nơi</option>
           </select>
           <p class="hint" id="single-employer-hint">
-            Vẫn tính là một nơi nếu bạn được điều chuyển do công ty sáp nhập, hợp nhất, chia, tách, chuyển đổi loại hình,
-            hoặc chuyển giữa hai đơn vị trong cùng hệ thống.
+            Điều chuyển do sáp nhập, chia tách, chuyển đổi loại hình hoặc trong cùng hệ thống vẫn là một nơi.
           </p>
         </div>
         <div class="field">
@@ -243,44 +234,38 @@ const jsonLd = [
             <option value="1">Có, vẫn còn làm</option>
             <option value="0">Không, đã nghỉ</option>
           </select>
-          <p class="hint" id="still-employed-hint">Tính tại lúc làm quyết toán cho năm 2026, không phải lúc hết năm.</p>
+          <p class="hint" id="still-employed-hint">Tính lúc làm quyết toán, không phải lúc hết năm 2026.</p>
         </div>
 
         <div class="extras">
           <details class="more" id="side-details">
             <summary>Thu nhập phụ đã khấu trừ 10%</summary>
             <MoneyField id="side-income" label="Tổng thu nhập phụ cả năm">
-              Tiền công từ nơi bạn không ký hợp đồng lao động hoặc ký dưới 3 tháng, kể cả khoản công ty cũ trả sau khi hợp đồng
-              lao động đã chấm dứt. Chỉ nhập khoản đã bị khấu trừ thuế 10%.
-              Với khoản công ty cũ trả, văn bản chưa nói rõ có được để riêng hay không, hãy hỏi cơ quan thuế.
-              Được để riêng khi bình quân không quá {formatMillions(SIDE_INCOME_MONTHLY_LIMIT)} mỗi tháng.
-              Chúng tôi lấy tổng cả năm chia 12, tức không quá {formatMillions(12 * SIDE_INCOME_MONTHLY_LIMIT)} một năm.
+              Chỉ khoản đã bị khấu trừ 10%: từ nơi không ký hợp đồng lao động hoặc ký dưới 3 tháng, hoặc công ty cũ trả sau khi
+              chấm dứt hợp đồng.
+              Để riêng được nếu bình quân không quá {sideLimit} mỗi tháng.
             </MoneyField>
             <MoneyField id="side-withheld" label="Thuế đã khấu trừ trên thu nhập phụ">
-              Lấy theo chứng từ khấu trừ thuế của các khoản này.
+              Theo chứng từ của các khoản này.
             </MoneyField>
           </details>
           <details class="more" id="expense-details">
             <summary>Y tế, giáo dục, từ thiện</summary>
             <MoneyField id="medical" label="Chi phí khám chữa bệnh">
-              Tính tối đa {formatMillions(MEDICAL_CAP)} một năm. Khám chữa bệnh trong nước, thuộc danh mục BHYT chi trả,
-              có hóa đơn và chưa được nơi khác chi trả.
+              Tối đa {formatMillions(MEDICAL_CAP)} một năm. Khám trong nước, thuộc danh mục BHYT, có hóa đơn, chưa được nơi khác chi trả.
             </MoneyField>
             <MoneyField id="education" label="Chi phí học tập">
-              Tính tối đa {formatMillions(EDUCATION_CAP)} một năm. Học phí trong nước của bạn hoặc người phụ thuộc,
-              có hóa đơn và chưa được nơi khác chi trả.
+              Tối đa {formatMillions(EDUCATION_CAP)} một năm. Học phí trong nước của bạn hoặc người phụ thuộc, có hóa đơn, chưa được nơi khác chi trả.
             </MoneyField>
             <MoneyField id="charity" label="Đóng góp từ thiện, nhân đạo">
-              Đóng cho tổ chức, quỹ được cơ quan nhà nước cho phép hoặc công nhận, có chứng từ.
+              Cho tổ chức, quỹ được nhà nước cho phép hoặc công nhận, có chứng từ.
             </MoneyField>
           </details>
           <details class="more" id="pension-details">
             <summary>Hưu trí tự nguyện, bảo hiểm nhân thọ</summary>
             <MoneyField id="pension" label="Số tiền bạn tự đóng cả năm">
-              Gồm bảo hiểm hưu trí bổ sung, hưu trí tự nguyện và bảo hiểm nhân thọ. Được trừ tối đa
-              {formatMillions(PENSION_MONTHLY_CAP)} mỗi tháng cho cả ba loại, tính chung với phần công ty đóng cho bạn.
-              Nếu công ty có đóng, phần bạn được trừ có thể ít hơn mức này.
-              BHXH tự nguyện và BHYT tự nguyện không nhập ở đây mà cộng vào ô Bảo hiểm bắt buộc đã đóng.
+              Hưu trí bổ sung, hưu trí tự nguyện, bảo hiểm nhân thọ. Cả ba tối đa {formatMillions(PENSION_MONTHLY_CAP)} mỗi tháng,
+              tính chung với phần công ty đóng, nên phần bạn được trừ có thể ít hơn.
             </MoneyField>
             <div class="field">
               <label for="pension-months">Số tháng có đóng</label>
@@ -300,7 +285,7 @@ const jsonLd = [
         <div class="headline-block" id="headline-block" tabindex="-1">
           <p class="headline-label" id="headline-label">Kết quả quyết toán</p>
           <p class="headline is-message" id="headline">Chưa có số liệu</p>
-          <p class="headline-note" id="headline-note">Nhập thu nhập, bảo hiểm và thuế đã khấu trừ cả năm để xem kết quả.</p>
+          <p class="headline-note" id="headline-note">Nhập thu nhập, bảo hiểm và thuế đã khấu trừ cả năm.</p>
           <p class="headline-warning" id="headline-warning"></p>
         </div>
 
@@ -321,7 +306,7 @@ const jsonLd = [
             <h3>Tự quyết toán hay ủy quyền?</h3>
             <p id="filing-verdict"></p>
             <ul id="filing-reasons"></ul>
-            <p id="filing-optional" hidden>Nếu nộp thừa mà không cần hoàn hoặc bù trừ, bạn không phải quyết toán.</p>
+            <p id="filing-optional" hidden>Nộp thừa mà không cần hoàn hoặc bù trừ: không phải quyết toán.</p>
           </div>
 
           <details class="brackets">
@@ -343,7 +328,7 @@ const jsonLd = [
             <span class="toast" id="toast" role="status"></span>
           </div>
           <input id="link-fallback" readonly aria-label="Liên kết kết quả" hidden />
-          <p class="hint" id="copy-hint">Liên kết chứa các số liệu bạn đã nhập. Ai có liên kết đều xem được.</p>
+          <p class="hint" id="copy-hint">Ai có liên kết đều xem được số liệu bạn đã nhập.</p>
         </div>
       </section>
     </div>
@@ -363,67 +348,48 @@ const jsonLd = [
     <article class="reading content">
       <section>
         <h2>Ai phải quyết toán thuế TNCN 2026?</h2>
-        <p>
-          Quyết toán là tính lại thuế trên tổng thu nhập cả năm rồi so với số đã bị khấu trừ. Với cá nhân cư trú có thu nhập
-          từ tiền lương, tiền công:
-        </p>
         <ul>
-          <li><strong>Còn thiếu thuế:</strong> bạn cần quyết toán. Số còn thiếu từ {waiver} trở xuống được miễn nộp (xem bên dưới).</li>
-          <li><strong>Nộp thừa và muốn lấy lại:</strong> bạn quyết toán để yêu cầu hoàn thuế hoặc bù trừ vào kỳ sau.</li>
-          <li><strong>Nộp thừa nhưng không cần hoàn hay bù trừ:</strong> bạn không phải quyết toán.</li>
-          <li><strong>Khấu trừ vừa đủ, hoặc không phải nộp thuế và cũng không bị khấu trừ:</strong> quy định không nêu riêng trường hợp này. Nếu cần chắc chắn, hãy hỏi công ty hoặc cơ quan thuế.</li>
+          <li><strong>Còn thiếu thuế:</strong> cần quyết toán. Từ {waiver} trở xuống được miễn nộp.</li>
+          <li><strong>Nộp thừa:</strong> chỉ cần quyết toán khi muốn được hoàn hoặc bù trừ vào kỳ sau.</li>
+          <li><strong>Khấu trừ vừa đủ, hoặc không có thuế phải nộp và không bị khấu trừ:</strong> quy định không nêu rõ, hãy hỏi công ty hoặc cơ quan thuế.</li>
         </ul>
-        <p>
-          Nếu có thêm thu nhập ở nơi khác bình quân không quá {sideLimit} mỗi tháng và đã bị khấu trừ {sideRate}, bạn không phải
-          quyết toán phần thu nhập đó.
-        </p>
       </section>
 
       <section>
         <h2>Ủy quyền cho công ty hay tự quyết toán?</h2>
-        <p>Bạn được ủy quyền cho nơi trả lương làm thay khi có đủ hai điều kiện, kể cả khi không làm đủ 12 tháng:</p>
+        <p>Bạn được ủy quyền cho nơi trả lương, kể cả khi không làm đủ 12 tháng, nếu:</p>
         <ul>
-          <li>cả năm chỉ có một nơi ký hợp đồng lao động từ 3 tháng trở lên;</li>
-          <li>bạn đang làm ở đó lúc quyết toán.</li>
+          <li>cả năm chỉ có <strong>một nơi</strong> ký hợp đồng lao động từ 3 tháng trở lên;</li>
+          <li><strong>đang làm ở đó</strong> lúc quyết toán.</li>
         </ul>
-        <p>
-          Có thêm thu nhập phụ thuộc diện không phải quyết toán ở trên thì bạn vẫn được ủy quyền. Chuyển sang đơn vị mới do công
-          ty sáp nhập, hợp nhất, chia, tách, chuyển đổi loại hình, hoặc chuyển giữa hai đơn vị cùng hệ thống, vẫn tính là một nơi.
-        </p>
-        <p>Khi quyết toán, bạn phải tự làm nếu không đủ hai điều kiện trên, nếu có thu nhập phụ không được để riêng, hoặc nếu muốn trừ một trong các khoản sau:</p>
+        <p>Khi quyết toán, bạn phải tự làm nếu không đủ hai điều kiện trên, hoặc:</p>
         <ul>
-          <li>chi phí khám chữa bệnh, tối đa {formatMillions(MEDICAL_CAP)} một năm;</li>
-          <li>chi phí giáo dục, đào tạo, tối đa {formatMillions(EDUCATION_CAP)} một năm;</li>
-          <li>đóng góp từ thiện, nhân đạo cho nơi được cơ quan nhà nước cho phép hoặc công nhận.</li>
+          <li>có <strong>thu nhập phụ phải gộp</strong>;</li>
+          <li>muốn trừ <strong>y tế, giáo dục, từ thiện</strong> (cần chứng từ, chỉ trừ trong năm phát sinh);</li>
+          <li>xin <strong>giảm thuế</strong> (công cụ này không tính).</li>
         </ul>
-        <p>
-          Các khoản này cần hóa đơn, chứng từ và chỉ được trừ trong năm phát sinh. Theo cách chúng tôi hiểu, riêng hưu trí tự
-          nguyện và bảo hiểm nhân thọ không buộc bạn phải tự quyết toán.
-        </p>
-        <p>Người xin giảm thuế cũng phải tự quyết toán. Công cụ này không tính phần giảm thuế.</p>
+        <p>Theo cách chúng tôi hiểu, hưu trí tự nguyện và bảo hiểm nhân thọ không buộc bạn tự quyết toán.</p>
       </section>
 
       <section>
         <h2>Vì sao bạn có thể được hoàn thuế TNCN?</h2>
-        <p>Công ty khấu trừ thuế theo từng tháng, còn quyết toán tính trên cả năm. Hai kết quả có thể lệch nhau vì:</p>
+        <p>Công ty khấu trừ theo tháng, còn quyết toán tính trên cả năm.</p>
         <ul>
           <li>
-            <strong>Giảm trừ bản thân đủ 12 tháng.</strong> Bạn được trừ {formatMillions(ANNUAL_PERSONAL_DEDUCTION)} cho cả năm dù
-            chỉ đi làm một phần của năm. Ví dụ lương gross {formatMillions(salary)}, làm từ tháng 1 đến hết tháng 6: đã khấu trừ
-            {' '}{formatVnd(halfYear.withheld)}, thuế cả năm là {formatVnd(halfYear.tax)}, nên được hoàn {formatVnd(halfYear.difference)}.
+            <strong>Giảm trừ bản thân đủ 12 tháng.</strong> Trừ đủ {formatMillions(ANNUAL_PERSONAL_DEDUCTION)} dù chỉ làm vài tháng.
+            Ví dụ gross {formatMillions(salary)}, làm từ tháng 1 đến hết tháng 6: đã khấu trừ {formatVnd(halfYear.withheld)}, thuế cả năm
+            {' '}{formatVnd(halfYear.tax)}, hoàn {formatVnd(halfYear.difference)}.
           </li>
           <li>
-            <strong>Người phụ thuộc được tính muộn.</strong> Tháng nào công ty chưa trừ thì được tính lại, kể từ tháng bạn bắt đầu
-            có nghĩa vụ nuôi dưỡng. Bạn cần đăng ký trước ngày 31/12. Xem <a href="/giam-tru-gia-canh-2026/">ai được tính là người phụ thuộc</a>.
+            <strong>Người phụ thuộc được tính muộn.</strong> Tháng chưa trừ được tính lại nếu bạn đăng ký trước ngày 31/12.
+            Xem <a href="/giam-tru-gia-canh-2026/">ai được tính là người phụ thuộc</a>.
           </li>
           <li>
-            <strong>Tháng có thưởng bị khấu trừ ở bậc cao hơn.</strong> Ví dụ lương gross {formatMillions(salary)} đủ 12 tháng,
-            thưởng {formatMillions(bonus)} trong một tháng: đã khấu trừ {formatVnd(withBonus.withheld)}, thuế cả năm là
-            {' '}{formatVnd(withBonus.tax)}, nên được hoàn {formatVnd(withBonus.difference)}.
+            <strong>Tháng có thưởng bị khấu trừ ở bậc cao hơn.</strong> Ví dụ gross {formatMillions(salary)} đủ 12 tháng, thưởng {formatMillions(bonus)}: đã khấu trừ
+            {' '}{formatVnd(withBonus.withheld)}, thuế cả năm {formatVnd(withBonus.tax)}, hoàn {formatVnd(withBonus.difference)}.
           </li>
           <li>
-            <strong>Đầu năm 2026 công ty có thể đã khấu trừ theo quy định cũ.</strong> Phần đã kê khai, nộp theo quy định cũ trước 01/7/2026
-            được điều chỉnh khi quyết toán năm 2026.
+            <strong>Đầu năm có thể bị khấu trừ theo quy định cũ.</strong> Phần đã nộp trước 01/7/2026 được điều chỉnh khi quyết toán.
           </li>
         </ul>
         <p class="source">
@@ -434,10 +400,6 @@ const jsonLd = [
 
       <section>
         <h2>Ví dụ quyết toán thuế cả năm</h2>
-        <p>
-          Một người có thu nhập chịu thuế {formatMillions(example.income)}, đóng {formatMillions(example.insurance)} bảo hiểm, nuôi
-          một người phụ thuộc cả năm và đã bị khấu trừ {formatMillions(example.withheld)} tiền thuế.
-        </p>
         <div class="table-wrap">
           <table>
             <caption>Tính từ thu nhập chịu thuế đến số thuế được hoàn</caption>
@@ -447,39 +409,36 @@ const jsonLd = [
             </tbody>
           </table>
         </div>
-        <p>
-          Biểu thuế năm có 5 bậc, mỗi mốc gấp 12 lần mốc tháng. Xem <a href="/bieu-thue-tncn-2026/">biểu thuế TNCN 2026</a>.
-        </p>
+        <p>Biểu thuế năm có 5 bậc, mỗi mốc gấp 12 lần mốc tháng. Xem <a href="/bieu-thue-tncn-2026/">biểu thuế TNCN 2026</a>.</p>
       </section>
 
       <section>
         <h2>Thu nhập phụ đã khấu trừ {sideRate}</h2>
-        <p>
-          Nơi trả tiền từ 5 triệu mỗi lần cho người không ký hợp đồng lao động hoặc ký dưới 3 tháng phải khấu trừ {sideRate}. Bạn có
-          thể để riêng phần này khi quyết toán nếu đủ hai điều kiện: thuế {sideRate} đã thực sự được khấu trừ, và bình quân không
-          quá {sideLimit} mỗi tháng. Quy định không nói rõ cách chia bình quân. Công cụ giả định lấy tổng cả năm chia 12.
-        </p>
-        <p>
-          Khoản chưa bị khấu trừ, chẳng hạn mỗi lần nhận dưới 5 triệu hoặc bạn đã làm cam kết, không thuộc diện để riêng mà phải gộp khi quyết toán.
-        </p>
-        <p>
-          Để riêng hay gộp có lợi hơn tùy mức thuế của bạn. Gộp có thể giúp bạn được hoàn khi thu nhập cả năm thấp, nhưng có thể
-          khiến bạn nộp thêm khi phần thu nhập này rơi vào bậc trên {sideRate}. Công cụ ở trên so sánh hai cách. Nếu gộp, bạn phải
-          tự quyết toán.
-        </p>
-        <p>
-          <strong>Điểm chưa rõ:</strong> nếu bạn thuộc diện tự quyết toán, ví dụ để trừ chi phí y tế, văn bản không nói rõ bạn có
-          còn được để riêng thu nhập phụ hay không. Hãy hỏi cơ quan thuế trước khi nộp.
-        </p>
+        <ul>
+          <li>
+            <strong>Được để riêng, không phải quyết toán:</strong> thuế {sideRate} đã thực sự được khấu trừ và bình quân không quá {sideLimit} mỗi
+            tháng. Vẫn ủy quyền được nếu đủ hai điều kiện ở trên. Quy định không nói rõ cách chia bình quân, công cụ lấy tổng cả năm chia 12.
+          </li>
+          <li><strong>Phải gộp khi quyết toán:</strong> vượt mức trên, hoặc chưa bị khấu trừ (ví dụ mỗi lần dưới 5 triệu, đã làm cam kết).</li>
+          <li><strong>Nếu gộp:</strong> có thể lợi khi thu nhập cả năm thấp, thiệt khi rơi vào bậc trên {sideRate}. Bạn phải tự quyết toán.</li>
+        </ul>
+        <details class="faq">
+          <summary>Hai trường hợp văn bản chưa nói rõ</summary>
+          <p>Hãy hỏi cơ quan thuế xem có được để riêng thu nhập phụ hay không khi:</p>
+          <ul>
+            <li>Bạn thuộc diện tự quyết toán, ví dụ để trừ chi phí y tế.</li>
+            <li>Công ty cũ trả thêm sau khi hợp đồng lao động đã chấm dứt và đã khấu trừ {sideRate}.</li>
+          </ul>
+        </details>
       </section>
 
       <section>
         <h2>Chênh lệch từ {waiver} trở xuống</h2>
         <ul>
-          <li><strong>Nộp thừa:</strong> không được hoàn mà bù trừ vào kỳ sau.</li>
+          <li><strong>Nộp thừa:</strong> không hoàn, bù trừ vào kỳ sau.</li>
           <li>
-            <strong>Còn thiếu:</strong> được miễn. Đây là cách chúng tôi hiểu quy định: mức {waiver} áp dụng cho số còn phải nộp sau
-            khi đã trừ phần thuế bị khấu trừ trong năm. Văn bản chỉ miễn số thuế này, không nói bạn được bỏ qua việc quyết toán.
+            <strong>Còn thiếu:</strong> được miễn nộp. Chúng tôi hiểu mức này áp dụng cho số còn phải nộp sau khi trừ thuế đã khấu trừ.
+            Văn bản không nói bạn được bỏ qua việc quyết toán.
           </li>
         </ul>
       </section>
@@ -487,8 +446,7 @@ const jsonLd = [
       <section>
         <h2>Hạn quyết toán thuế TNCN 2026</h2>
         <p>{deadline}</p>
-        <p>Hạn này áp dụng cho cá nhân tự quyết toán. Nếu ủy quyền, hãy hỏi công ty ngày cần gửi hồ sơ.</p>
-        <p>{leavingDeadline}</p>
+        <p>Áp dụng khi tự quyết toán. Nếu ủy quyền, hãy hỏi công ty ngày cần gửi hồ sơ.</p>
       </section>
 
       <section>
@@ -515,7 +473,7 @@ const jsonLd = [
         252/2026/NĐ-CP (Điều 3, 10, 29, 32).
       </p>
       <p class="disclaimer">
-        Kết quả và nội dung mang tính tham khảo, không thay cho tư vấn thuế. Cập nhật ngày <time datetime={updatedIso}>{updatedText}</time>.
+        Nội dung mang tính tham khảo, không thay cho tư vấn thuế. Cập nhật ngày <time datetime={updatedIso}>{updatedText}</time>.
       </p>
     </article>
   </main>

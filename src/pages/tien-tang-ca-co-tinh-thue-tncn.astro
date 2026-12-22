@@ -43,41 +43,47 @@ const faq = [
   </p>
 
   <h2>Khác gì so với trước?</h2>
-  <p>
-    Theo quy định cũ (Luật Thuế TNCN 2007 và Thông tư 111/2013/TT-BTC), chỉ <em>phần chênh lệch</em> được miễn: phần tiền làm
-    thêm giờ, làm đêm được trả cao hơn so với tiền lương làm việc ban ngày, trong giờ. Ví dụ giờ tăng ca được trả 150% lương
-    thường thì phần 50% trả thêm được miễn, còn phần 100% tương ứng với lương thường vẫn tính thuế. Luật mới bỏ cách tính này
-    và miễn cho toàn bộ khoản tiền.
-  </p>
+  <ul>
+    <li>
+      <strong>Trước đây:</strong> chỉ miễn <em>phần chênh lệch</em> trả cao hơn lương làm ban ngày, trong giờ. Ví dụ giờ tăng ca
+      trả 150% thì miễn 50%, còn 100% vẫn tính thuế.
+    </li>
+    <li><strong>Luật mới:</strong> miễn toàn bộ, trong giới hạn của luật lao động.</li>
+  </ul>
 
   <h2>Trường hợp nào vẫn phải tính thuế?</h2>
-  <p>
-    Nghị định 253/2026/NĐ-CP (Điều 26) chỉ miễn thuế cho tiền làm đêm, làm thêm giờ tại nơi làm việc
-    <em>phù hợp với quy định về điều kiện và thời gian</em> của pháp luật lao động. Nếu số tiền này vượt mức quy định của pháp
-    luật, phần vượt được tính vào thu nhập chịu thuế. Bộ luật Lao động 2019 giới hạn số giờ làm thêm theo ngày, tháng và năm
-    (Điều 107), nên tăng ca vượt giới hạn này có thể không được miễn hết.
-  </p>
+  <ul>
+    <li>
+      <strong>Không đúng điều kiện:</strong> chỉ miễn cho tiền làm đêm, làm thêm giờ tại nơi làm việc,{' '}
+      <em>phù hợp với quy định về điều kiện và thời gian</em> của luật lao động.
+    </li>
+    <li>
+      <strong>Vượt giờ làm thêm tối đa</strong> theo ngày, tháng, năm (Điều 107 Bộ luật Lao động 2019): có thể không được miễn
+      hết.
+    </li>
+  </ul>
+  <details class="faq">
+    <summary>Giấy tờ chứng minh tiền tăng ca</summary>
+    <p>
+      <strong>Công ty lập bảng kê</strong> thời gian làm đêm, làm thêm giờ và số tiền đã trả, lưu lại để xuất trình khi cơ quan
+      thuế yêu cầu. Không có bảng kê thì chứng minh bằng bảng lương, bảng chấm công, hợp đồng lao động.
+    </p>
+    <p><strong>Bạn chỉ cần</strong> kiểm tra phiếu lương có tách riêng khoản này hay không.</p>
+  </details>
 
   <h2>Ví dụ: lương 30 triệu, trong đó 6 triệu tiền tăng ca</h2>
   <WorkedExample result={exempt} caption={`Lương gross ${formatMillions(gross)} gồm ${formatMillions(ot)} tăng ca, không có người phụ thuộc, vùng I`} />
   <p>
-    Nếu toàn bộ {formatMillions(ot)} tiền tăng ca phải tính thuế, thuế tháng này sẽ là {formatVnd(taxed.incomeTax)}. Nhờ được
-    miễn, bạn nộp ít hơn <strong>{formatVnd(saving)}</strong>.
+    Nếu {formatMillions(ot)} tăng ca phải tính thuế, thuế tháng này là {formatVnd(taxed.incomeTax)}. Nhờ được miễn, bạn nộp ít
+    hơn <strong>{formatVnd(saving)}</strong>.
   </p>
   <a class="cta" href={calcLink({ luong: gross, ot })}>Mở ví dụ này trong máy tính</a>
 
   <h2>Cách nhập tiền tăng ca vào máy tính</h2>
   <ol>
-    <li>Nhập tổng lương gross của tháng, đã bao gồm tiền tăng ca.</li>
-    <li>Mở mục "Tùy chỉnh thêm", nhập số tiền làm thêm giờ, ca đêm vào ô riêng.</li>
-    <li>Máy tính trừ khoản này khỏi thu nhập chịu thuế và không tính bảo hiểm trên đó.</li>
+    <li>Nhập tổng lương gross của tháng, gồm cả tiền tăng ca.</li>
+    <li>Mở mục "Tùy chỉnh thêm", nhập tiền làm thêm giờ, ca đêm vào ô riêng.</li>
   </ol>
-
-  <p class="note">
-    Công ty trả lương phải lập bảng kê ghi rõ thời gian làm đêm, làm thêm giờ và số tiền đã trả, lưu lại để xuất trình khi cơ
-    quan thuế yêu cầu. Nếu không lập bảng kê riêng, công ty chứng minh bằng bảng lương, bảng chấm công, hợp đồng lao động. Bạn
-    chỉ cần kiểm tra phiếu lương có tách riêng khoản này hay không.
-  </p>
 
   <p class="source">
     Căn cứ: khoản 8 Điều 4 và khoản 2 Điều 29 Luật Thuế TNCN số 109/2025/QH15; Điều 26 Nghị định 253/2026/NĐ-CP; Luật Thuế

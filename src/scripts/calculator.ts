@@ -139,28 +139,28 @@ function render(r: SalaryResult, m: Mode, deps: number) {
 
   const old = compareWithOldLaw(r, deps);
   if (old.incomeTax === 0 && r.incomeTax === 0) {
-    compare.textContent = 'Mức lương này không phải nộp thuế TNCN theo cả luật cũ và luật mới.';
+    compare.textContent = 'Không phải nộp thuế theo cả luật cũ và luật mới.';
   } else if (old.monthlySaving > 0) {
     compare.innerHTML = '';
     compare.append(
-      'So với luật cũ, bạn nộp ít hơn ',
+      'Nộp ít hơn luật cũ ',
       Object.assign(document.createElement('strong'), { textContent: `${formatVnd(old.monthlySaving)} mỗi tháng` }),
-      `, tức ${formatVnd(old.monthlySaving * 12)} mỗi năm. Luật cũ tính thuế ${formatVnd(old.incomeTax)}.`,
+      `, ${formatVnd(old.monthlySaving * 12)} mỗi năm.`,
     );
   } else {
-    compare.textContent = `Số thuế bằng với luật cũ (${formatVnd(old.incomeTax)}).`;
+    compare.textContent = `Bằng thuế theo luật cũ (${formatVnd(old.incomeTax)}).`;
   }
   if (r.taxExemptIncome > 0) {
     // compareWithOldLaw treats overtime as fully exempt under both laws; the old law only exempted the premium part.
     compare.append(
-      ' Phép so sánh coi tiền làm thêm giờ được miễn thuế ở cả hai luật. Thực ra luật cũ chỉ miễn phần trả cao hơn lương thường, nên luật cũ thu nhiều thuế hơn con số trên.',
+      ' Riêng tiền làm thêm, luật cũ chỉ miễn phần trả cao hơn lương thường, nên thuế theo luật cũ thực tế có thể cao hơn.',
     );
   }
 
   employer.hidden = r.employerInsurance.total === 0;
   employer.textContent =
     r.employerInsurance.total > 0
-      ? `Doanh nghiệp đóng thêm ${formatVnd(r.employerInsurance.total)} bảo hiểm (21,5%). Tổng chi phí cho vị trí này: ${formatVnd(r.employerCost)}.`
+      ? `Công ty đóng thêm ${formatVnd(r.employerInsurance.total)} bảo hiểm (21,5%), tổng chi phí ${formatVnd(r.employerCost)}.`
       : '';
 }
 

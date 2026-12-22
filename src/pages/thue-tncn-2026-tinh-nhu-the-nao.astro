@@ -10,7 +10,7 @@ import {
   PERSONAL_DEDUCTION,
   baseSalary,
 } from '../lib/tax/rules';
-import { formatBp, formatMillions, formatNumber, formatVnd } from '../lib/format';
+import { formatBp, formatMillions, formatVnd } from '../lib/format';
 import { calcLink, SETTLEMENT_PATH } from '../lib/guides';
 
 const period = { year: 2026, month: 7 };
@@ -19,7 +19,7 @@ const ex2 = grossToNet({ gross: 50_000_000, dependents: 2, region: 1, period });
 const cap = INSURANCE_CAP_MULTIPLE * baseSalary(period);
 const limit = taxFreeGrossLimit({ dependents: 0, region: 1, period });
 const ins = formatBp(EMPLOYEE_TOTAL_BP);
-const m = (n: number) => `${formatNumber(n / 1e6)} triệu`;
+const m = (n: number) => formatMillions(n, 2);
 
 const faq = [
   {
@@ -56,19 +56,18 @@ const faq = [
   </p>
   <ol>
     <li>
-      <strong>Bảo hiểm bắt buộc:</strong> BHXH {formatBp(EMPLOYEE_RATES_BP.socialInsurance)}, BHYT {formatBp(EMPLOYEE_RATES_BP.healthInsurance)}, BHTN
-      {formatBp(EMPLOYEE_RATES_BP.unemploymentInsurance)} trên lương đóng bảo hiểm. BHXH và BHYT chỉ tính
-      tới mức trần {formatVnd(cap)} ({INSURANCE_CAP_MULTIPLE} lần lương cơ sở từ 01/7/2026).
+      <strong>Bảo hiểm bắt buộc:</strong> BHXH {formatBp(EMPLOYEE_RATES_BP.socialInsurance)} và BHYT {formatBp(EMPLOYEE_RATES_BP.healthInsurance)}{' '}
+      (tính tới trần {formatVnd(cap)} từ 01/7/2026), BHTN {formatBp(EMPLOYEE_RATES_BP.unemploymentInsurance)} lương đóng bảo hiểm.
     </li>
     <li>
-      <strong>Thu nhập miễn thuế:</strong> tiền làm thêm giờ, làm ca đêm (trong giới hạn của luật lao động) được trừ ra.
+      <strong>Thu nhập miễn thuế:</strong> tiền làm thêm giờ, ca đêm trong giới hạn của luật lao động.
       Xem <a href="/tien-tang-ca-co-tinh-thue-tncn/">tiền tăng ca có tính thuế không</a>.
     </li>
     <li>
-      <strong>Giảm trừ gia cảnh:</strong> {m(PERSONAL_DEDUCTION)} mỗi tháng cho bản thân, {m(DEPENDENT_DEDUCTION)} cho mỗi
-      người phụ thuộc đã đăng ký. Xem <a href="/giam-tru-gia-canh-2026/">giảm trừ gia cảnh 2026</a>.
+      <strong>Giảm trừ gia cảnh:</strong> cho bản thân và mỗi người phụ thuộc đã đăng ký.
+      Xem <a href="/giam-tru-gia-canh-2026/">giảm trừ gia cảnh 2026</a>.
     </li>
-    <li><strong>Áp biểu thuế:</strong> chia thu nhập tính thuế vào từng bậc, mỗi phần nhân thuế suất của bậc đó rồi cộng lại.</li>
+    <li><strong>Áp biểu thuế:</strong> tính từng phần rồi cộng lại, bậc cao chỉ đánh trên phần vượt ngưỡng.</li>
   </ol>
 
   <h2>Ví dụ 1: lương gross 30 triệu, không có người phụ thuộc</h2>
@@ -77,26 +76,21 @@ const faq = [
 
   <h2>Ví dụ 2: lương gross 50 triệu, 2 người phụ thuộc</h2>
   <WorkedExample result={ex2} caption="Lương gross 50 triệu, 2 người phụ thuộc, vùng I, từ tháng 7/2026" />
-  <p>
-    Hai người phụ thuộc được trừ thêm {formatVnd(ex2.dependentDeduction)} mỗi tháng, nên dù lương cao hơn 20 triệu,
-    thuế chỉ là {formatVnd(ex2.incomeTax)}.
-  </p>
   <a class="cta" href={calcLink({ luong: ex2.gross, npt: 2 })}>Mở ví dụ này trong máy tính</a>
 
   <h2>Những điểm hay tính nhầm</h2>
   <ul>
     <li>
-      Nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn lương thực tế. Khi đó bảo hiểm ít hơn {ins} lương gross
-      và thuế cao hơn một chút. Máy tính có ô "Lương đóng bảo hiểm" cho trường hợp này.
+      <strong>Đóng bảo hiểm trên lương thấp hơn lương thực tế:</strong> bảo hiểm ít hơn, thuế cao hơn một chút. Nhập ở ô "Lương
+      đóng bảo hiểm" của máy tính.
     </li>
-    <li>Biểu thuế áp lũy tiến từng phần: bậc cao chỉ đánh trên phần thu nhập vượt ngưỡng, không đánh trên toàn bộ.</li>
     <li>
-      Không có người phụ thuộc thì lương gross đến khoảng {formatMillions(limit)} chưa phải nộp thuế.
+      <strong>Chưa phải nộp thuế:</strong> lương gross đến khoảng {formatMillions(limit)}, không có người phụ thuộc.
       Xem <a href="/luong-bao-nhieu-phai-dong-thue-tncn/">lương bao nhiêu thì phải đóng thuế</a>.
     </li>
     <li>
-      Thuế khấu trừ mỗi tháng được tính lại trên tổng thu nhập cả năm khi quyết toán, nên bạn có thể được hoàn hoặc phải nộp
-      thêm. Xem <a href={SETTLEMENT_PATH}>công cụ quyết toán thuế TNCN 2026</a>.
+      <strong>Thuế trừ hằng tháng chưa phải số cuối:</strong> quyết toán tính lại theo cả năm, bạn có thể được hoàn hoặc phải nộp thêm.
+      Xem <a href={SETTLEMENT_PATH}>công cụ quyết toán thuế TNCN 2026</a>.
     </li>
   </ul>
 

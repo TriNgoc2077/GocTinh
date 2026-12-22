@@ -63,10 +63,9 @@ const faq = [
 
   <h2>Giảm trừ gia cảnh giúp bớt bao nhiêu thuế?</h2>
   <p>
-    Giảm trừ không trừ thẳng vào tiền thuế mà trừ vào thu nhập trước khi tính thuế. Mỗi người phụ thuộc bớt{' '}
-    {m(DEPENDENT_DEDUCTION)} thu nhập tính thuế, tức bớt từ {formatVnd((DEPENDENT_DEDUCTION * lowRate) / 10_000)} (bậc{' '}
-    {formatBp(lowRate)}) đến {formatVnd((DEPENDENT_DEDUCTION * topRate) / 10_000)} (bậc {formatBp(topRate)}) tiền thuế mỗi
-    tháng, tùy bậc thuế cao nhất của bạn.
+    Giảm trừ làm giảm thu nhập tính thuế, không trừ thẳng vào tiền thuế. Mỗi người phụ thuộc giúp bớt từ{' '}
+    {formatVnd((DEPENDENT_DEDUCTION * lowRate) / 10_000)} (bậc {formatBp(lowRate)}) đến{' '}
+    {formatVnd((DEPENDENT_DEDUCTION * topRate) / 10_000)} (bậc {formatBp(topRate)}) mỗi tháng, tùy bậc thuế cao nhất của bạn.
   </p>
   <div class="table-wrap">
     <table>
@@ -89,48 +88,64 @@ const faq = [
   <a class="cta" href="/">Tính với số người phụ thuộc của bạn</a>
 
   <h2>Ai được tính là người phụ thuộc?</h2>
-  <p>
-    Theo Luật 109/2025/QH15 (khoản 4 Điều 10) và Nghị định 253/2026/NĐ-CP (Điều 47), người phụ thuộc là người bạn có trách
-    nhiệm nuôi dưỡng. "Con" ở đây gồm con đẻ, con nuôi hợp pháp, con riêng của vợ hoặc chồng.
-  </p>
   <ul>
     <li><strong>Con dưới 18 tuổi:</strong> không xét thu nhập.</li>
-    <li><strong>Con từ 18 tuổi trở lên</strong> mất năng lực hành vi dân sự, khuyết tật hoặc không có khả năng lao động: không xét thu nhập.</li>
     <li>
-      <strong>Con đang học</strong> đại học, cao đẳng, trung học chuyên nghiệp, học nghề, kể cả con từ 18 tuổi còn học phổ
-      thông (tính cả thời gian chờ kết quả thi từ tháng 6 đến tháng 9 năm lớp 12): không có thu nhập hoặc thu nhập thấp.
+      <strong>Con từ 18 tuổi trở lên</strong> mất năng lực hành vi dân sự, khuyết tật hoặc không có khả năng lao động: không
+      xét thu nhập.
     </li>
     <li>
-      <strong>Vợ hoặc chồng; cha mẹ đẻ, cha dượng, mẹ kế, cha mẹ nuôi, cha mẹ vợ hoặc chồng:</strong> nếu còn trong độ tuổi lao
-      động thì phải không có khả năng lao động; ngoài độ tuổi lao động thì chỉ xét thu nhập.
+      <strong>Con đang học</strong> đại học, cao đẳng, trung học chuyên nghiệp, học nghề, hoặc từ 18 tuổi còn học phổ thông:
+      không có thu nhập hoặc thu nhập thấp.
     </li>
     <li>
-      <strong>Người thân không nơi nương tựa đang sống cùng bạn</strong> mà bạn có nghĩa vụ nuôi dưỡng: anh chị em ruột, ông bà
-      nội ngoại, cô dì chú bác cậu ruột, cháu ruột. Điều kiện về khả năng lao động và thu nhập giống nhóm trên.
+      <strong>Vợ hoặc chồng, cha mẹ hai bên:</strong> không có thu nhập hoặc thu nhập thấp. Còn trong độ tuổi lao động thì
+      đồng thời phải không có khả năng lao động.
+    </li>
+    <li>
+      <strong>Người thân không nơi nương tựa</strong> đang sống cùng bạn, bạn có nghĩa vụ nuôi dưỡng: điều kiện như vợ chồng,
+      cha mẹ.
     </li>
   </ul>
   <p>
-    "Thu nhập thấp" là thu nhập bình quân tháng trong năm từ mọi nguồn không quá <strong>3 triệu đồng</strong> theo Thông tư
-    87/2026/TT-BTC (trước đây là 1 triệu). "Không có khả năng lao động" là suy giảm khả năng lao động từ 81% trở lên.
+    <strong>Thu nhập thấp:</strong> bình quân tháng trong năm từ mọi nguồn không quá <strong>3 triệu đồng</strong> (trước đây
+    1 triệu). <strong>Không có khả năng lao động:</strong> suy giảm khả năng lao động từ 81% trở lên.
   </p>
-  <p>
-    Người phụ thuộc phải được đăng ký (qua công ty hoặc trực tiếp với cơ quan thuế) kèm hồ sơ chứng minh, hạn chót trước ngày
-    31/12 của năm tính thuế. Trong năm, công ty tạm tính giảm trừ từ tháng bạn đăng ký. Những tháng chưa được tính sẽ được tính
-    lại khi quyết toán, kể từ tháng phát sinh nghĩa vụ nuôi dưỡng.
-  </p>
+  <details class="faq">
+    <summary>Con, cha mẹ, người thân gồm những ai?</summary>
+    <p><strong>Con:</strong> con đẻ, con nuôi hợp pháp, con riêng của vợ hoặc chồng.</p>
+    <p><strong>Con học lớp 12:</strong> tính cả thời gian chờ kết quả thi, từ tháng 6 đến tháng 9.</p>
+    <p><strong>Cha mẹ:</strong> cha mẹ đẻ, cha dượng, mẹ kế, cha mẹ nuôi, cha mẹ vợ hoặc chồng.</p>
+    <p><strong>Người thân:</strong> anh chị em ruột, ông bà nội ngoại, cô dì chú bác cậu ruột, cháu ruột.</p>
+  </details>
+  <ul>
+    <li>
+      <strong>Đăng ký trước ngày 31/12</strong> của năm tính thuế, qua công ty hoặc cơ quan thuế, kèm hồ sơ chứng minh.
+    </li>
+    <li>
+      <strong>Trong năm:</strong> công ty tạm tính giảm trừ từ tháng bạn đăng ký. Tháng còn thiếu được tính lại khi quyết
+      toán, kể từ tháng phát sinh nghĩa vụ nuôi dưỡng.
+    </li>
+  </ul>
 
   <h2>Giảm trừ chi phí y tế, giáo dục từ năm 2026</h2>
-  <p>
-    Ngoài giảm trừ gia cảnh, Nghị định 253/2026/NĐ-CP (khoản 2 Điều 49) cho trừ thêm chi phí của bạn và người phụ thuộc:
-  </p>
+  <p>Được trừ thêm chi phí của bạn và người phụ thuộc:</p>
   <ul>
-    <li>Khám, chữa bệnh tại cơ sở y tế trong nước, thuộc danh mục bảo hiểm y tế chi trả: tổng không quá 23 triệu đồng/năm.</li>
-    <li>Học phí mầm non, phổ thông, giáo dục nghề nghiệp, đại học và các kỹ năng chuyên môn khác tại cơ sở trong nước: tổng không quá 24 triệu đồng/năm.</li>
+    <li>
+      <strong>Y tế, tổng tối đa 23 triệu đồng/năm:</strong> khám, chữa bệnh trong nước, thuộc danh mục bảo hiểm y tế chi trả.
+    </li>
+    <li>
+      <strong>Giáo dục, tổng tối đa 24 triệu đồng/năm:</strong> học phí mầm non, phổ thông, giáo dục nghề nghiệp, đại học, kỹ
+      năng chuyên môn khác tại cơ sở trong nước.
+    </li>
+    <li>
+      <strong>Điều kiện:</strong> hóa đơn, chứng từ ghi tên bạn hoặc người phụ thuộc; không được nguồn khác chi trả (kể cả bảo
+      hiểm); chỉ trừ trong năm phát sinh.
+    </li>
   </ul>
   <p class="note">
-    Các khoản này phải có hóa đơn, chứng từ ghi tên bạn hoặc người phụ thuộc, không được chi trả từ nguồn khác (kể cả bảo hiểm),
-    và chỉ trừ trong năm phát sinh. Đây là khoản tính theo năm, thường được tính khi quyết toán, nên máy tính lương theo tháng
-    chưa đưa vào. Bạn có thể nhập ở <a href={SETTLEMENT_PATH}>công cụ quyết toán thuế TNCN 2026</a>.
+    Thường tính khi quyết toán, máy tính lương theo tháng chưa đưa vào. Nhập ở{' '}
+    <a href={SETTLEMENT_PATH}>công cụ quyết toán thuế TNCN 2026</a>.
   </p>
 
   <p class="source">
