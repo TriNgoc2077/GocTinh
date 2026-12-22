@@ -24,6 +24,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - Astro + TypeScript strict, Vitest. Site tĩnh, mọi phép tính chạy trên trình duyệt.
 - `docs/tax-rules-2026.md`: **nguồn sự thật** về quy định. Sửa con số nào thì sửa cả file này và `src/lib/tax/rules.ts`.
 - `src/lib/tax/`: phần tính toán thuần (`grossToNet`, `netToGross`, `compareWithOldLaw`), có test.
+- `src/lib/salary-period.ts`: các kỳ lương của máy tính, kỳ mặc định theo ngày giờ Việt Nam, đọc kỳ từ liên kết (`ky`,
+  liên kết cũ có `luong` mà không có `ky` luôn là 2026-07) và nhãn vùng theo kỳ, có test.
 - `src/scripts/calculator.ts`: xử lý tương tác trên trang. `src/pages/index.astro`: trang chính kèm nội dung SEO.
 - Công cụ quyết toán năm ở `src/pages/quyet-toan-thue-tncn-2026.astro`:
   - `src/lib/tax/annual.ts`: phần tính thuần (`settleYear` tính quyết toán, `estimateYear` ước tính cả năm từ lương tháng), có test.
@@ -109,12 +111,13 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic. Trước khi bật: thêm mục Quảng cáo vào chính sách bảo mật (có sẵn ghi chú TODO trong `chinh-sach-bao-mat.astro`)
 - [x] Công cụ quyết toán thuế cả năm (`/quyet-toan-thue-tncn-2026/`, xong 22/12/2026)
 - [ ] Công cụ tính lương hưu (dùng lại phần tính bảo hiểm), trang lịch trả và mức tăng lương hưu
-- [ ] Theo dõi văn bản mới: lương tối thiểu vùng 2027, lương cơ sở mới. (Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra;
+- [x] Máy tính lương có kỳ "Từ tháng 1/2027" với lương tối thiểu vùng theo NĐ 399/2026 (22/12/2026)
+- [ ] Theo dõi văn bản mới: lương cơ sở 2027. (Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra;
       giảm trừ y tế 23tr/năm, giáo dục 24tr/năm, bảo hiểm hưu trí bổ sung đã có trong công cụ quyết toán năm)
 - [ ] Theo dõi lịch nghỉ lễ 30/4/2027 chính thức để sửa hạn quyết toán "dự kiến 4/5/2027"
 - [x] Máy tính lương: `?luong=` từng bị gửi kèm trong header `Referer` khi trình duyệt tải lại favicon hoặc khi bấm sang
       trang khác. Đã đổi `Referrer-Policy` sang `strict-origin` trong `public/_headers`
-- [ ] Sau khi deploy: kiểm tra trên site thật là `Referer` không còn chứa `luong=`
+- [x] Sau khi deploy: kiểm tra trên site thật là `Referer` không còn chứa `luong=` (22/12/2026, Chrome: 0/30 yêu cầu)
 - [ ] Tải lại trang hoặc mở liên kết `?luong=` vẫn gửi số lên máy chủ. Muốn hết hẳn phải chuyển dữ liệu ra sau dấu `#`
       (vẫn phải đọc được liên kết `?` cũ)
 
@@ -178,5 +181,10 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   Bên dưới công cụ có bài viết và FAQ, liên kết từ trang chủ, footer, "Xem thêm" và hai bài hướng dẫn. Sửa chính sách bảo mật: trước đó
   ghi "không dùng công cụ thống kê" trong khi Cloudflare Web Analytics đang chạy, và ghi việc gõ số không tạo yêu cầu nào trong khi
   Chrome tải lại favicon kèm địa chỉ có số lương; đã chặn bằng `Referrer-Policy: strict-origin`. 149 test. Lighthouse trang mới và trang chủ: 100 cả bốn mục trên máy tính;
-  trên điện thoại hiệu năng 99–100, ba mục còn lại 100. Đã commit và push lên `main`. Buổi sau: kiểm tra `Referer`
-  trên site thật và gửi trang mới trong Search Console.
+  trên điện thoại hiệu năng 99–100, ba mục còn lại 100. Đã commit và push lên `main`. Đã yêu cầu Google lập chỉ mục trang mới.
+  Buổi sau: xem trang đã được lập chỉ mục chưa, thử trên điện thoại thật, Safari và Firefox.
+- **22/12/2026 (buổi 3):** Thêm kỳ lương 2027 theo Nghị định 399/2026 (lương tối thiểu vùng mới, hiệu lực 01/01/2027); lương cơ sở giữ
+  2.530.000 vì chưa thấy quyết định mới. Trang mặc định chọn kỳ 2027 từ 01/01/2027 giờ Việt Nam; liên kết mới luôn ghi `ky`.
+  Chưa đọc phụ lục địa bàn từng vùng. Công cụ quyết toán và các bài hướng dẫn giữ nguyên. 171 test. Đã thử trên Chrome
+  (link cũ, đổi kỳ, mốc giao thừa). Đã commit và push lên `main`. Buổi sau: sau 01/01/2027 xem trang mặc định đã sang kỳ 2027 chưa,
+  cân nhắc tiêu đề trang chủ (vẫn ghi 2026) và đối chiếu phụ lục địa bàn với gợi ý "Vùng I".

@@ -3,6 +3,8 @@ import { compareWithOldLaw, grossToNet, netToGross, progressiveTax, quickTaxTabl
 
 const H1_2026 = { year: 2026, month: 3 };
 const H2_2026 = { year: 2026, month: 9 };
+const DEC_2026 = { year: 2026, month: 12 };
+const JAN_2027 = { year: 2027, month: 1 };
 
 describe('progressiveTax (5 brackets, Law 109/2025/QH15)', () => {
   it.each([
@@ -43,6 +45,34 @@ describe('grossToNet — spec test cases (docs/tax-rules-2026.md §6)', () => {
     expect(r.taxableIncome).toBe(72_493_000);
     expect(r.incomeTax).toBe(12_247_900);
     expect(r.net).toBe(81_945_100);
+  });
+});
+
+describe('grossToNet — 2027 regional minimum wage (NĐ 399/2026/NĐ-CP)', () => {
+  it('TC4: 120M, no dependents, January 2027 -> new unemployment insurance cap', () => {
+    const r = grossToNet({ gross: 120_000_000, dependents: 0, region: 1, period: JAN_2027 });
+    expect(r.employeeInsurance.socialInsurance).toBe(4_048_000); // 50.6M * 8%
+    expect(r.employeeInsurance.healthInsurance).toBe(759_000); // 50.6M * 1.5%
+    expect(r.employeeInsurance.unemploymentInsurance).toBe(1_140_000); // 114M * 1%
+    expect(r.employeeInsurance.total).toBe(5_947_000);
+    expect(r.taxableIncome).toBe(98_553_000);
+    expect(r.incomeTax).toBe(20_065_900);
+    expect(r.net).toBe(93_987_100);
+  });
+
+  it('keeps the old cap in December 2026', () => {
+    const r = grossToNet({ gross: 120_000_000, dependents: 0, region: 1, period: DEC_2026 });
+    expect(r.employeeInsurance.unemploymentInsurance).toBe(1_062_000); // 106.2M * 1%
+  });
+
+  it.each([
+    [1, 1_140_000],
+    [2, 1_016_000],
+    [3, 890_000],
+    [4, 808_000],
+  ] as const)('region %i: unemployment insurance at the 2027 cap is %i', (region, expected) => {
+    const r = grossToNet({ gross: 200_000_000, dependents: 0, region, period: JAN_2027 });
+    expect(r.employeeInsurance.unemploymentInsurance).toBe(expected);
   });
 });
 

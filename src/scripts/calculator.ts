@@ -1,6 +1,7 @@
 import { compareWithOldLaw, grossToNet, netToGross, type SalaryResult } from '../lib/tax/calc';
-import type { Period, Region } from '../lib/tax/rules';
+import type { Region } from '../lib/tax/rules';
 import { formatBp, formatVnd, parseAmount } from '../lib/format';
+import { regionLabel, resolveSalaryPeriod, toPeriod, type SalaryPeriod } from '../lib/salary-period';
 import { formatMoneyInput } from './money-input';
 import { setupPeek } from './peek';
 
@@ -31,11 +32,6 @@ const srSummary = $('sr-summary');
 
 const mode = (): Mode =>
   (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value as Mode) ?? 'g2n';
-
-const toPeriod = (v: string): Period => {
-  const [y, m] = v.split('-').map(Number);
-  return { year: y, month: m };
-};
 
 const dependentCount = () => Math.max(0, Math.min(20, Math.floor(Number(dependents.value) || 0)));
 
@@ -191,14 +187,13 @@ function syncUrl() {
   if (a !== null) p.set('luong', String(a));
   if (dependentCount()) p.set('npt', String(dependentCount()));
   if (region.value !== '1') p.set('vung', region.value);
-  if (period.value !== '2026-07') p.set('ky', period.value);
+  p.set('ky', period.value);
   const i = parseAmount(insurance.value);
   if (i !== null) p.set('bh', String(i));
   const e = parseAmount(exempt.value);
   if (e) p.set('ot', String(e));
   if (noInsurance.checked) p.set('khongbh', '1');
-  const qs = p.toString();
-  history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  history.replaceState(null, '', `?${p}`);
 }
 
 function readUrl() {
@@ -208,7 +203,7 @@ function readUrl() {
   if (p.has('luong')) amount.value = fmt(p.get('luong'));
   if (p.has('npt')) dependents.value = String(Number(p.get('npt')) || 0);
   if (['1', '2', '3', '4'].includes(p.get('vung') ?? '')) region.value = p.get('vung')!;
-  if (p.get('ky') === '2026-01') period.value = '2026-01';
+  period.value = resolveSalaryPeriod(p, new Date());
   insurance.value = fmt(p.get('bh'));
   exempt.value = fmt(p.get('ot'));
   noInsurance.checked = p.get('khongbh') === '1';
@@ -216,7 +211,15 @@ function readUrl() {
     form.querySelector<HTMLDetailsElement>('details.more')!.open = true;
 }
 
+/** Region options show the minimum wage of the selected period. */
+function labelRegions() {
+  for (const option of region.options) {
+    option.textContent = regionLabel(Number(option.value) as Region, period.value as SalaryPeriod);
+  }
+}
+
 function update(speak = true) {
+  labelRegions();
   const m = mode();
   amountLabel.textContent = m === 'g2n' ? 'Lương gross mỗi tháng' : 'Lương net mong muốn mỗi tháng';
   insurance.disabled = noInsurance.checked;

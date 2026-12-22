@@ -8,11 +8,17 @@ import {
   DEPENDENT_DEDUCTION,
   PERSONAL_DEDUCTION,
   TAX_BRACKETS_2026,
-  REGIONAL_MINIMUM_WAGE_2026,
 } from '../lib/tax/rules';
 import { formatBp, formatMillions, formatNumber } from '../lib/format';
 import { taxFreeGrossLimit } from '../lib/tax/calc';
-import { GUIDES, SETTLEMENT_PATH, SITE_NAME, UPDATED_TEXT } from '../lib/guides';
+import { GUIDES, SETTLEMENT_PATH, SITE_NAME } from '../lib/guides';
+import { defaultSalaryPeriod, regionLabel, SALARY_PERIODS } from '../lib/salary-period';
+
+// Only this page was re-reviewed for the 2027 period; the guides keep UPDATED_TEXT.
+const updatedText = '22/12/2026';
+
+// Preselected in the static HTML; the calculator script picks again from the link and the visitor's date.
+const buildPeriod = defaultSalaryPeriod(new Date());
 
 const limitPeriod = { year: 2026, month: 7 };
 const limit0 = taxFreeGrossLimit({ dependents: 0, region: 1, period: limitPeriod });
@@ -131,9 +137,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
           <select id="region" name="region" aria-describedby="region-hint">
             {
               ([1, 2, 3, 4] as const).map((r) => (
-                <option value={r}>
-                  Vùng {['I', 'II', 'III', 'IV'][r - 1]} (lương tối thiểu {formatNumber(REGIONAL_MINIMUM_WAGE_2026[r])} đ)
-                </option>
+                <option value={r}>{regionLabel(r, buildPeriod)}</option>
               ))
             }
           </select>
@@ -143,10 +147,15 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
         <div class="field">
           <label for="period">Kỳ lương</label>
           <select id="period" name="period" aria-describedby="period-hint">
-            <option value="2026-07">Từ tháng 7/2026</option>
-            <option value="2026-01">Tháng 1 đến 6/2026</option>
+            {
+              SALARY_PERIODS.map((p) => (
+                <option value={p.value} selected={p.value === buildPeriod}>
+                  {p.label}
+                </option>
+              ))
+            }
           </select>
-          <p class="hint" id="period-hint">Lương cơ sở tăng từ 2,34 lên 2,53 triệu từ 01/7/2026, nên mức trần BHXH, BHYT tăng lên 50,6 triệu.</p>
+          <p class="hint" id="period-hint">Lương cơ sở tăng từ 2,34 lên 2,53 triệu từ 01/7/2026, lương tối thiểu vùng tăng từ 01/01/2027. Lương cơ sở quyết định mức trần đóng BHXH, BHYT; lương tối thiểu vùng quyết định mức trần đóng BHTN.</p>
         </div>
 
         <details class="more">
@@ -276,7 +285,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
       </section>
 
       <p class="disclaimer">
-        Kết quả mang tính tham khảo, dựa trên quy định đang có hiệu lực. Cập nhật ngày {UPDATED_TEXT}.
+        Kết quả mang tính tham khảo, dựa trên quy định đang có hiệu lực. Cập nhật ngày {updatedText}.
         Số thuế thực tế có thể khác nếu bạn có thu nhập khác hoặc khoản giảm trừ khác.
       </p>
     </article>

@@ -109,14 +109,23 @@ export const REGIONAL_MINIMUM_WAGE_2026: Record<Region, number> = {
   4: 3_700_000,
 };
 
+/** Lương tối thiểu vùng from 01/01/2027 (NĐ 399/2026/NĐ-CP). */
+export const REGIONAL_MINIMUM_WAGE_2027: Record<Region, number> = {
+  1: 5_700_000,
+  2: 5_080_000,
+  3: 4_450_000,
+  4: 4_040_000,
+};
+
 /** Lương cơ sở: 2.340.000 before 01/07/2026, 2.530.000 from 01/07/2026 (NĐ 161/2026/NĐ-CP). */
 export function baseSalary(period: Period): number {
   const ym = period.year * 100 + period.month;
   return ym >= 202607 ? 2_530_000 : 2_340_000;
 }
 
-export function regionalMinimumWage(region: Region, _period: Period): number {
-  return REGIONAL_MINIMUM_WAGE_2026[region];
+export function regionalMinimumWage(region: Region, period: Period): number {
+  const ym = period.year * 100 + period.month;
+  return (ym >= 202701 ? REGIONAL_MINIMUM_WAGE_2027 : REGIONAL_MINIMUM_WAGE_2026)[region];
 }
 
 /** Earliest period these rules are valid for. */
