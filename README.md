@@ -9,7 +9,7 @@ Site tĩnh viết bằng Astro và TypeScript, không có backend, mọi phép t
 - **Quyết toán thuế TNCN 2026** (`/quyet-toan-thue-tncn-2026/`): ước tính số được hoàn hoặc phải nộp thêm cho cả năm.
 
 Liên kết chia sẻ đặt số liệu sau dấu `#`, phần này trình duyệt không gửi lên máy chủ. Liên kết cũ dạng `?luong=` vẫn đọc được,
-nhưng lần mở đầu tiên của liên kết đó vẫn gửi số lên máy chủ.
+nhưng mỗi lần mở liên kết đó, số trong liên kết vẫn được gửi lên máy chủ.
 
 ## Cài và chạy
 

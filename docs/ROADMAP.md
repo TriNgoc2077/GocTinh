@@ -124,8 +124,9 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [ ] Công cụ tính lương hưu (dùng lại phần tính bảo hiểm), trang lịch trả và mức tăng lương hưu
 - [x] Máy tính lương có kỳ "Từ tháng 1/2027" với lương tối thiểu vùng theo NĐ 399/2026 (22/12/2026)
 - [ ] Theo dõi lương cơ sở 2027 (tra 23/12/2026: chưa có văn bản đổi mức; theo Tuổi Trẻ, đề án cải cách tiền lương dự kiến
-      trình Trung ương tháng 3/2027). (Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra;
-      giảm trừ y tế 23tr/năm, giáo dục 24tr/năm, bảo hiểm hưu trí bổ sung đã có trong công cụ quyết toán năm)
+      trình Trung ương tháng 3/2027)
+- [x] Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra; giảm trừ y tế 23tr/năm, giáo dục 24tr/năm, bảo hiểm
+      hưu trí bổ sung đã có trong công cụ quyết toán năm
 - [x] Chuyển tiêu đề và nội dung sang 2027, ví dụ tính theo kỳ 1/2027, sửa gợi ý "Vùng I" theo phụ lục NĐ 399/2026 (22/12/2026)
 - [x] Tỷ lệ doanh nghiệp đóng 21,3% từ 01/02/2027 đến hết 2027 theo NĐ 424/2026 (22/12/2026)
 - [ ] Theo dõi dự thảo nâng BHYT 4,5% lên 5,1% (chưa áp dụng): theo dự thảo, một số nhóm từ 01/7/2027, người làm theo hợp
@@ -137,7 +138,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Sau khi deploy: kiểm tra trên site thật là `Referer` không còn chứa `luong=` (22/12/2026, Chrome: 0/30 yêu cầu)
 - [x] Rút gọn chữ trên toàn site, giữ nguyên phần SEO (22/12/2026, quy tắc ở `docs/superpowers/plans/2026-12-22-rut-gon-chu.md`)
 - [x] Chuyển số liệu của máy tính lương ra sau dấu `#` (23/12/2026, trên nhánh `dot-9-viec`): liên kết mới và tải lại trang
-      không gửi số lên máy chủ. Liên kết `?luong=` cũ vẫn đọc được, riêng lần mở đầu tiên vẫn gửi số
+      không gửi số lên máy chủ. Liên kết `?luong=` cũ vẫn đọc được, nhưng mỗi lần mở liên kết cũ vẫn gửi số lên máy chủ
 - [x] Test chạy trước mỗi lần build, test giao diện cho hai công cụ, Astro 7.5.3, README (23/12/2026, trên nhánh `dot-9-viec`)
 - [x] Đối chiếu nguyên văn NĐ 424/2026, TT 87/2026, NĐ 158/2025 Điều 7, TT 111/2013 Điều 3 khoản 1 điểm i và căn cứ mức giảm trừ, lương,
       tỷ lệ bảo hiểm (23/12/2026)

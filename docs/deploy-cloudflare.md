@@ -74,5 +74,5 @@ Gửi thử một thư tới `lienhe@goctinh.io.vn` trước khi đăng ký AdSe
 
 - **Google Search Console**: thêm property kiểu *Domain* cho `goctinh.io.vn` (xác minh bằng bản ghi TXT trong DNS Cloudflare),
   rồi gửi `https://goctinh.io.vn/sitemap-index.xml`.
-- **Cloudflare Web Analytics**: project Pages → **Metrics** → bật Web Analytics (không cookie). Trước khi bật, sửa mục
-  "Cookie và thống kê" trong `src/pages/chinh-sach-bao-mat.astro` (hiện ghi là chưa dùng thống kê) và đổi ngày cập nhật.
+- **Cloudflare Web Analytics**: project Pages → **Metrics** → bật Web Analytics (không cookie). Đã bật, và được mô tả ở mục
+  "Cookie và thống kê" trong `src/pages/chinh-sach-bao-mat.astro`. Đổi công cụ thống kê thì sửa mục đó và đổi ngày cập nhật.
