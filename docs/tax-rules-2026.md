@@ -29,8 +29,11 @@ dụng từ kỳ tính thuế 2026. Tính đến 22/12/2026 chưa thấy văn b�
 - **Người phụ thuộc** (Luật 109 khoản 4 Điều 10; NĐ 253/2026 Điều 47): con dưới 18; con từ 18 mất năng lực hành vi dân sự,
   khuyết tật, không có khả năng lao động; con đang học ĐH/CĐ/TCCN/học nghề hoặc từ 18 còn học phổ thông; vợ/chồng, cha mẹ đẻ,
   cha dượng, mẹ kế, cha mẹ nuôi, cha mẹ vợ/chồng; người thân không nơi nương tựa đang sống cùng (anh chị em ruột, ông bà, cô dì chú bác cậu, cháu ruột).
-  Nhóm con đang học, vợ/chồng/cha mẹ, người thân: thu nhập bình quân ≤ **3 triệu/tháng** (Thông tư 87/2026/TT-BTC, theo tóm tắt EY;
-  trước là 1 triệu). Trong độ tuổi lao động thì phải không có khả năng lao động (suy giảm ≥ 81%).
+  Nhóm con đang học, vợ/chồng/cha mẹ, người thân: thu nhập bình quân ≤ **3 triệu/tháng** (Thông tư 87/2026/TT-BTC khoản 1 Điều 3,
+  đọc nguyên văn ngày 23/12/2026 trên Công báo số 420: mức bình quân tháng trong năm từ tất cả các nguồn thu nhập "không
+  vượt quá 03 triệu đồng"; trước là 1 triệu). Trong độ tuổi lao động thì phải không có khả năng lao động (suy giảm ≥ 81%).
+- Thông tư 87/2026 hiệu lực 01/7/2026, phần tiền lương của cá nhân cư trú áp dụng từ kỳ tính thuế 2026 (Điều 6 khoản 1);
+  thay toàn bộ Thông tư 111/2013/TT-BTC (Điều 6 khoản 2). Hồ sơ chứng minh người phụ thuộc: Điều 4.
 - Đăng ký người phụ thuộc trước 31/12 năm tính thuế; tháng chưa được tính thì tính lại khi quyết toán từ tháng phát sinh nghĩa vụ nuôi dưỡng (NĐ 253 Điều 48).
 
 ## 3. Thu nhập miễn thuế mới (ảnh hưởng tới form nhập) ✅
@@ -45,11 +48,20 @@ dụng từ kỳ tính thuế 2026. Tính đến 22/12/2026 chưa thấy văn b�
   - Chứng từ: công ty lập bảng kê thời gian, số tiền làm đêm/làm thêm; không có thì chứng minh bằng bảng lương, chấm công, HĐLĐ.
   → Form vẫn dùng một ô "tiền làm thêm giờ / ca đêm"; người dùng chỉ nhập phần trong giới hạn luật lao động.
 - Quy định cũ (Luật TNCN 2007 khoản 9 Điều 4, NĐ 65/2013, TT 111/2013): chỉ miễn phần trả cao hơn lương ngày thường, trong giờ.
-  Chưa đọc được nguyên văn TT 111 (chỉ qua nguồn thứ cấp), nhưng nội dung này thống nhất ở mọi nguồn.
+  Đã đọc nguyên văn TT 111 điểm i khoản 1 Điều 3 (ngày 23/12/2026): phần miễn thuế bằng tiền lương thực trả do làm đêm, thêm giờ
+  "trừ (-) đi mức tiền lương, tiền công tính theo ngày làm việc bình thường". Ví dụ trong thông tư: lương thường 40.000 đ/giờ,
+  làm thêm được trả 60.000 đ/giờ thì miễn 20.000 đ/giờ. Khớp với ví dụ 150% trong bài về tiền tăng ca.
   `compareWithOldLaw` vẫn coi tiền làm thêm giờ miễn ở cả hai luật (đơn giản hóa); giao diện có ghi chú khi người dùng nhập khoản này.
-- **Bảo hiểm trên tiền làm thêm giờ:** lương đóng BHXH là tiền lương tháng gồm mức lương, phụ cấp lương, khoản bổ sung có mức
-  cụ thể, trả thường xuyên, ổn định; không gồm khoản biến động theo năng suất (Luật BHXH 2024 Điều 31, NĐ 158/2025 Điều 7, theo tóm tắt KPMG).
-  Văn bản không nêu đích danh tiền làm thêm giờ → trang web viết "thường là không". Chưa đọc nguyên văn NĐ 158.
+- **Bảo hiểm trên tiền làm thêm giờ** (NĐ 158/2025 khoản 1 Điều 7, đã đọc nguyên văn ngày 23/12/2026; quy định chi tiết điểm b khoản 1
+  Điều 31 Luật BHXH 2024): lương đóng BHXH là tiền lương tháng, gồm ba phần:
+  - Điểm a: mức lương theo công việc hoặc chức danh, tính theo thời gian (theo tháng), được thỏa thuận trong hợp đồng.
+  - Điểm b: phụ cấp lương được thỏa thuận trong hợp đồng, không gồm khoản "phụ thuộc hoặc biến động theo năng suất lao động,
+    quá trình làm việc và chất lượng thực hiện công việc".
+  - Điểm c: khoản bổ sung xác định được mức tiền cụ thể, thỏa thuận trong hợp đồng, "trả thường xuyên, ổn định trong mỗi kỳ
+    trả lương"; cũng loại trừ khoản biến động như điểm b.
+
+  ⚠️ Cả Điều 7 không nêu đích danh tiền làm thêm giờ. Việc không tính bảo hiểm trên khoản này là suy luận của chúng tôi từ
+  ba điểm trên (tiền làm thêm giờ thay đổi theo số giờ) → trang web viết "thường là không".
 
 ### Giảm trừ chi phí y tế, giáo dục (NĐ 253/2026 khoản 2 Điều 49) ✅
 
@@ -99,7 +111,8 @@ không nêu mức. Cần theo dõi.
 **Phần doanh nghiệp đóng** (dùng cho tính năng "tổng chi phí doanh nghiệp"): BHXH 17,5% (gồm quỹ tai nạn lao động, bệnh
 nghề nghiệp, gọi tắt TNLĐ-BNN, 0,5%), BHYT 3%, BHTN 1%, tổng **21,5%**.
 
-**NĐ 424/2026/NĐ-CP** (ký 27/11/2026, hiệu lực 01/02/2027 theo tin báo chí) đổi mức đóng quỹ TNLĐ-BNN:
+**NĐ 424/2026/NĐ-CP** (ký 27/11/2026, hiệu lực 01/02/2027 theo Điều 8 khoản 1; đã đọc nguyên văn bản PDF đã ký ngày
+23/12/2026) đổi mức đóng quỹ TNLĐ-BNN (Điều 3 khoản 1 điểm a, b), thay NĐ 58/2020 (Điều 8 khoản 2):
 
 | Thời gian | TNLĐ-BNN | Doanh nghiệp đóng tổng |
 |---|---|---|
@@ -107,9 +120,13 @@ nghề nghiệp, gọi tắt TNLĐ-BNN, 0,5%), BHYT 3%, BHTN 1%, tổng **21,5%*
 | 01/02/2027 đến 31/12/2027 | 0,3% | 21,3% |
 | Từ 01/01/2028 | 0,5% | 21,5% |
 
-Phần người lao động vẫn 10,5%. ⚠️ Chưa đọc nguyên văn nghị định (nguồn: Báo Chính phủ). Chưa mô hình hóa trường hợp riêng:
-mức 0% trong 12 tháng cho một số doanh nghiệp nhỏ được chuyển đổi, và doanh nghiệp đã được áp dụng 0,3% theo
-NĐ 58/2020.
+Phần người lao động vẫn 10,5%. Chưa mô hình hóa hai trường hợp riêng:
+
+- Mức 0% trong 12 tháng cho doanh nghiệp mới thành lập từ hợp tác xã hoặc chuyển đổi từ hộ kinh doanh, có 1 đến 10 người lao
+  động thuộc diện đóng BHXH bắt buộc, thành lập hoặc chuyển đổi từ 01/02/2027 đến hết 31/12/2030 (Điều 3 khoản 1 điểm c).
+  Từ tháng có trên 10 người thì đóng theo bảng trên (điểm d).
+- Đơn vị đã có quyết định áp dụng 0,3% theo NĐ 58/2020 mà chưa hết hạn: giữ 0,3% đến hết hạn của quyết định, sau đó theo Điều 3
+  (Điều 7 khoản 2).
 
 **Theo dõi, chưa áp dụng:** Bộ Y tế đề xuất nâng BHYT từ 4,5% lên 5,1% trong năm 2027 (người lao động từ 1,5% lên 1,7%);
 một bài báo nêu mốc 01/7/2027. Mới là dự thảo, chưa có hiệu lực.
@@ -255,14 +272,15 @@ nhưng Điều 51 khoản 1b chỉ nói thu nhập thêm "ở nơi khác". Văn 
 ## Nguồn
 
 - Nghị định 399/2026/NĐ-CP, bản PDF đã ký có phụ lục địa bàn vùng: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-7-signed-17936944277231626733610.pdf
-- Báo Chính phủ, mức đóng quỹ TNLĐ-BNN theo NĐ 424/2026/NĐ-CP: https://baochinhphu.vn/quy-dinh-moi-ve-muc-dong-bhxh-bat-buoc-vao-quy-bao-hiem-tai-nan-lao-dong-benh-nghe-nghiep-102261128182252702.htm
+- Nghị định 424/2026/NĐ-CP, nguyên văn (bản PDF đã ký): https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/424_2026_ndcp_27112026-signed.signed.pdf
 - Báo Tin tức, đề xuất mức đóng BHYT 5,1%: https://baotintuc.vn/xa-hoi/de-xuat-tang-muc-dong-bao-hiem-y-te-len-51-tu-nam-2027-20260909114608410.htm
 - Nghị định 399/2026/NĐ-CP (lương tối thiểu vùng 2027), bản PDF đã ký: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-6-signed-17936943233711295080721.pdf
 - Luật 109/2025/QH15, nguyên văn (Công báo số 37, 22/01/2026): https://congbao.chinhphu.vn/van-ban/luat-so-109-2025-qh15-468671.htm
 - Nghị định 253/2026/NĐ-CP, nguyên văn (Công báo số 402, 16/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf
 - Nghị định 252/2026/NĐ-CP, nguyên văn (Công báo số 401, 16/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469958-1784169386_v1_1784170386_signed.pdf
-- EY tóm tắt Thông tư 87/2026/TT-BTC (người phụ thuộc 3 triệu): https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-circular-87-provides-new-guidance-on-dependents-and-personal-income-tax-on-derivativesecurities-vi.pdf
-- KPMG tóm tắt NĐ 158/2025 (lương đóng BHXH): https://assets.kpmg.com/content/dam/kpmg/vn/pdf/2025/07/gms-alert-decree-158-social-insurance-vi.pdf
+- Thông tư 87/2026/TT-BTC, nguyên văn (Công báo số 420, 20/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/20/470001-1784543065_v1_1784543710_signed.pdf
+- Thông tư 111/2013/TT-BTC, nguyên văn (bản quét, điểm i khoản 1 Điều 3 ở trang 17): https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/09/tt-111.pdf
+- Nghị định 158/2025/NĐ-CP, nguyên văn (bản quét, Điều 7 ở trang 5 và 6): https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/158-ndcp.signed.pdf
 - EY — Luật Thuế TNCN 109/2025/QH15: https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/luat-thue-thu-nhap-ca-nhan-109-2025-qh15
 - Nghị quyết 110/2025/UBTVQH15 (giảm trừ gia cảnh): https://tuoitre.vn/chinh-thuc-nang-giam-tru-gia-canh-len-15-5-trieu-thang-ap-dung-tu-ky-tinh-thue-2026-20251017103939942.htm
 - Lương cơ sở 2.530.000 đ từ 01/7/2026: https://tapchicongthuong.vn/chinh-thuc-tang-luong-co-so-len-2-530-000-dong-thang-tu-01-7-2026-518417.htm
