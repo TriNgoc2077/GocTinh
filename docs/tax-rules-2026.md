@@ -17,7 +17,19 @@ từ tiền lương của cá nhân cư trú áp dụng cho **kỳ tính thuế 
 | 5 | Trên 100 triệu | 35% |
 
 **Năm 2027:** biểu thuế (mục 1) và giảm trừ gia cảnh (mục 2) không đổi, vẫn theo Luật 109/2025 và Nghị quyết 110/2025 áp
-dụng từ kỳ tính thuế 2026. Tính đến 22/12/2026 chưa thấy văn bản nào sửa.
+dụng từ kỳ tính thuế 2026.
+
+**Văn bản sửa Luật 109, NĐ 253, NĐ 252** (tra ngày 23/12/2026). Chưa tìm thấy văn bản nào sửa phần tiền lương, tiền công:
+
+- Luật số 09/2026/QH16 (24/4/2026, đã đọc nguyên văn): Điều 1 chỉ sửa khoản 1 Điều 7 Luật 109, về mức doanh thu không phải nộp
+  thuế của cá nhân kinh doanh.
+- Luật số 33/2026/QH16 (thông qua 20/11/2026, hiệu lực 01/01/2027): theo bài giới thiệu của Bộ Tài chính, Điều 3 thêm khoản 5a Điều 5
+  (miễn thuế thu nhập từ kinh doanh cung cấp suất ăn cho trường học, cơ sở y tế) và sửa khoản 3, khoản 5 Điều 7 (cách tính
+  thuế của cá nhân kinh doanh). ⚠️ Chưa đọc nguyên văn: ngày 23/12/2026 chưa tìm thấy bản gốc trên cổng văn bản Chính phủ và Công báo.
+- Nghị quyết số 43/2026/QH16 và NĐ 398/2026/NĐ-CP (29/10/2026): giảm 30% thuế TNCN kỳ 2026 và 2027, chỉ với thu nhập từ kinh
+  doanh của cá nhân có doanh thu không quá 10 tỷ đồng/năm (theo bài đăng nội dung nghị định trên cổng Chính phủ). Không áp dụng cho lương.
+- NĐ 253: đang có dự thảo nghị định sửa đổi, thêm Điều 44a về suất ăn theo Luật số 33/2026 (theo báo chí). Chưa ban hành.
+- NĐ 252: chưa tìm thấy văn bản sửa đổi.
 
 ## 2. Giảm trừ gia cảnh ✅
 
@@ -104,9 +116,10 @@ khoản 1, thay Nghị định 293/2025/NĐ-CP theo Điều 5 khoản 2; mức l
 thuộc vùng II), Hải Phòng (gần như toàn bộ), Đồng Nai, Quảng Ninh, Tây Ninh (một phần). Đà Nẵng, Cần Thơ, Huế không có
 vùng I, cao nhất là vùng II. Gợi ý ở ô "Nơi làm việc" viết theo tóm tắt này.
 
-⚠️ **Lương cơ sở 2027:** tính đến 22/12/2026, theo tin báo chí chưa có quyết định thay đổi, nên giữ 2.530.000 đ
-(NĐ 161/2026). Nghị quyết 48/2026/QH16, theo tin báo chí, có bố trí ngân sách cải cách tiền lương trong năm 2027 nhưng
-không nêu mức. Cần theo dõi.
+⚠️ **Lương cơ sở 2027** (tra ngày 23/12/2026): chưa tìm thấy văn bản nào đổi mức, nên giữ 2.530.000 đ (NĐ 161/2026).
+Nghị quyết số 48/2026/QH16 về dự toán ngân sách 2027 (đã đọc nguyên văn các điều khoản) có bố trí chi cải cách tiền lương năm 2027 (Điều 4
+khoản 1) nhưng không nêu mức lương cơ sở. Theo Tuổi Trẻ, đề án cải cách tiền lương dự kiến trình Trung ương vào tháng 3/2027.
+Cần theo dõi.
 
 **Phần doanh nghiệp đóng** (dùng cho tính năng "tổng chi phí doanh nghiệp"): BHXH 17,5% (gồm quỹ tai nạn lao động, bệnh
 nghề nghiệp, gọi tắt TNLĐ-BNN, 0,5%), BHYT 3%, BHTN 1%, tổng **21,5%**.
@@ -128,8 +141,20 @@ Phần người lao động vẫn 10,5%. Chưa mô hình hóa hai trường hợ
 - Đơn vị đã có quyết định áp dụng 0,3% theo NĐ 58/2020 mà chưa hết hạn: giữ 0,3% đến hết hạn của quyết định, sau đó theo Điều 3
   (Điều 7 khoản 2).
 
-**Theo dõi, chưa áp dụng:** Bộ Y tế đề xuất nâng BHYT từ 4,5% lên 5,1% trong năm 2027 (người lao động từ 1,5% lên 1,7%);
-một bài báo nêu mốc 01/7/2027. Mới là dự thảo, chưa có hiệu lực.
+**Theo dõi, chưa áp dụng: BHYT 5,1%** (tra ngày 23/12/2026). Mới là dự thảo nghị định của Bộ Y tế, đăng lấy ý kiến tháng
+9/2026, chưa tìm thấy bản ban hành. Điều 7 dự thảo nâng mức đóng từ 4,5% lên 5,1%, người lao động đóng một phần ba (1,7%, hiện
+1,5%), chia theo nhóm ở khoản 1 Điều 12 Luật BHYT:
+
+- Từ 01/7/2027: cán bộ, công chức, viên chức (điểm e), người lao động nước ngoài (điểm c) và một số nhóm khác.
+- Từ **01/7/2028**: người lao động làm việc theo hợp đồng lao động (điểm a, d), nhóm chính mà máy tính lương phục vụ.
+
+Báo chí thường chỉ nêu mốc 01/7/2027. Nếu ban hành như dự thảo, máy tính cần phân biệt hai nhóm này.
+
+**Luật khác thông qua ngày 21/11/2026, hiệu lực 01/3/2027** (đã đọc nguyên văn, không làm đổi số liệu trên trang):
+
+- Luật số 53/2026/QH16 sửa Luật BHXH: không sửa Điều 31 (lương đóng BHXH) và không đổi tỷ lệ đóng ở Điều 33, 34.
+- Luật số 52/2026/QH16 sửa Bộ luật Lao động: thêm ngày nghỉ lễ 27/7 và 24/11; không đổi giới hạn giờ làm thêm ở Điều 107 và
+  không sửa Điều 113 (nghỉ hằng năm).
 
 ## 5. Công thức Gross → Net
 
@@ -259,7 +284,10 @@ nhưng Điều 51 khoản 1b chỉ nói thu nhập thêm "ở nơi khác". Văn 
 - Người nước ngoài là cá nhân cư trú kết thúc hợp đồng lao động tại Việt Nam: nộp trước khi xuất cảnh, nhưng không quá 45
   ngày kể từ ngày kết thúc hợp đồng (Điều 10 khoản 5d).
 - Ngày cuối trùng ngày nghỉ thì tính ngày làm việc liền sau (Điều 3 khoản 7). Kỳ 2026: 30/4/2027 là ngày lễ →
-  **dự kiến 4/5/2027** (lịch nghỉ 2027 theo tin báo chí, không phải từ Công báo).
+  **dự kiến 4/5/2027**.
+  ⚠️ Lịch nghỉ (tra ngày 23/12/2026): bài trên cổng Chính phủ ghi nghỉ từ thứ Sáu 30/4 đến hết thứ Hai 3/5/2027 với người nghỉ
+  thứ Bảy và Chủ nhật hằng tuần, khớp với mốc 4/5. Chưa tìm thấy thông báo của Bộ Nội vụ về dịp này; Thông báo 11483/TB-BNV
+  (09/10/2026), theo các bài đưa tin, chỉ nói Tết Âm lịch và Quốc khánh. Vì vậy vẫn giữ chữ "dự kiến".
 
 ### Mức 50.000 đồng (NĐ 252)
 
@@ -273,7 +301,17 @@ nhưng Điều 51 khoản 1b chỉ nói thu nhập thêm "ở nơi khác". Văn 
 
 - Nghị định 399/2026/NĐ-CP, bản PDF đã ký có phụ lục địa bàn vùng: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-7-signed-17936944277231626733610.pdf
 - Nghị định 424/2026/NĐ-CP, nguyên văn (bản PDF đã ký): https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/424_2026_ndcp_27112026-signed.signed.pdf
-- Báo Tin tức, đề xuất mức đóng BHYT 5,1%: https://baotintuc.vn/xa-hoi/de-xuat-tang-muc-dong-bao-hiem-y-te-len-51-tu-nam-2027-20260909114608410.htm
+- Dự thảo nghị định BHYT (mức đóng 5,1%), toàn văn trên cổng Chính phủ: https://xaydungchinhsach.chinhphu.vn/toan-van-du-thao-nghi-dinh-quy-dinh-ve-tang-muc-huong-va-pham-vi-huong-bhyt-theo-lo-trinh-doi-tuong-uu-tien-phu-hop-voi-muc-dong-va-kha-nang-can-doi-quy-bhyt-119260907100914094.htm
+- Luật 51/2024/QH15 sửa Luật BHYT, nguyên văn (các nhóm ở khoản 1 Điều 12): https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat51.pdf
+- Luật số 09/2026/QH16, nguyên văn (Công báo số 286, 27/5/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/5/27/469536-1779329464_v1_1779843299_signed.pdf
+- Bộ Tài chính giới thiệu Luật số 33/2026/QH16: https://xaydungchinhsach.chinhphu.vn/gioi-thieu-luat-so-33-2026-qh16-sua-doi-bo-sung-mot-so-dieu-cua-luat-thue-thu-nhap-doanh-nghiep-luat-thue-su-dung-dat-phi-nong-nghiep-luat-thue-thu-nhap-ca-nhan-119261220102718305.htm
+- Nghị định 398/2026/NĐ-CP, bài đăng trên cổng Chính phủ: https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm
+- Dự thảo sửa NĐ 253 (Điều 44a), Tạp chí Luật sư Việt Nam: https://lsvn.vn/du-kien-se-mien-thue-tncn-voi-thu-nhap-tu-kinh-doanh-cung-cap-suat-an-a183573.html
+- Nghị quyết số 48/2026/QH16 (dự toán ngân sách 2027), nguyên văn: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/24/d01-nq48-dutoannsnn2027-17955169547491233006261.pdf
+- Tuổi Trẻ, lộ trình đề án cải cách tiền lương: https://tuoitre.vn/bo-noi-vu-neu-dinh-huong-moi-ve-cai-cach-tien-luong-phu-cap-cua-can-bo-cong-chuc-10026122208410908.htm
+- Luật số 52/2026/QH16, nguyên văn: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luatso52suadoibosungmotsodieucuablld_luat.signed.pdf
+- Luật số 53/2026/QH16, nguyên văn: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat53sdbsluatbaohiemxahoi_0001.signed.pdf
+- Lịch nghỉ lễ 2027, cổng Chính phủ: https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm
 - Nghị định 399/2026/NĐ-CP (lương tối thiểu vùng 2027), bản PDF đã ký: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-6-signed-17936943233711295080721.pdf
 - Luật 109/2025/QH15, nguyên văn (Công báo số 37, 22/01/2026): https://congbao.chinhphu.vn/van-ban/luat-so-109-2025-qh15-468671.htm
 - Nghị định 253/2026/NĐ-CP, nguyên văn (Công báo số 402, 16/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf
