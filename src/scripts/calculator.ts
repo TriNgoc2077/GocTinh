@@ -1,7 +1,14 @@
 import { compareWithOldLaw, grossToNet, netToGross, type SalaryResult } from '../lib/tax/calc';
 import { employerTotalBp, type Period, type Region } from '../lib/tax/rules';
-import { formatBp, formatVnd, parseAmount } from '../lib/format';
-import { regionLabel, resolveSalaryPeriod, toPeriod, type SalaryPeriod } from '../lib/salary-period';
+import { formatBp, formatNumber, formatVnd, parseAmount } from '../lib/format';
+import {
+  decodeSalary,
+  encodeSalary,
+  hasSalaryData,
+  stripSalaryParams,
+  type SalaryLinkData,
+} from '../lib/salary-link';
+import { defaultSalaryPeriod, regionLabel, toPeriod, type SalaryPeriod } from '../lib/salary-period';
 import { formatMoneyInput } from './money-input';
 import { setupPeek } from './peek';
 
@@ -26,6 +33,7 @@ const compare = $('compare');
 const bracketBody = $('bracket-body');
 const employer = $('employer');
 const toast = $('toast');
+const linkFallback = $<HTMLInputElement>('link-fallback');
 const peekLabel = $('peek-label');
 const peekValue = $('peek-value');
 const srSummary = $('sr-summary');
@@ -63,7 +71,7 @@ function showValue(value: number) {
   headline.textContent = peekValue.textContent = formatVnd(value);
 }
 
-// Both displays share one timeline. A change event after input may repeat the target.
+// Both displays share one timeline. A later update may repeat the target.
 function countTo(value: number) {
   if (target === value) return;
   cancelAnimationFrame(frame);
@@ -188,37 +196,6 @@ function summary(r: SalaryResult, m: Mode) {
   return `${lead}. Bảo hiểm ${formatVnd(ins)}, thuế TNCN ${formatVnd(r.incomeTax)}.`;
 }
 
-function syncUrl() {
-  const p = new URLSearchParams();
-  if (mode() === 'n2g') p.set('chieu', 'net');
-  const a = parseAmount(amount.value);
-  if (a !== null) p.set('luong', String(a));
-  if (dependentCount()) p.set('npt', String(dependentCount()));
-  if (region.value !== '1') p.set('vung', region.value);
-  p.set('ky', period.value);
-  const i = parseAmount(insurance.value);
-  if (i !== null) p.set('bh', String(i));
-  const e = parseAmount(exempt.value);
-  if (e) p.set('ot', String(e));
-  if (noInsurance.checked) p.set('khongbh', '1');
-  history.replaceState(null, '', `?${p}`);
-}
-
-function readUrl() {
-  const p = new URLSearchParams(location.search);
-  const fmt = (v: string | null) => (v && parseAmount(v) !== null ? new Intl.NumberFormat('vi-VN').format(parseAmount(v)!) : '');
-  if (p.get('chieu') === 'net') form.querySelector<HTMLInputElement>('input[value="n2g"]')!.checked = true;
-  if (p.has('luong')) amount.value = fmt(p.get('luong'));
-  if (p.has('npt')) dependents.value = String(Number(p.get('npt')) || 0);
-  if (['1', '2', '3', '4'].includes(p.get('vung') ?? '')) region.value = p.get('vung')!;
-  period.value = resolveSalaryPeriod(p, new Date());
-  insurance.value = fmt(p.get('bh'));
-  exempt.value = fmt(p.get('ot'));
-  noInsurance.checked = p.get('khongbh') === '1';
-  if (p.has('bh') || p.has('ot') || noInsurance.checked)
-    form.querySelector<HTMLDetailsElement>('details.more')!.open = true;
-}
-
 /** Region options show the minimum wage of the selected period. */
 function labelRegions() {
   for (const option of region.options) {
@@ -227,6 +204,8 @@ function labelRegions() {
 }
 
 function update(speak = true) {
+  toast.textContent = '';
+  linkFallback.hidden = true;
   labelRegions();
   const m = mode();
   amountLabel.textContent = m === 'g2n' ? 'Lương gross mỗi tháng' : 'Lương net mong muốn mỗi tháng';
@@ -259,33 +238,99 @@ function update(speak = true) {
     amount.setAttribute('aria-invalid', 'true');
     if (speak) announce('Kiểm tra lại số liệu');
   }
-  syncUrl();
 }
+
+// --- Share link ---
+
+/** Sets every field from a link. Only the amount and dependents keep their HTML default when absent. */
+function fill(data: SalaryLinkData) {
+  form.reset();
+  const money = (n: number | null | undefined) => (n === null || n === undefined ? '' : formatNumber(n));
+  if (data.reverse) form.querySelector<HTMLInputElement>('input[value="n2g"]')!.checked = true;
+  if (data.amount !== undefined) amount.value = money(data.amount);
+  if (data.dependents) dependents.value = String(data.dependents);
+  region.value = String(data.region ?? 1);
+  // Reset returns to the period preselected at build time, not the visitor's.
+  period.value = data.period;
+  insurance.value = money(data.insurance);
+  exempt.value = money(data.exempt);
+  noInsurance.checked = data.noInsurance ?? false;
+  form.querySelector<HTMLDetailsElement>('details.more')!.open =
+    data.insurance !== undefined || data.exempt !== undefined || noInsurance.checked;
+}
+
+function formData(): SalaryLinkData {
+  return {
+    reverse: mode() === 'n2g',
+    amount: parseAmount(amount.value),
+    dependents: dependentCount(),
+    region: Number(region.value) as Region,
+    period: period.value as SalaryPeriod,
+    insurance: parseAmount(insurance.value) ?? undefined,
+    exempt: parseAmount(exempt.value) ?? undefined,
+    noInsurance: noInsurance.checked,
+  };
+}
+
+/**
+ * Figures live after "#", which is never sent to the server. Links shared earlier
+ * carry them in the query: those are read once and the address is rewritten.
+ */
+function loadPage() {
+  const { pathname, search, hash } = location;
+  const fromHash = hasSalaryData(hash);
+  const fromQuery = hasSalaryData(search);
+  if (fromHash) fill(decodeSalary(hash, new Date()));
+  else if (fromQuery) fill(decodeSalary(search, new Date()));
+  else fill({ period: defaultSalaryPeriod(new Date()) });
+  if (fromQuery) {
+    const fragment = fromHash ? hash : `#${encodeSalary(formData())}`;
+    history.replaceState(null, '', pathname + stripSalaryParams(search) + fragment);
+  }
+}
+
+/** Every change made by the user goes through here. Figures are never written to the URL. */
+function edited() {
+  if (hasSalaryData(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  update();
+}
+
+$('copy-link').addEventListener('click', async () => {
+  const link = `${location.origin}${location.pathname}#${encodeSalary(formData())}`;
+  try {
+    await navigator.clipboard.writeText(link);
+    linkFallback.hidden = true;
+    toast.textContent = 'Đã sao chép liên kết';
+    setTimeout(() => (toast.textContent = ''), 2500);
+  } catch {
+    toast.textContent = 'Không tự sao chép được, hãy chép liên kết bên dưới.';
+    linkFallback.value = link;
+    linkFallback.hidden = false;
+    linkFallback.focus();
+    linkFallback.select();
+  }
+});
+
+// --- Events ---
 
 for (const input of [amount, insurance, exempt]) {
   input.addEventListener('input', () => formatMoneyInput(input));
 }
-form.addEventListener('input', () => update());
-form.addEventListener('change', () => update());
+form.addEventListener('input', edited);
 form.addEventListener('submit', (e) => e.preventDefault());
 
 for (const btn of form.querySelectorAll<HTMLButtonElement>('[data-step]')) {
   btn.addEventListener('click', () => {
     dependents.value = String(Math.max(0, Math.min(20, dependentCount() + Number(btn.dataset.step))));
-    update();
+    edited();
   });
 }
-
-$('copy-link').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(location.href);
-    toast.textContent = 'Đã sao chép liên kết';
-  } catch {
-    toast.textContent = 'Không sao chép được. Hãy sao chép địa chỉ trên thanh trình duyệt.';
-  }
-  setTimeout(() => (toast.textContent = ''), 2500);
+window.addEventListener('hashchange', () => {
+  if (!hasSalaryData(location.hash)) return;
+  fill(decodeSalary(location.hash, new Date()));
+  update();
 });
 
-readUrl();
+loadPage();
 update(false);
 setupPeek();

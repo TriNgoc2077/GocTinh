@@ -214,7 +214,7 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
         <div class="employer" id="employer"></div>
 
         <div class="actions">
-          <button type="button" id="copy-link">
+          <button type="button" id="copy-link" aria-describedby="copy-hint">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M9 15l6-6M10 6l2-2a5.66 5.66 0 0 1 8 8l-2 2M14 18l-2 2a5.66 5.66 0 0 1-8-8l2-2" />
             </svg>
@@ -222,6 +222,8 @@ const bracketRows = TAX_BRACKETS_2026.map((b) => {
           </button>
           <span class="toast" id="toast" role="status"></span>
         </div>
+        <input id="link-fallback" readonly aria-label="Liên kết kết quả" hidden />
+        <p class="hint" id="copy-hint">Ai có liên kết đều xem được số liệu bạn đã nhập.</p>
       </section>
     </div>
 

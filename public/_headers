@@ -1,6 +1,7 @@
 # Cloudflare Pages response headers. https://developers.cloudflare.com/pages/configuration/headers/
 
-# strict-origin keeps the salary in ?luong= out of the Referer header, including on same-origin requests.
+# Share links now carry figures after "#", but old ?luong= links are still around: strict-origin keeps
+# that query out of the Referer header, including on same-origin requests.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin
