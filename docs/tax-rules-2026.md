@@ -6,7 +6,8 @@
 ## 1. Biểu thuế lũy tiến từng phần (cá nhân cư trú, tiền lương tiền công) ✅
 
 Luật Thuế TNCN số 109/2025/QH15 (thông qua 10/12/2025, hiệu lực 01/7/2026; riêng thu nhập
-từ tiền lương của cá nhân cư trú áp dụng cho **kỳ tính thuế năm 2026**). Nguồn: EY Việt Nam.
+từ tiền lương của cá nhân cư trú áp dụng cho **kỳ tính thuế năm 2026**).
+Đã đọc nguyên văn trên Công báo số 37 ngày 23/12/2026: Điều 9 khoản 2 (biểu thuế), Điều 29 khoản 1, 2 (hiệu lực).
 
 | Bậc | Thu nhập tính thuế / tháng | Thuế suất |
 |---|---|---|
@@ -36,7 +37,8 @@ dụng từ kỳ tính thuế 2026.
 - Bản thân: **15,5 triệu/tháng** (trước: 11 triệu)
 - Mỗi người phụ thuộc: **6,2 triệu/tháng** (trước: 4,4 triệu)
 - Văn bản: **Nghị quyết 110/2025/UBTVQH15** (17/10/2025), áp dụng từ **kỳ tính thuế 2026**
-  (từ 01/01/2026), thay Nghị quyết 954/2020/UBTVQH14. Nguồn: Tuổi Trẻ, LuatVietnam.
+  (từ 01/01/2026), thay Nghị quyết 954/2020/UBTVQH14.
+  Đã đọc nguyên văn bản đã ký ngày 23/12/2026: Điều 1 (mức giảm trừ), Điều 2 (hiệu lực).
 - Mức này cũng ghi thẳng trong Luật 109/2025/QH15, khoản 1 Điều 10 (nguyên văn Công báo).
 - **Người phụ thuộc** (Luật 109 khoản 4 Điều 10; NĐ 253/2026 Điều 47): con dưới 18; con từ 18 mất năng lực hành vi dân sự,
   khuyết tật, không có khả năng lao động; con đang học ĐH/CĐ/TCCN/học nghề hoặc từ 18 còn học phổ thông; vợ/chồng, cha mẹ đẻ,
@@ -90,10 +92,23 @@ dụng từ kỳ tính thuế 2026.
 | BHYT | 1,5% | 20 × lương cơ sở |
 | BHTN | 1% | 20 × lương tối thiểu vùng |
 
-**Lương cơ sở** (NĐ 161/2026/NĐ-CP): 2.340.000 đ trước 01/7/2026 → **2.530.000 đ từ 01/7/2026**
-→ trần BHXH/BHYT: 46,8 triệu → **50,6 triệu**.
+**Căn cứ** (đã đọc nguyên văn các điều dưới đây ngày 23/12/2026, đường dẫn ở mục Nguồn):
 
-**Lương tối thiểu vùng** từ 01/01/2026 (NĐ 293/2025/NĐ-CP):
+| Khoản | Người lao động | Doanh nghiệp | Trần |
+|---|---|---|---|
+| BHXH | 8%: Luật 41/2024/QH15 Điều 33 khoản 1a | 3% + 14%: Điều 34 khoản 1 | 20 × mức tham chiếu: Điều 31 khoản 1đ |
+| TNLĐ-BNN | không đóng | 0,5%: NĐ 58/2020 Điều 4 khoản 1a (văn bản hợp nhất 05/VBHN-BNV) | như BHXH |
+| BHYT | 4,5% × 1/3 = 1,5%: NĐ 188/2025 Điều 6 khoản 1a | 4,5% × 2/3 = 3%: cùng điểm | 20 × mức tham chiếu: Luật 51/2024/QH15 Điều 1 khoản 12 (sửa khoản 5 Điều 14 Luật BHYT) |
+| BHTN | 1%: NĐ 374/2025 Điều 4 khoản 1 | 1%: Điều 4 khoản 2 | 20 × lương tối thiểu tháng theo vùng: Luật Việc làm 74/2025/QH15 Điều 34 khoản 2 |
+
+Mức tham chiếu hiện bằng lương cơ sở, cho cả BHXH (Luật 41/2024 Điều 141 khoản 13) và BHYT (Luật 51/2024 Điều 3 khoản 5b).
+Luật Việc làm Điều 33 khoản 1 chỉ ghi "tối đa" 1%, mức cụ thể nằm ở NĐ 374/2025.
+
+**Lương cơ sở**: 2.340.000 đ trước 01/7/2026 (NĐ 73/2024/NĐ-CP Điều 3 khoản 2) → **2.530.000 đ từ 01/7/2026** (NĐ
+161/2026/NĐ-CP Điều 3 khoản 2) → trần BHXH/BHYT: 46,8 triệu → **50,6 triệu**. Đã đọc nguyên văn hai điều khoản này ngày 23/12/2026.
+
+**Lương tối thiểu vùng** từ 01/01/2026 (NĐ 293/2025/NĐ-CP Điều 3 khoản 1, hiệu lực theo Điều 5 khoản 1; đã đọc nguyên văn
+ngày 23/12/2026):
 
 | Vùng | Mức/tháng | Trần BHTN (×20) |
 |---|---|---|
@@ -148,7 +163,7 @@ Phần người lao động vẫn 10,5%. Chưa mô hình hóa hai trường hợ
 - Từ 01/7/2027: cán bộ, công chức, viên chức (điểm e), người lao động nước ngoài (điểm c) và một số nhóm khác.
 - Từ **01/7/2028**: người lao động làm việc theo hợp đồng lao động (điểm a, d), nhóm chính mà máy tính lương phục vụ.
 
-Báo chí thường chỉ nêu mốc 01/7/2027. Nếu ban hành như dự thảo, máy tính cần phân biệt hai nhóm này.
+Nếu ban hành như dự thảo, máy tính cần phân biệt hai nhóm này.
 
 **Luật khác thông qua ngày 21/11/2026, hiệu lực 01/3/2027** (đã đọc nguyên văn, không làm đổi số liệu trên trang):
 
@@ -287,7 +302,8 @@ nhưng Điều 51 khoản 1b chỉ nói thu nhập thêm "ở nơi khác". Văn 
   **dự kiến 4/5/2027**.
   ⚠️ Lịch nghỉ (tra ngày 23/12/2026): bài trên cổng Chính phủ ghi nghỉ từ thứ Sáu 30/4 đến hết thứ Hai 3/5/2027 với người nghỉ
   thứ Bảy và Chủ nhật hằng tuần, khớp với mốc 4/5. Chưa tìm thấy thông báo của Bộ Nội vụ về dịp này; Thông báo 11483/TB-BNV
-  (09/10/2026), theo các bài đưa tin, chỉ nói Tết Âm lịch và Quốc khánh. Vì vậy vẫn giữ chữ "dự kiến".
+  (09/10/2026) về Tết Âm lịch và Quốc khánh, theo [bài trên cổng Chính phủ](https://xaydungchinhsach.chinhphu.vn/de-xuat-2-phuong-an-nghi-tet-nguyen-dan-2027-tet-dinh-mui-11926080513033257.htm)
+  (chưa đọc bản gốc thông báo). Vì vậy vẫn giữ chữ "dự kiến".
 
 ### Mức 50.000 đồng (NĐ 252)
 
@@ -319,7 +335,12 @@ nhưng Điều 51 khoản 1b chỉ nói thu nhập thêm "ở nơi khác". Văn 
 - Thông tư 87/2026/TT-BTC, nguyên văn (Công báo số 420, 20/7/2026): https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/20/470001-1784543065_v1_1784543710_signed.pdf
 - Thông tư 111/2013/TT-BTC, nguyên văn (bản quét, điểm i khoản 1 Điều 3 ở trang 17): https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/09/tt-111.pdf
 - Nghị định 158/2025/NĐ-CP, nguyên văn (bản quét, Điều 7 ở trang 5 và 6): https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/158-ndcp.signed.pdf
-- EY — Luật Thuế TNCN 109/2025/QH15: https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/luat-thue-thu-nhap-ca-nhan-109-2025-qh15
-- Nghị quyết 110/2025/UBTVQH15 (giảm trừ gia cảnh): https://tuoitre.vn/chinh-thuc-nang-giam-tru-gia-canh-len-15-5-trieu-thang-ap-dung-tu-ky-tinh-thue-2026-20251017103939942.htm
-- Lương cơ sở 2.530.000 đ từ 01/7/2026: https://tapchicongthuong.vn/chinh-thuc-tang-luong-co-so-len-2-530-000-dong-thang-tu-01-7-2026-518417.htm
-- Tỷ lệ đóng & lương tối thiểu vùng 2026: https://luatvietnam.vn/bao-hiem/tu-2026-muc-dong-bhxh-bhyt-bhtn-cua-nld-va-nsdld-duoc-tinh-nhu-the-nao-563-106906-article.html
+- Nghị quyết 110/2025/UBTVQH15, bản đã ký: https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/nq110cuaubtvqh.pdf
+- Nghị định 161/2026/NĐ-CP (lương cơ sở), bản đã ký: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/161-ndcp.signed.pdf
+- Nghị định 73/2024/NĐ-CP (lương cơ sở trước 01/7/2026), bản đã ký: https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/7/73-cp.signed.pdf
+- Nghị định 293/2025/NĐ-CP (lương tối thiểu vùng 2026), bản đã ký: https://xdcs.cdnchinhphu.vn/446259493575335936/2025/11/10/293-2025-nd-cp-10112025-3-signed-1762770239794100377083.pdf
+- Luật BHXH 41/2024/QH15 (Công báo số 987 + 988, 25/8/2024): https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/41-2024-qh15.pdf
+- Nghị định 188/2025/NĐ-CP (BHYT), bản đã ký: https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/188-ndcp.signed.pdf
+- Luật Việc làm 74/2025/QH15 (Công báo số 967 + 968, 24/7/2025): https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45562/57700-1-2025967-96874-2025-qh15.pdf
+- Nghị định 374/2025/NĐ-CP (BHTN), bản đã ký: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/374-1.signed.pdf
+- Văn bản hợp nhất 05/VBHN-BNV (NĐ 58/2020, mức đóng TNLĐ-BNN đến hết 31/01/2027): https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/05-vbhn-bnv.pdf
