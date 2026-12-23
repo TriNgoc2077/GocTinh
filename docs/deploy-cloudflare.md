@@ -1,6 +1,7 @@
 # Đưa site lên Cloudflare Pages
 
 Site là HTML tĩnh (`dist/`), không có backend. Cloudflare Pages build lại mỗi khi push lên nhánh `main`.
+`npm run build` chạy test trước: nếu có test hỏng thì bản build dừng và site vẫn giữ bản cũ.
 
 Các file trong repo phục vụ việc triển khai:
 
@@ -54,7 +55,7 @@ Tên miền gốc (`goctinh.io.vn`, không có `www`) chỉ gắn vào Pages đ�
 2. Vào trang quản lý tên miền ở iNET, đổi nameserver sang hai nameserver đó. Chờ Cloudflare báo *Active* (vài phút tới vài giờ).
 3. Project Pages → **Custom domains** → **Set up a custom domain** → `goctinh.io.vn`. Làm thêm lần nữa với `www.goctinh.io.vn`.
 4. Chuyển `www` về tên miền gốc để Google chỉ thấy một bản: **Rules** → **Redirect Rules** → mẫu *Redirect from WWW to root*
-   (301). Mẫu này **không** tick sẵn *Preserve query string*: phải tick, nếu không link chia sẻ `?luong=...` qua `www` sẽ mất số.
+   (301). Mẫu này **không** tick sẵn *Preserve query string*: phải tick, nếu không link chia sẻ kiểu cũ `?luong=...` qua `www` sẽ mất số.
 5. Tùy chọn: chuyển `goctinh.pages.dev` về `goctinh.io.vn` bằng **Bulk Redirects**. Không bắt buộc vì canonical đã trỏ về tên miền thật.
 
 ## 4. Email lienhe@goctinh.io.vn
