@@ -17,7 +17,8 @@ export interface SalaryLinkData {
 }
 
 const KEYS = ['chieu', 'luong', 'npt', 'vung', 'ky', 'bh', 'ot', 'khongbh'];
-const MAX_DEPENDENTS = 20;
+/** Most dependents the calculator accepts, typed or from a link. */
+export const MAX_DEPENDENTS = 20;
 
 /** Takes a fragment or a query string, with or without its "#" or "?". */
 const linkParams = (text: string) => new URLSearchParams(text.replace(/^#/, ''));

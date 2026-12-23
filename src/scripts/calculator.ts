@@ -5,6 +5,7 @@ import {
   decodeSalary,
   encodeSalary,
   hasSalaryData,
+  MAX_DEPENDENTS,
   stripSalaryParams,
   type SalaryLinkData,
 } from '../lib/salary-link';
@@ -41,7 +42,7 @@ const srSummary = $('sr-summary');
 const mode = (): Mode =>
   (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value as Mode) ?? 'g2n';
 
-const dependentCount = () => Math.max(0, Math.min(20, Math.floor(Number(dependents.value) || 0)));
+const dependentCount = () => Math.max(0, Math.min(MAX_DEPENDENTS, Math.floor(Number(dependents.value) || 0)));
 
 function row(label: string, value: string, opts: { swatch?: string; cls?: string } = {}) {
   const dt = document.createElement('dt');
@@ -321,7 +322,7 @@ form.addEventListener('submit', (e) => e.preventDefault());
 
 for (const btn of form.querySelectorAll<HTMLButtonElement>('[data-step]')) {
   btn.addEventListener('click', () => {
-    dependents.value = String(Math.max(0, Math.min(20, dependentCount() + Number(btn.dataset.step))));
+    dependents.value = String(Math.max(0, Math.min(MAX_DEPENDENTS, dependentCount() + Number(btn.dataset.step))));
     edited();
   });
 }
