@@ -60,6 +60,35 @@ describe('typing', () => {
     expect(page.href()).toBe(`${ORIGIN}/?utm_source=zalo`);
   });
 
+  it('moves the caret past a dot that Delete removed, so the next Delete takes a digit', async () => {
+    const page = await open();
+    const amount = page.$('amount');
+    const view = amount.ownerDocument.defaultView!;
+    amount.focus();
+    // The browser has just removed the dot of "30.000.000" at position 2.
+    amount.value = '30000.000';
+    amount.setSelectionRange(2, 2);
+    amount.dispatchEvent(new view.InputEvent('input', { bubbles: true, inputType: 'deleteContentForward' }));
+    expect([amount.value, amount.selectionStart]).toEqual(['30.000.000', 3]);
+  });
+
+  it('leaves the caret before a dot when Delete removed a digit', async () => {
+    const page = await open();
+    const amount = page.$('amount');
+    const view = amount.ownerDocument.defaultView!;
+    amount.focus();
+    // Delete took the second "0" of "30.000.000", just before the dot.
+    amount.value = '3.000.000';
+    amount.setSelectionRange(1, 1);
+    amount.dispatchEvent(new view.InputEvent('input', { bubbles: true, inputType: 'deleteContentForward' }));
+    expect([amount.value, amount.selectionStart]).toEqual(['3.000.000', 1]);
+  });
+
+  it('asks the browser not to restore fields, which would leave the result out of date', async () => {
+    const page = await open();
+    expect(page.$('calc-form').getAttribute('autocomplete')).toBe('off');
+  });
+
   it('stops dependents at 20', async () => {
     const page = await open();
     page.type('dependents', '25');

@@ -315,7 +315,7 @@ $('copy-link').addEventListener('click', async () => {
 // --- Events ---
 
 for (const input of [amount, insurance, exempt]) {
-  input.addEventListener('input', () => formatMoneyInput(input));
+  input.addEventListener('input', (e) => formatMoneyInput(input, e));
 }
 form.addEventListener('input', edited);
 form.addEventListener('submit', (e) => e.preventDefault());

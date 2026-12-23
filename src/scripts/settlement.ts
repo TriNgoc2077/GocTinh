@@ -601,7 +601,7 @@ $('est-undo').addEventListener('click', () => {
 // --- Events ---
 
 for (const el of [...Object.values(amounts), estGross, estBonus]) {
-  el.addEventListener('input', () => formatMoneyInput(el));
+  el.addEventListener('input', (e) => formatMoneyInput(el, e));
 }
 for (const name of amountNames) {
   amounts[name].addEventListener('input', () => {
