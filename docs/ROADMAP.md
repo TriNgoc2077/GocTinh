@@ -137,15 +137,15 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
       trang khác. Đã đổi `Referrer-Policy` sang `strict-origin` trong `public/_headers`
 - [x] Sau khi deploy: kiểm tra trên site thật là `Referer` không còn chứa `luong=` (22/12/2026, Chrome: 0/30 yêu cầu)
 - [x] Rút gọn chữ trên toàn site, giữ nguyên phần SEO (22/12/2026, quy tắc ở `docs/superpowers/plans/2026-12-22-rut-gon-chu.md`)
-- [x] Chuyển số liệu của máy tính lương ra sau dấu `#` (23/12/2026, trên nhánh `dot-9-viec`): liên kết mới và tải lại trang
+- [x] Chuyển số liệu của máy tính lương ra sau dấu `#` (23/12/2026): liên kết mới và tải lại trang
       không gửi số lên máy chủ. Liên kết `?luong=` cũ vẫn đọc được, nhưng mỗi lần mở liên kết cũ vẫn gửi số lên máy chủ
-- [x] Test chạy trước mỗi lần build, test giao diện cho hai công cụ, Astro 7.5.3, README (23/12/2026, trên nhánh `dot-9-viec`)
+- [x] Test chạy trước mỗi lần build, test giao diện cho hai công cụ, Astro 7.5.3, README (23/12/2026)
 - [x] Đối chiếu nguyên văn NĐ 424/2026, TT 87/2026, NĐ 158/2025 Điều 7, TT 111/2013 Điều 3 khoản 1 điểm i và căn cứ mức giảm trừ, lương,
       tỷ lệ bảo hiểm (23/12/2026)
 - [ ] Đọc Luật số 33/2026/QH16 khi văn bản được đăng (hiệu lực 01/01/2027; theo giới thiệu của Bộ Tài chính, phần thuế TNCN
       liên quan thu nhập từ kinh doanh)
-- [ ] Sau khi deploy: kiểm tra trên site thật với liên kết `#` và liên kết `?luong=` cũ rằng `Referer` và beacon của
-      Cloudflare không mang số liệu, rồi cập nhật ngày kiểm tra trong chính sách bảo mật
+- [x] Sau khi deploy: kiểm tra trên site thật với liên kết `#` và liên kết `?luong=` cũ (23/12/2026, Chrome): `Referer` và 14 báo
+      cáo của beacon Cloudflare không chứa số lương. Chỉ yêu cầu mở trang của liên kết cũ có số
 - [ ] Sau 01/01/2027: xem trang đã mặc định chọn kỳ 2027 chưa
 - [ ] Thử trên điện thoại thật và Safari thật
 - [ ] `npm audit` còn 5 cảnh báo trong chuỗi `svgo` của Astro (chỉ dùng lúc build): chờ Astro cập nhật, không dùng `--force`
@@ -228,7 +228,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   hướng dẫn ghi `ky=2027-01`. Đối chiếu các bài với `tax-rules-2026.md` (một số ý chưa có trong file này nên chưa đối chiếu lại),
   ngày cập nhật là 22/12/2026. Đã commit và push lên `main` cùng phần rút gọn chữ của buổi 4.
   Buổi sau: theo dõi đề xuất BHYT, đọc nguyên văn NĐ 424/2026.
-- **23/12/2026:** Đợt 9 việc, làm trên nhánh `dot-9-viec`. Chuyển liên kết của máy tính sang dấu `#` (vẫn đọc `?luong=` cũ),
+- **23/12/2026:** Đợt 9 việc, đã commit và push lên `main`. Chuyển liên kết của máy tính sang dấu `#` (vẫn đọc `?luong=` cũ),
   sửa chính sách bảo mật cho khớp. `npm run build` chạy test trước. Cập nhật Astro 7.5.3. Thêm test giao diện cho hai công cụ.
   Đối chiếu văn bản gốc (NĐ 424/2026, TT 87/2026, NĐ 158/2025 Điều 7, TT 111/2013 Điều 3 khoản 1 điểm i, căn cứ giảm trừ, lương, bảo hiểm) và ghi
   tin luật mới đến 23/12; không con số nào trong máy tính phải đổi. Thử trên Chromium, WebKit trên Linux (không phải Safari)
