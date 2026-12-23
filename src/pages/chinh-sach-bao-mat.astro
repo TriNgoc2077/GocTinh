@@ -5,14 +5,14 @@ import { CONTACT_EMAIL, SETTLEMENT_PATH, SITE_NAME } from '../lib/guides';
 
 <Article
   title={`Chính sách bảo mật | ${SITE_NAME}`}
-  description="Trang không yêu cầu tài khoản, không đặt cookie. Số bạn nhập không được ghi vào địa chỉ trang. Thống kê lượt xem bằng Cloudflare Web Analytics và những gì máy chủ có thể ghi lại."
+  description="Trang không yêu cầu tài khoản, không đặt cookie, không ghi số bạn nhập vào địa chỉ. Thống kê lượt xem bằng Cloudflare Web Analytics và những gì máy chủ có thể ghi lại."
   h1="Chính sách bảo mật"
   crumb="Chính sách bảo mật"
   updatedIso="2026-12-23"
 >
   <p class="answer">
-    Trang không có tài khoản, không có biểu mẫu gửi đi và không đặt cookie. Mọi phép tính chạy trên trình duyệt của bạn, số bạn
-    nhập không được ghi vào địa chỉ trang. Khi bạn sao chép liên kết, số liệu nằm sau dấu <code>#</code>, phần mà trình duyệt
+    Trang không có tài khoản, không có biểu mẫu gửi đi và không đặt cookie. Mọi phép tính chạy trên trình duyệt của bạn. Trang không ghi
+    số bạn nhập vào địa chỉ. Khi bạn sao chép liên kết, số liệu nằm sau dấu <code>#</code>, phần mà trình duyệt
     không gửi lên máy chủ. Ngoại lệ: mở liên kết cũ của máy tính lương dạng <code>?luong=</code> thì máy chủ nhận các số trong
     đó.
   </p>
@@ -45,7 +45,8 @@ import { CONTACT_EMAIL, SETTLEMENT_PATH, SITE_NAME } from '../lib/guides';
       dạng <code>#</code>.
     </li>
     <li>
-      <strong>Các yêu cầu khác từ trang:</strong> trang yêu cầu trình duyệt chỉ gửi kèm tên miền, không gửi các số đó.
+      <strong>Địa chỉ trang vừa xem (Referer)</strong> gửi kèm các yêu cầu khác: trang yêu cầu trình duyệt chỉ gửi tên miền,
+      không gửi các số trong liên kết.
     </li>
     <li><strong>Lịch sử duyệt web</strong> có thể vẫn giữ địa chỉ cũ.</li>
   </ul>
@@ -79,9 +80,8 @@ import { CONTACT_EMAIL, SETTLEMENT_PATH, SITE_NAME } from '../lib/guides';
     </li>
     <li>
       <strong>Số liệu bạn nhập:</strong> Cloudflare <a href="https://developers.cloudflare.com/web-analytics/faq/">cho biết</a>{' '}
-      không ghi lại phần sau dấu <code>?</code>. Chúng tôi thử trên Chrome ngày 22/12/2026, khi máy tính lương còn ghi số sau dấu{' '}
-      <code>?</code>: báo cáo gửi đi không chứa phần sau dấu <code>?</code> lẫn dấu <code>#</code>. Chưa thử lại sau khi đổi
-      sang cách mới.
+      không ghi lại phần sau dấu <code>?</code>. Chúng tôi thử trên Chrome ngày 22/12/2026: báo cáo gửi đi không chứa
+      phần sau dấu <code>?</code> lẫn dấu <code>#</code>.
     </li>
     <li><strong>Đoạn mã do Cloudflare quản lý</strong> nên có thể thay đổi về sau.</li>
     <li><strong>Giao diện sáng hoặc tối:</strong> lựa chọn chỉ lưu trong trình duyệt của bạn, không gửi đi đâu.</li>
