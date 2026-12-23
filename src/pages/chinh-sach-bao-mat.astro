@@ -5,48 +5,49 @@ import { CONTACT_EMAIL, SETTLEMENT_PATH, SITE_NAME } from '../lib/guides';
 
 <Article
   title={`Chính sách bảo mật | ${SITE_NAME}`}
-  description="Trang không yêu cầu tài khoản, không đặt cookie. Cách hai công cụ dùng số liệu bạn nhập, thống kê lượt xem bằng Cloudflare Web Analytics và những gì máy chủ có thể ghi lại."
+  description="Trang không yêu cầu tài khoản, không đặt cookie. Số bạn nhập không được ghi vào địa chỉ trang. Thống kê lượt xem bằng Cloudflare Web Analytics và những gì máy chủ có thể ghi lại."
   h1="Chính sách bảo mật"
   crumb="Chính sách bảo mật"
-  updatedIso="2026-12-22"
+  updatedIso="2026-12-23"
 >
   <p class="answer">
-    Trang không có tài khoản, không có biểu mẫu gửi đi và không đặt cookie. Mọi phép tính chạy trên trình duyệt của bạn. Riêng
-    máy tính lương ghi số bạn nhập vào địa chỉ trang, nên máy chủ nhận được khi bạn tải lại trang hoặc mở liên kết có các số
+    Trang không có tài khoản, không có biểu mẫu gửi đi và không đặt cookie. Mọi phép tính chạy trên trình duyệt của bạn, số bạn
+    nhập không được ghi vào địa chỉ trang. Khi bạn sao chép liên kết, số liệu nằm sau dấu <code>#</code>, phần mà trình duyệt
+    không gửi lên máy chủ. Ngoại lệ: mở liên kết cũ của máy tính lương dạng <code>?luong=</code> thì máy chủ nhận các số trong
     đó.
   </p>
 
   <h2>Số liệu bạn nhập</h2>
-  <h3>Máy tính lương Gross ↔ Net</h3>
+  <h3>Máy tính lương và công cụ quyết toán thuế</h3>
+  <p>
+    Áp dụng cho máy tính lương Gross ↔ Net và <a href={SETTLEMENT_PATH}>công cụ quyết toán thuế TNCN</a>.
+  </p>
   <ul>
+    <li><strong>Khi bạn nhập:</strong> trang không ghi số nào vào địa chỉ.</li>
     <li>
-      <strong>Địa chỉ trang:</strong> lương, số người phụ thuộc, vùng, tiền làm thêm giờ… được ghi sau dấu <code>?</code>, ví
-      dụ <code>?luong=30000000</code>.
+      <strong>Khi bấm sao chép liên kết:</strong> số liệu nằm trong liên kết, sau dấu <code>#</code>. Trình duyệt không gửi
+      phần này lên máy chủ khi mở trang.
     </li>
     <li>
-      <strong>Máy chủ</strong> nhận địa chỉ đầy đủ này khi bạn tải lại trang hoặc mở liên kết có các số đó.
-    </li>
-    <li>
-      <strong>Khi đổi số liệu hoặc sang trang khác:</strong> trang yêu cầu trình duyệt chỉ gửi kèm tên miền, không gửi các số
-      đã nhập.
-    </li>
-    <li>
-      <strong>Lịch sử, chia sẻ:</strong> trình duyệt có thể lưu địa chỉ này, người nhận liên kết thấy các số đó. Không muốn chia
-      sẻ thì xóa từ dấu <code>?</code> trở đi trước khi gửi.
-    </li>
-  </ul>
-
-  <h3>Công cụ quyết toán thuế</h3>
-  <ul>
-    <li><a href={SETTLEMENT_PATH}>Công cụ quyết toán thuế TNCN</a> không ghi gì vào địa chỉ trang khi bạn nhập.</li>
-    <li>
-      <strong>Khi bấm "Sao chép liên kết kết quả":</strong> số liệu nằm trong liên kết, sau dấu <code>#</code>. Trình duyệt
-      không gửi phần này lên máy chủ khi mở trang.
+      <strong>Khi mở liên kết đó:</strong> các số vẫn nằm trên thanh địa chỉ cho đến khi bạn sửa số liệu.
     </li>
     <li>
       <strong>Ai có liên kết đều xem được các số.</strong> Dịch vụ dùng để gửi có thể lưu lại, trình duyệt của người mở có thể
       giữ trong lịch sử.
     </li>
+  </ul>
+
+  <h3>Liên kết cũ của máy tính lương</h3>
+  <ul>
+    <li>Liên kết dạng <code>?luong=30000000</code> vẫn mở được.</li>
+    <li>
+      <strong>Mỗi lần mở liên kết cũ,</strong> máy chủ nhận các số trong đó một lần. Sau đó trang tự đổi địa chỉ sang
+      dạng <code>#</code>.
+    </li>
+    <li>
+      <strong>Các yêu cầu khác từ trang:</strong> trang yêu cầu trình duyệt chỉ gửi kèm tên miền, không gửi các số đó.
+    </li>
+    <li><strong>Lịch sử duyệt web</strong> có thể vẫn giữ địa chỉ cũ.</li>
   </ul>
 
   <h2>Thông tin ghi lại khi bạn truy cập</h2>
@@ -78,11 +79,9 @@ import { CONTACT_EMAIL, SETTLEMENT_PATH, SITE_NAME } from '../lib/guides';
     </li>
     <li>
       <strong>Số liệu bạn nhập:</strong> Cloudflare <a href="https://developers.cloudflare.com/web-analytics/faq/">cho biết</a>{' '}
-      không ghi lại phần sau dấu <code>?</code>. Chúng tôi thử trên Chrome ngày 22/12/2026: báo cáo gửi đi không chứa phần sau
-      dấu <code>?</code> lẫn dấu <code>#</code>.
-    </li>
-    <li>
-      <strong>Khi đổi số ở máy tính lương:</strong> đoạn mã có thể gửi thêm báo cáo lượt xem, cũng không kèm các số đó.
+      không ghi lại phần sau dấu <code>?</code>. Chúng tôi thử trên Chrome ngày 22/12/2026, khi máy tính lương còn ghi số sau dấu{' '}
+      <code>?</code>: báo cáo gửi đi không chứa phần sau dấu <code>?</code> lẫn dấu <code>#</code>. Chưa thử lại sau khi đổi
+      sang cách mới.
     </li>
     <li><strong>Đoạn mã do Cloudflare quản lý</strong> nên có thể thay đổi về sau.</li>
     <li><strong>Giao diện sáng hoặc tối:</strong> lựa chọn chỉ lưu trong trình duyệt của bạn, không gửi đi đâu.</li>
