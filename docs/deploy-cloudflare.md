@@ -7,7 +7,8 @@ Các file trong repo phục vụ việc triển khai:
 
 - `.node-version`: Cloudflare dùng Node 24 để build (khớp `engines` trong `package.json`).
 - `public/_headers`: header bảo mật cho mọi trang, cache 1 năm cho `/_astro/*` (tên file có mã băm nên không bao giờ đổi).
-  `Referrer-Policy: strict-origin-when-cross-origin` giữ cho phần `?luong=...` trên URL không lọt sang trang khác khi người dùng bấm link ra ngoài.
+  `Referrer-Policy: strict-origin` chỉ gửi tên miền trong header `Referer`. Liên kết chia sẻ nay đặt số liệu sau dấu `#`, nhưng
+  dạng cũ `?luong=...` vẫn đang lưu hành và header này giữ cho số trong đó không lọt qua `Referer`.
 - `src/pages/404.astro`: thành `404.html`. **Đừng xóa**: thiếu file này, Cloudflare Pages coi site là SPA và trả trang chủ
   với mã 200 cho mọi URL sai, Google sẽ ghi nhận hàng loạt trang trùng lặp.
 - `astro.config.mjs`: build trên Cloudflare (biến `CF_PAGES`) sẽ báo lỗi nếu thiếu `SITE_URL`.

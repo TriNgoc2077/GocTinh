@@ -26,16 +26,20 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - `src/lib/tax/`: phần tính toán thuần (`grossToNet`, `netToGross`, `compareWithOldLaw`), có test.
 - `src/lib/salary-period.ts`: các kỳ lương của máy tính, kỳ mặc định theo ngày giờ Việt Nam, đọc kỳ từ liên kết (`ky`,
   liên kết cũ có `luong` mà không có `ky` luôn là 2026-07) và nhãn vùng theo kỳ, có test.
+- `src/lib/salary-link.ts`: đọc và ghi số liệu của máy tính trong liên kết chia sẻ, đặt sau dấu `#`, có test. Liên kết `?`
+  cũ vẫn đọc được, khi mở trang đổi địa chỉ sang dạng `#`. Sửa số thì phần `#` được bỏ đi.
 - Tỷ lệ doanh nghiệp đóng đổi theo kỳ (`employerRates` trong `rules.ts`, NĐ 424/2026). Ở kỳ 2027-01, máy tính ghi thêm số
   từ 01/02/2027.
 - `src/scripts/calculator.ts`: xử lý tương tác trên trang. `src/pages/index.astro`: trang chính kèm nội dung SEO.
 - Công cụ quyết toán năm ở `src/pages/quyet-toan-thue-tncn-2026.astro`:
   - `src/lib/tax/annual.ts`: phần tính thuần (`settleYear` tính quyết toán, `estimateYear` ước tính cả năm từ lương tháng), có test.
   - `src/lib/settlement-link.ts`: đọc và ghi số liệu trong liên kết chia sẻ, đặt sau dấu `#`, có test. Trang không tự ghi số tiền vào URL.
-  - `src/scripts/settlement.ts`: đọc ô nhập, báo lỗi, hiển thị kết quả. Chưa có test tự động, chỉ kiểm tra trên trình duyệt.
+  - `src/scripts/settlement.ts`: đọc ô nhập, báo lỗi, hiển thị kết quả.
   - Ngày cập nhật là `updatedIso` ngay trong trang, không dùng `UPDATED_TEXT`.
 - Dùng chung cho hai công cụ: `src/styles/tool.css` (khung ô nhập và kết quả), `src/scripts/money-input.ts` (định dạng ô tiền),
   `src/scripts/peek.ts` (thanh ghim trên điện thoại). Sửa ba file này thì kiểm tra lại cả hai trang.
+- Test giao diện: `src/scripts/calculator.test.ts` và `settlement.test.ts` dựng trang `.astro` thật bằng Container API vào
+  happy-dom rồi chạy script của trang (`src/scripts/test-page.ts`).
 - Trang hướng dẫn: mỗi trang là một file trong `src/pages/`, dùng `src/layouts/Article.astro` (breadcrumb, FAQ, xem thêm, JSON-LD).
   Danh sách trang ở `src/lib/guides.ts` (thêm trang mới thì thêm vào đây để có trong footer và mục "Xem thêm"):
   bài viết ở `GUIDES`, công cụ ở `TOOLS`.
@@ -61,7 +65,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   để xuất lại PNG/ICO (cần `rsvg-convert` và ImageMagick). Ảnh OG ghi cứng số liệu ví dụ gross 30tr, đổi luật thì vẽ lại.
 - Triển khai: Cloudflare Pages build từ nhánh `main`, các bước ở `docs/deploy-cloudflare.md`. `src/pages/404.astro` là bắt buộc
   (thiếu nó Pages trả trang chủ cho mọi URL sai). Trang có `noindex` thì truyền `noindex` vào `Base.astro`.
-- Chạy: `npm run dev` · `npm test` · `npm run check` · `npm run build`.
+- Chạy: `npm run dev` · `npm test` · `npm run check` · `npm run build`. `build` chạy test trước, test hỏng thì không deploy
+  được. Có biến `CF_PAGES` mà thiếu `SITE_URL` thì `npm test` cũng báo lỗi.
 - Lighthouse: chạy `npm run build` và `npm run preview`, rồi `CHROME_PATH=/usr/bin/google-chrome-stable npx lighthouse <url>`.
 
 ## Checklist
@@ -118,18 +123,33 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [x] Công cụ quyết toán thuế cả năm (`/quyet-toan-thue-tncn-2026/`, xong 22/12/2026)
 - [ ] Công cụ tính lương hưu (dùng lại phần tính bảo hiểm), trang lịch trả và mức tăng lương hưu
 - [x] Máy tính lương có kỳ "Từ tháng 1/2027" với lương tối thiểu vùng theo NĐ 399/2026 (22/12/2026)
-- [ ] Theo dõi văn bản mới: lương cơ sở 2027. (Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra;
+- [ ] Theo dõi lương cơ sở 2027 (tra 23/12/2026: chưa có văn bản đổi mức; theo Tuổi Trẻ, đề án cải cách tiền lương dự kiến
+      trình Trung ương tháng 3/2027). (Nghị định 253/2026 và Thông tư 87/2026 hướng dẫn Luật 109 đã ra;
       giảm trừ y tế 23tr/năm, giáo dục 24tr/năm, bảo hiểm hưu trí bổ sung đã có trong công cụ quyết toán năm)
 - [x] Chuyển tiêu đề và nội dung sang 2027, ví dụ tính theo kỳ 1/2027, sửa gợi ý "Vùng I" theo phụ lục NĐ 399/2026 (22/12/2026)
 - [x] Tỷ lệ doanh nghiệp đóng 21,3% từ 01/02/2027 đến hết 2027 theo NĐ 424/2026 (22/12/2026)
-- [ ] Theo dõi đề xuất nâng BHYT 4,5% lên 5,1% trong năm 2027 (mới là dự thảo, chưa áp dụng)
-- [ ] Theo dõi lịch nghỉ lễ 30/4/2027 chính thức để sửa hạn quyết toán "dự kiến 4/5/2027"
+- [ ] Theo dõi dự thảo nâng BHYT 4,5% lên 5,1% (chưa áp dụng): theo dự thảo, một số nhóm từ 01/7/2027, người làm theo hợp
+      đồng lao động từ 01/7/2028. Ban hành đúng như vậy thì máy tính phải phân biệt hai nhóm
+- [ ] Theo dõi thông báo chính thức về lịch nghỉ lễ 30/4/2027 để sửa hạn quyết toán "dự kiến 4/5/2027" (bài trên cổng
+      Chính phủ khớp mốc này, chưa thấy thông báo của Bộ Nội vụ)
 - [x] Máy tính lương: `?luong=` từng bị gửi kèm trong header `Referer` khi trình duyệt tải lại favicon hoặc khi bấm sang
       trang khác. Đã đổi `Referrer-Policy` sang `strict-origin` trong `public/_headers`
 - [x] Sau khi deploy: kiểm tra trên site thật là `Referer` không còn chứa `luong=` (22/12/2026, Chrome: 0/30 yêu cầu)
 - [x] Rút gọn chữ trên toàn site, giữ nguyên phần SEO (22/12/2026, quy tắc ở `docs/superpowers/plans/2026-12-22-rut-gon-chu.md`)
-- [ ] Tải lại trang hoặc mở liên kết `?luong=` vẫn gửi số lên máy chủ. Muốn hết hẳn phải chuyển dữ liệu ra sau dấu `#`
-      (vẫn phải đọc được liên kết `?` cũ)
+- [x] Chuyển số liệu của máy tính lương ra sau dấu `#` (23/12/2026, trên nhánh `dot-9-viec`): liên kết mới và tải lại trang
+      không gửi số lên máy chủ. Liên kết `?luong=` cũ vẫn đọc được, riêng lần mở đầu tiên vẫn gửi số
+- [x] Test chạy trước mỗi lần build, test giao diện cho hai công cụ, Astro 7.5.3, README (23/12/2026, trên nhánh `dot-9-viec`)
+- [x] Đối chiếu nguyên văn NĐ 424/2026, TT 87/2026, NĐ 158/2025 Điều 7, TT 111/2013 Điều 3 khoản 1 điểm i và căn cứ mức giảm trừ, lương,
+      tỷ lệ bảo hiểm (23/12/2026)
+- [ ] Đọc Luật số 33/2026/QH16 khi văn bản được đăng (hiệu lực 01/01/2027; theo giới thiệu của Bộ Tài chính, phần thuế TNCN
+      liên quan thu nhập từ kinh doanh)
+- [ ] Sau khi deploy: kiểm tra trên site thật với liên kết `#` và liên kết `?luong=` cũ rằng `Referer` và beacon của
+      Cloudflare không mang số liệu, rồi cập nhật ngày kiểm tra trong chính sách bảo mật
+- [ ] Sau 01/01/2027: xem trang đã mặc định chọn kỳ 2027 chưa
+- [ ] Thử trên điện thoại thật và Safari thật
+- [ ] `npm audit` còn 5 cảnh báo trong chuỗi `svgo` của Astro (chỉ dùng lúc build): chờ Astro cập nhật, không dùng `--force`
+- [ ] **Chủ dự án** quyết định câu FAQ làm thêm giờ: "nên không thuộc các khoản này" chắc hơn nội dung NĐ 158/2025 Điều 7
+      (điều này không nhắc tên tiền làm thêm giờ)
 
 ## Ghi chú cách làm việc
 
@@ -207,3 +227,11 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   hướng dẫn ghi `ky=2027-01`. Đối chiếu các bài với `tax-rules-2026.md` (một số ý chưa có trong file này nên chưa đối chiếu lại),
   ngày cập nhật là 22/12/2026. Đã commit và push lên `main` cùng phần rút gọn chữ của buổi 4.
   Buổi sau: theo dõi đề xuất BHYT, đọc nguyên văn NĐ 424/2026.
+- **23/12/2026:** Đợt 9 việc, làm trên nhánh `dot-9-viec`. Chuyển liên kết của máy tính sang dấu `#` (vẫn đọc `?luong=` cũ),
+  sửa chính sách bảo mật cho khớp. `npm run build` chạy test trước. Cập nhật Astro 7.5.3. Thêm test giao diện cho hai công cụ.
+  Đối chiếu văn bản gốc (NĐ 424/2026, TT 87/2026, NĐ 158/2025 Điều 7, TT 111/2013 Điều 3 khoản 1 điểm i, căn cứ giảm trừ, lương, bảo hiểm) và ghi
+  tin luật mới đến 23/12; không con số nào trong máy tính phải đổi. Thử trên Chromium, WebKit trên Linux (không phải Safari)
+  và Firefox ở khung 390 và 1280 px (không phải điện thoại thật); mục không đạt là `Referer` khi chạy `preview` (không có
+  `_headers`) và cảnh báo preload của WebKit. Sửa phím Delete trước dấu chấm hàng nghìn không xóa được và kết quả lệch với ô
+  nhập sau khi bấm Back. Viết README.
+  Buổi sau: xem các mục chưa tick ở "Sau khi ra mắt".

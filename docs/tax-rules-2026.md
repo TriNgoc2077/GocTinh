@@ -165,6 +165,8 @@ Phần người lao động vẫn 10,5%. Chưa mô hình hóa hai trường hợ
 
 Nếu ban hành như dự thảo, máy tính cần phân biệt hai nhóm này.
 
+Một dự thảo khác, sửa NĐ 188/2025 (chưa thông qua): [theo LuatVietnam](https://luatvietnam.vn/y-te/du-thao-nghi-dinh-sua-doi-bo-sung-nghi-dinh-188-2025-nd-cp-ve-luat-bao-hiem-y-te-449268-d10.html), phần sửa Điều 6 nâng thời gian ngân sách hỗ trợ đóng từ 36 lên 72 tháng; trang này không nêu thay đổi mức 4,5% (xem ngày 23/12/2026).
+
 **Luật khác thông qua ngày 21/11/2026, hiệu lực 01/3/2027** (đã đọc nguyên văn, không làm đổi số liệu trên trang):
 
 - Luật số 53/2026/QH16 sửa Luật BHXH: không sửa Điều 31 (lương đóng BHXH) và không đổi tỷ lệ đóng ở Điều 33, 34.
