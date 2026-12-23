@@ -149,8 +149,8 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 - [ ] Sau 01/01/2027: xem trang đã mặc định chọn kỳ 2027 chưa
 - [ ] Thử trên điện thoại thật và Safari thật
 - [ ] `npm audit` còn 5 cảnh báo trong chuỗi `svgo` của Astro (chỉ dùng lúc build): chờ Astro cập nhật, không dùng `--force`
-- [ ] **Chủ dự án** quyết định câu FAQ làm thêm giờ: "nên không thuộc các khoản này" chắc hơn nội dung NĐ 158/2025 Điều 7
-      (điều này không nhắc tên tiền làm thêm giờ)
+- [x] Câu FAQ làm thêm giờ "nên không thuộc các khoản này" chắc hơn nội dung NĐ 158/2025 Điều 7 (điều này không nhắc tên tiền
+      làm thêm giờ): chủ dự án quyết định **giữ nguyên** (23/12/2026)
 
 ## Ghi chú cách làm việc
 
