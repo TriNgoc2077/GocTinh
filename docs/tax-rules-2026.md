@@ -315,8 +315,39 @@ nhưng Điều 51 khoản 1b chỉ nói thu nhập thêm "ở nơi khác". Văn 
   nộp** sau khi trừ thuế đã khấu trừ là cách hiểu của chúng tôi.
   Văn bản miễn số thuế, không nói được bỏ qua việc nộp hồ sơ quyết toán.
 
+### Hoàn thuế nộp thừa (tra ngày 24/12/2026) ✅
+
+Đã đọc nguyên văn NĐ 252/2026 (Công báo số 401) và Thông tư 89/2026/TT-BTC (Cổng Pháp luật quốc gia).
+
+- **Tự quyết toán:** có số thuế nộp thừa và đề nghị hoàn ngay trên tờ khai quyết toán thì không phải nộp hồ sơ hoàn thuế riêng
+  (TT 89 Điều 56 khoản 1b). Tờ khai của cá nhân: mẫu 02/QTT-TNCN.
+- **Ủy quyền:** tổ chức trả thu nhập nộp văn bản đề nghị theo mẫu 01/ĐNXLNT (TT 89 Điều 56 khoản 1a). Tổ chức này có trách nhiệm trả cho cá nhân
+  ủy quyền số thuế nộp thừa khi quyết toán (TT 89 Điều 42 khoản 2đ). Giấy ủy quyền: mẫu 08/UQ-QTT-TNCN, gửi cho tổ chức trả thu
+  nhập trước khi tổ chức quyết toán (Điều 22 khoản 1b).
+- **Hoàn trước:** hồ sơ hoàn tiền nộp thừa thuộc diện hoàn trước, trừ các trường hợp phải kiểm tra trước: trong 2 năm kể từ khi bị xử lý
+  về trốn thuế, rủi ro cao, doanh nghiệp giải thể, phá sản, hồ sơ nộp lần đầu theo Hiệp định thuế, Điều ước quốc tế của người nước ngoài
+  (TT 89 Điều 58). Cá nhân xin hoàn lần đầu không tự động bị kiểm tra trước.
+- **Thời hạn:** thông báo tiếp nhận trong 3 ngày làm việc; hồ sơ hoàn đồng thời là hồ sơ khai thuế thì dùng chung thông báo tiếp nhận
+  (NĐ 252 Điều 31 khoản 1). Diện hoàn trước: quyết định chậm nhất 6 ngày làm việc kể từ ngày có thông báo tiếp nhận, không tính
+  thời gian giải trình, bổ sung (khoản 2a). Diện kiểm tra trước: 10 ngày làm việc kể từ kết luận hoặc quyết định xử lý sau kiểm tra (khoản 2b).
+  Sau quyết định, Kho bạc Nhà nước chuyển tiền theo thời hạn thủ tục của Kho bạc; TT 89 Điều 61 không nêu số ngày.
+- **Nơi nộp hồ sơ khi tự quyết toán:** một nơi trả thu nhập thì nộp cho cơ quan thuế quản lý nơi đó; từ hai nơi thì nộp cho cơ quan thuế quản
+  lý nơi trả thu nhập lớn nhất trong năm (TT 89 Điều 22 khoản 1 điểm c.3.2.2, c.3.2.3).
+- **Nộp muộn:** cá nhân trực tiếp quyết toán chậm nộp hồ sơ mà có số thuế được hoàn thì không bị phạt vi phạm thủ tục thuế
+  (NĐ 125/2020 Điều 9 khoản 4, đã đọc bản gốc; NĐ 310/2025 chỉ sửa khoản 3 của Điều 9; NĐ 252 Điều 74 khoản 4 giữ hiệu lực NĐ 125).
+  Chưa đọc NĐ 102/2021 (văn bản sửa đổi còn lại). Nếu còn thiếu thuế thì nộp muộn vẫn có thể bị phạt.
+- **Thời hạn xin hoàn:** không hoàn trả khoản nộp thừa đã quá 10 năm kể từ ngày nộp vào ngân sách mà không bù trừ, không đề nghị hoàn
+  (Luật Quản lý thuế 108/2025 Điều 15 khoản 4b). Còn nợ thuế thì được bù trừ, hoàn khi không còn nợ (khoản 2).
+  ⚠️ Hai ý này đọc trên hethongphapluat.com, không phải bản Công báo.
+- **Hoàn tự động:** Luật 108 Điều 18 khoản 4 cho cơ quan thuế triển khai theo lộ trình. Văn bản không nêu trường hợp TNCN nào chắc chắn được
+  hoàn tự động, nên trang chỉ hướng dẫn đề nghị hoàn trên tờ khai.
+
 ## Nguồn
 
+- Thông tư 89/2026/TT-BTC, nguyên văn trên Cổng Pháp luật quốc gia: https://phapluat.gov.vn/legal-documents/f989a690-80e5-11f1-abb8-b75cd8c90162
+- Nghị định 125/2020/NĐ-CP, bản gốc: https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/10/125.signed.pdf
+- Nghị định 310/2025/NĐ-CP, Công báo: https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/12/46755/60183-1-20251687-1688310-2025-nd-cp.pdf
+- Luật Quản lý thuế 108/2025/QH15, Điều 15 và 18 (bản sao, không phải nguồn chính thức): https://hethongphapluat.com/luat-quan-ly-thue-2025/chuong-2/muc-3
 - Nghị định 399/2026/NĐ-CP, bản PDF đã ký có phụ lục địa bàn vùng: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-7-signed-17936944277231626733610.pdf
 - Nghị định 424/2026/NĐ-CP, nguyên văn (bản PDF đã ký): https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/424_2026_ndcp_27112026-signed.signed.pdf
 - Dự thảo nghị định BHYT (mức đóng 5,1%), toàn văn trên cổng Chính phủ: https://xaydungchinhsach.chinhphu.vn/toan-van-du-thao-nghi-dinh-quy-dinh-ve-tang-muc-huong-va-pham-vi-huong-bhyt-theo-lo-trinh-doi-tuong-uu-tien-phu-hop-voi-muc-dong-va-kha-nang-can-doi-quy-bhyt-119260907100914094.htm

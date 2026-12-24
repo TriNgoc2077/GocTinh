@@ -121,6 +121,9 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
 ### Sau khi ra mắt
 - [ ] Đăng ký AdSense khi đã có nội dung và một ít traffic. Trước khi bật: thêm mục Quảng cáo vào chính sách bảo mật (có sẵn ghi chú TODO trong `chinh-sach-bao-mat.astro`)
 - [x] Công cụ quyết toán thuế cả năm (`/quyet-toan-thue-tncn-2026/`, xong 22/12/2026)
+- [x] Trang hướng dẫn hoàn thuế TNCN (`/hoan-thue-tncn/`, viết xong 24/12/2026)
+- [ ] Bổ sung các bước nộp quyết toán, hoàn thuế online cho kỳ 2026 vào trang hoàn thuế khi cổng mở; đọc NĐ 102/2021 và bản Công báo
+      của Luật 108/2025 Điều 15 (mốc 10 năm)
 - [ ] Công cụ tính lương hưu (dùng lại phần tính bảo hiểm), trang lịch trả và mức tăng lương hưu
 - [x] Máy tính lương có kỳ "Từ tháng 1/2027" với lương tối thiểu vùng theo NĐ 399/2026 (22/12/2026)
 - [ ] Theo dõi lương cơ sở 2027 (tra 23/12/2026: chưa có văn bản đổi mức; theo Tuổi Trẻ, đề án cải cách tiền lương dự kiến
@@ -236,3 +239,7 @@ Theo Google Trends Việt Nam, 12 tháng tính đến 13/12/2026:
   `_headers`) và cảnh báo preload của WebKit. Sửa phím Delete trước dấu chấm hàng nghìn không xóa được và kết quả lệch với ô
   nhập sau khi bấm Back. Viết README.
   Buổi sau: xem các mục chưa tick ở "Sau khi ra mắt".
+- **24/12/2026:** Xem Search Console (17–22/12): 0 lượt nhấp, 6 lượt hiển thị, vị trí trung bình 89,5; trang quyết toán đã được lập chỉ mục.
+  Tra Google Trends cho mùa quyết toán, chọn bài "Hoàn thuế TNCN" viết trước, dàn ý ở `docs/dan-y-hoan-thue-tncn.md`.
+  Đọc nguyên văn NĐ 252/2026, TT 89/2026 (phần hoàn thuế) và NĐ 125/2020 Điều 9, ghi vào `tax-rules-2026.md`. Viết trang `/hoan-thue-tncn/`
+  (một subagent viết, một subagent khác review), đã commit và push lên `main`. Buổi sau: xin lập chỉ mục trang mới sau khi deploy.

@@ -22,6 +22,7 @@ export const GUIDES: readonly Guide[] = [
   { path: '/giam-tru-gia-canh-2026/', label: 'Giảm trừ gia cảnh 2027' },
   { path: '/luong-bao-nhieu-phai-dong-thue-tncn/', label: 'Lương bao nhiêu thì phải đóng thuế' },
   { path: '/tien-tang-ca-co-tinh-thue-tncn/', label: 'Tiền tăng ca có tính thuế không' },
+  { path: '/hoan-thue-tncn/', label: 'Hoàn thuế TNCN 2026' },
 ];
 
 export const SITE_NAME = 'Góc Tính';
